@@ -284,7 +284,9 @@ const BLOCKS = {
   leadershipStyle:    { data: canonicalData.leadershipStyle,
     keys: ['lead','leader','leadership','manage','manager','management','team','teams','people','culture',
            'postmortem','blameless','no-blame','hire','hiring','mentor','grow','report','reports','direct reports',
-           'disagree','conflict','pushback','style','p&l','pnl'] },
+           'disagree','conflict','pushback','style','p&l','pnl',
+           'principles','principle','psychological safety','delegate','delegation',
+           'institutional knowledge','institutional learning','centers of excellence','center of excellence','tribal knowledge'] },
 
   // Industries, regulatory regimes, security and architecture credentials —
   // the senior-architect differentiators. Also selected on identity questions
@@ -332,6 +334,11 @@ const BLOCKS = {
   // 'judgment','discipline') was REMOVED from these keys on 2026-09-10. Do not add it back: those
   // words already route to howHeWorks, interviewQA and aiFundLessons, which answer execution
   // questions without a cost disclosure. Keys here must stay probes, not topics.
+  // Keys here must stay probes (see disclosure-boundary.test.js) — story[0] carries a personal-cost
+  // disclosure and the whole array is reachable from any matched key. The generic 'tell me about a
+  // time' probe already covers the three leadership/CoE/AI-Fund stories added 2026-12-11 for natural
+  // STAR-probe phrasing; their neutral-topic phrasings (e.g. "what are your leadership principles")
+  // are answered instead by the safe, non-disclosure-gated leadershipStyle and aiFundLessons blocks.
   behavioralStories:  { data: canonicalData.behavioralStories,
     keys: ['tell me about a time','failure','failed','fail','mistake','disagree','conflict','initiative','pushback','migration','validate','validating','conviction','stopped','killed','wrong'] },
   // Talks and teaching. Separate from writingLibrary — "thought leadership"

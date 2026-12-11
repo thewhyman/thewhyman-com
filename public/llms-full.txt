@@ -410,6 +410,24 @@
 
 - **Answer:** Schwab's engineering teams were on fragmented legacy Java and .NET stacks with no standardized platform layer, creating delivery bottlenecks and inconsistent reliability across systems handling millions of daily financial transactions. As Technical Director, Anand led enterprise adoption of Schwab's largest internal PaaS — Pivotal Cloud Foundry — while holding regulated-industry compliance and reliability standards. Result: $10M+ savings over three years and 99.99% availability maintained through the migration and in steady state. He authored the 12 Cloud Native Principles framework, presented it as the inaugural talk at the Austin Java User Group, and produced reference migration code that compressed delivery cycles from months to weeks. The framework was adopted org-wide. He frames it as the same pattern he brings to AI platform work: reliability-first, migrate without disruption, build infrastructure teams depend on.
 
+### What are your leadership principles, or how do you measure team performance?
+
+- **Story:** Leadership philosophy — five principles and the swing analogy (STAR)
+
+- **Answer:** Anand runs teams on five stated principles: player-coach mentality, grow yourself and grow others, always be learning, carrots not sticks ("sticks may work in the short run, but they hurt you in the long run — you lose good people and attract bad ones"), and the one he calls most important — what you measure is what you get. His concrete measurement mechanism is the "swing" analogy: he tracks whether people ask why rather than just what or how, because a team member who understands the why often designs a better solution than the one he'd have specified himself — "that's cognitive outsourcing." He explicitly rewards constructive disagreement over silent agreement ("I fear agreement in silence"), backed by a no-blame postmortem culture carried from Google ("it may be process or people — everybody makes mistakes, that's why we're called humans, not gods"). This is a repeatable framework he has applied at Trellis (~50 indirect reports), Google (16 direct engineers), and in building Exponential OS himself — not a one-off answer improvised for an interview.
+
+### How do you build institutional knowledge, or avoid repeated mistakes, across a growing org?
+
+- **Story:** Trellis Centers of Excellence — distributed institutional learning (STAR)
+
+- **Answer:** At Trellis, a ~600-person organization modernizing off a legacy mainframe base, Anand's architects each gravitated toward a specialty — SOA, enterprise portals, ETL/big data. Rather than letting that expertise stay locked in one person's head, he created a Center of Excellence per technical area and made one architect accountable for it: any lesson learned on any project in that area became part of the center's record, so any team could reference it or challenge its assumptions. His framework for a CoE's job: capture the hypothesis, the knowledge gained, the lessons and failures — then document, distribute, and confirm the distribution, because "gaining the knowledge, if it is not distributed, is as good as not gaining the knowledge at all." He draws a direct, named contrast with what he later saw at Google — tribal knowledge with no owner, which is why the company ended up shipping three or five duplicate internal chat applications instead of one. The CoE pattern is one concrete application of his broader "grow yourself and grow others" leadership principle, applied to knowledge rather than people.
+
+### Tell me about a time you learned from failure, or killed your own project.
+
+- **Story:** AI Fund — failure as innovation, hypothesis-driven decisions (STAR)
+
+- **Answer:** As EIR at Andrew Ng's AI Fund, Anand built a multi-agent marketing-adaptation engine end to end — hypothesis, design-partner conversations, architecture, implementation, instrumentation, and A/B testing. He applied Andrew Ng's decision philosophy directly: "you cannot reason all the way to your destination — your destination is unknown, what is known is your hypothesis. You do the cheapest implementation possible to test it, then you get the data, then you form the next hypothesis." He deliberately watched customer behavior instead of verbal praise, which he calls avoiding the "mom test" ("your mom will say, awesome, Anand, you did a great job — I don't want that"). After cutting AI-generated content quality issues by roughly 60% per Ng's direction, the behavioral data still showed no commercial pull. Anand brought that finding to Andrew Ng himself and recommended killing the product — a self-initiated call, not an imposed one: "I told them, let's not waste the next seven years of my life and yours. They said, yep, thumbs up, good call." His framing of the arc: "even failure is an innovation — you learn a lot from it, as long as you're clear on what hypothesis you were actually testing."
+
 ## Why Exponential OS
 
 - **Oneline Hook:** If you used these tools yesterday and today feels exactly like starting over, you are not compounding. You are renting.
@@ -556,6 +574,8 @@
 
 - **Detail:** Categories I saw close in weeks that would have taken quarters two years ago. Speed of learning matters more than speed of building. A studio like AI Fund is one of the few environments engineered specifically for that compression — the entire operating model is "run more hypothesis-test loops per week than you could run alone." Eli insisted on this one: you can't reason your way to the destination. You start with a hypothesis. You test it with real users. You pivot on what you learn. You start over with a sharper hypothesis. That's the loop. There is no other loop. Every one of the nine lesso
 
+- **Kill Decision Story:** Beyond the nine mentor-credited lessons above: on his own marketing-adaptation engine at AI Fund, Anand ran the full hypothesis-test-data loop himself, cut AI-generated content issues by roughly 60% per Andrew Ng's direction, watched actual customer behavior rather than polite praise (avoiding what he calls the "mom test"), found no commercial pull in the data, and recommended killing the product himself — a self-initiated call Andrew Ng endorsed on the spot. His framing: "even failure is an innovation, as long as you're clear on what hypothesis you were testing."
+
 ## Leadership
 
 - **Culture:** No-blame postmortems, and engineers who own outcomes rather than tickets. He has run this at Google across a $40B portfolio and at Trellis across 50 engineers.
@@ -565,6 +585,10 @@
 - **How He Leads:** Sets technical direction and writes the code himself, so reviews are grounded rather than delegated. Owns P&L on multi-million-dollar vendor contracts and runs build-vs-buy analysis rather than accepting a vendor demo.
 
 - **Disagreement:** He will take a technical disagreement to senior VPs with the case built rather than let a known flaw ship. On Google's visitor management program he set the evaluation dimensions before he had a preferred answer, assessed 14 vendors and insisted on real PoCs over vendor demos — then showed that the business's selection carried the same duplicate-record flaw that had already killed the predecessor system. He convinced the security architect and his own engineering team, the decision moved to the correctly architected solution, and it shipped: incidents down, duplicate-record failures eliminated, $51M returned over five years.
+
+- **Principles:** Five stated principles: player-coach mentality; grow yourself and grow others; always be learning; carrots not sticks (sticks cost you good people long-term); and "what you measure is what you get." He measures teams by whether people ask why (not just what/how) and explicitly rewards constructive disagreement over silent agreement, backed by a no-blame postmortem culture.
+
+- **Institutional Learning:** At Trellis he created a Center of Excellence per technical specialty and made one architect accountable for each, so lessons from any project in that area got documented and distributed rather than staying locked in one person's head — "gaining the knowledge, if it is not distributed, is as good as not gaining the knowledge at all." He draws a direct contrast with tribal knowledge he later saw at Google, where the same gap led to multiple duplicate internal chat applications.
 
 ## Domain depth
 
