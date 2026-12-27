@@ -29,7 +29,7 @@ export default function SiteFooter() {
           {CHANNELS.map((c) => (
             <li key={c.id}>
               <a
-                href={c.profileUrl}
+                href={c.followUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-channel={c.id}

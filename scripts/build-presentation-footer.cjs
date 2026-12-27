@@ -22,7 +22,7 @@ const shareJs = ts.transpileModule(shareSrc, { compilerOptions: { module: ts.Mod
 
 const data = {
   origin: channels.SITE_ORIGIN,
-  channels: channels.CHANNELS.map((c) => ({ id: c.id, label: c.label, sub: c.sub, url: c.profileUrl })),
+  channels: channels.CHANNELS.map((c) => ({ id: c.id, label: c.label, sub: c.sub, url: c.followUrl })),
   github: channels.GITHUB.profileUrl,
 };
 

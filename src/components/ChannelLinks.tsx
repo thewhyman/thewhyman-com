@@ -11,7 +11,7 @@ export default function ChannelLinks({ className = '' }: { className?: string })
       {CHANNELS.map((c) => (
         <a
           key={c.id}
-          href={c.profileUrl}
+          href={c.followUrl}
           target="_blank"
           rel="noopener noreferrer"
           data-channel={c.id}
