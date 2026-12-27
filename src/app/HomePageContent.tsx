@@ -2,9 +2,8 @@
 
 import React, { useState } from 'react';
 import { motion, Variants } from 'framer-motion';
-import { Cpu, Rocket, Users, ChevronRight, MessageSquare, ShieldCheck, Zap } from 'lucide-react';
+import { Cpu, Rocket, Users, ChevronRight, ShieldCheck, Zap } from 'lucide-react';
 import Link from 'next/link';
-import WhyManConcierge from '../components/WhyManConcierge';
 import SubstackSubscribe from '../components/SubstackSubscribe';
 import InlineSubscribe from '../components/InlineSubscribe';
 import ChannelLinks from '../components/ChannelLinks';
@@ -82,7 +81,7 @@ function PostCard({ post, i }: { post: FeaturedPost; i: number }) {
   );
 }
 
-export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
+export default function HeroPage() {
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: { 
@@ -305,32 +304,6 @@ export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
             </Link>
           </div>
         </div>
-
-        {/* Server-rendered FAQ, passed from the server page so its answers ship
-          in the static HTML rather than behind this client boundary. */}
-      {faq}
-
-      {/* Unified CTA */}
-        <div className="mt-32 flex flex-col items-center">
-          <motion.button 
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => window.dispatchEvent(new CustomEvent('open-concierge'))}
-            className="px-10 py-5 rounded-full bg-white text-black font-black flex items-center gap-4 shadow-[0_0_30px_rgba(255,255,255,0.1)] hover:bg-teal-400 transition-all text-sm uppercase tracking-widest"
-          >
-            <MessageSquare className="w-5 h-5" />
-            Ask Me Anything
-          </motion.button>
-          
-          <div className="mt-8 flex items-center gap-6 text-zinc-400 group cursor-default">
-             <div className="flex -space-x-3 transition-transform group-hover:scale-105">
-                <div className="w-8 h-8 rounded-full bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-[10px] text-indigo-400 font-black uppercase shadow-[0_0_10px_rgba(99,102,241,0.2)]">I</div>
-                <div className="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-[10px] text-teal-400 font-black uppercase shadow-[0_0_10px_rgba(20,184,166,0.2)]">O</div>
-                <div className="w-8 h-8 rounded-full bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-[10px] text-purple-400 font-black uppercase shadow-[0_0_10px_rgba(168,85,247,0.2)]">G</div>
-             </div>
-             <p className="text-xs font-bold tracking-widest uppercase text-zinc-300">Architectural Integrity • Global Operations • AI Governance</p>
-          </div>
-        </div>
       </section>
 
       {/* Subscribe — Substack's own embed, subscribes to thewhyman.blog */}
@@ -345,9 +318,6 @@ export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
 
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-      
-      {/* Concierge Bot */}
-      <WhyManConcierge />
     </main>
   );
 }

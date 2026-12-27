@@ -458,11 +458,8 @@ check('root ProfilePage has Person author attribution',
   profilePages.length === 1 && profilePages[0].author?.['@id'] === `${SITE_URL}/#person`);
 check('ProfilePage dateModified never emits the Unix epoch',
   profilePages.length === 1 && !String(profilePages[0].dateModified).startsWith('1970-'));
-// TWO FAQPage nodes now ship, deliberately: /meet renders all thirteen, and the
-// homepage renders a curated five because the scanner reads the ROOT page. Each
-// must match what ITS page renders, so this is asserted per page rather than
-// globally — a global "exactly one FAQPage with 13 entries" would force the
-// homepage to either omit the schema or emit questions it does not show.
+// Recruiter Q&A lives ONLY on /meet (#recruiter-faq). The homepage carries no FAQ
+// section and no FAQPage schema; /meet renders and describes all thirteen.
 const faqByPage = Object.fromEntries(Object.entries(builtHtml).map(([file, html]) => [
   file,
   collectTypedNodes(extractJsonLd(html, file)).filter((node) => node['@type'] === 'FAQPage'),
@@ -470,14 +467,12 @@ const faqByPage = Object.fromEntries(Object.entries(builtHtml).map(([file, html]
 check('/meet carries exactly one FAQPage with all 13 entries',
   faqByPage['meet.html']?.length === 1 && faqByPage['meet.html'][0].mainEntity?.length === 13,
   `found ${faqByPage['meet.html']?.length ?? 0} nodes, ${faqByPage['meet.html']?.[0]?.mainEntity?.length ?? 0} entries`);
-check('homepage carries exactly one FAQPage with a curated subset',
-  faqByPage['index.html']?.length === 1
-    && faqByPage['index.html'][0].mainEntity?.length > 0
-    && faqByPage['index.html'][0].mainEntity?.length < 13,
-  `found ${faqByPage['index.html']?.length ?? 0} nodes, ${faqByPage['index.html']?.[0]?.mainEntity?.length ?? 0} entries`);
+check('homepage carries NO FAQPage (recruiter Q&A lives only on /meet)',
+  (faqByPage['index.html']?.length ?? 0) === 0,
+  `found ${faqByPage['index.html']?.length ?? 0} nodes`);
 check('no other page carries a FAQPage',
-  Object.entries(faqByPage).every(([file, nodes]) => nodes.length === 0 || file === 'meet.html' || file === 'index.html'),
-  Object.entries(faqByPage).filter(([f, n]) => n.length && !['meet.html', 'index.html'].includes(f)).map(([f]) => f).join(', '));
+  Object.entries(faqByPage).every(([file, nodes]) => nodes.length === 0 || file === 'meet.html'),
+  Object.entries(faqByPage).filter(([f, n]) => n.length && f !== 'meet.html').map(([f]) => f).join(', '));
 check('every FAQ entry has a non-empty question and answer', faqPages.length > 0 && faqPages.every((page) => page.mainEntity?.every((question) =>
   typeof question.name === 'string' && question.name.trim()
     && typeof question.acceptedAnswer?.text === 'string' && question.acceptedAnswer.text.trim())));
@@ -655,17 +650,6 @@ const schemaFaqPairs = (faq?.mainEntity || []).map((question) => ({
 check('all 13 /meet FAQ schema pairs equal canonical.interviewQA',
   JSON.stringify(schemaFaqPairs) === JSON.stringify(canonical.interviewQA));
 
-// And the homepage subset must be drawn from canonical, in canonical's own text.
-const homeFaqPairs = (faqByPage['index.html']?.[0]?.mainEntity || []).map((question) => ({
-  q: question.name,
-  a: question.acceptedAnswer?.text,
-}));
-check('every homepage FAQ pair appears verbatim in canonical.interviewQA',
-  homeFaqPairs.length > 0 && homeFaqPairs.every((pair) => canonical.interviewQA
-    .some((entry) => entry.q === pair.q && entry.a === pair.a)),
-  homeFaqPairs.filter((pair) => !canonical.interviewQA.some((e) => e.q === pair.q && e.a === pair.a))
-    .map((pair) => pair.q).join(' | '));
-
 console.log('\nFAQ DOM/schema equality:');
 console.log('\nJSON-LD script safety:');
 // Asserted against the SHIPPED HTML, not by require()-ing the component.
@@ -687,42 +671,20 @@ for (const [filename, html] of Object.entries(builtHtml)) {
   }
 }
 
-console.log('\nhomepage FAQ:');
+console.log('\nhomepage has no recruiter FAQ:');
 {
-  // The scanner reads the ROOT page, so the homepage carries its own FAQPage.
-  // It must describe EXACTLY what the homepage renders — emitting all thirteen
-  // here while showing five would be invisible schema, scoring the checkpoint
-  // without delivering the content.
   const homeHtml = builtHtml['index.html'];
-  const homeBlocks = extractJsonLd(homeHtml, 'index.html');
-  const homeFaq = collectTypedNodes(homeBlocks).find((n) => n['@type'] === 'FAQPage');
-  check('homepage carries a FAQPage block', Boolean(homeFaq));
-
-  const schemaQs = (homeFaq?.mainEntity || []).map((q) => q.name);
-  const schemaAs = (homeFaq?.mainEntity || []).map((q) => q.acceptedAnswer?.text);
+  const meetQs = canonical.interviewQA.map((e) => e.q);
   const visible = visibleTextOf(homeHtml);
-  check('every homepage FAQ question is visible on the homepage',
-    schemaQs.every((q) => visible.includes(q)),
-    schemaQs.filter((q) => !visible.includes(q)).join(' | '));
-  check('every homepage FAQ answer is visible on the homepage',
-    schemaAs.every((a) => visible.includes(a)),
-    schemaAs.filter((a) => !visible.includes(a)).map((a) => String(a).slice(0, 60)).join(' | '));
-
-  // Inverse direction: nothing rendered that the schema omits.
-  const renderedQs = [...homeHtml.matchAll(/<span class="flex-1[^"]*">([\s\S]*?)<\/span>/g)]
-    .map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim());
-  check('every rendered homepage FAQ question is in the schema',
-    renderedQs.every((q) => schemaQs.includes(q)),
-    renderedQs.filter((q) => !schemaQs.includes(q)).join(' | '));
-
-  // The subset must come from canonical, not be hand-written beside it.
-  const allQs = canonical.interviewQA.map((e) => e.q);
-  check('homepage FAQ is a strict subset of canonical interviewQA',
-    schemaQs.length > 0 && schemaQs.length < allQs.length && schemaQs.every((q) => allQs.includes(q)),
-    `${schemaQs.length} of ${allQs.length}`);
+  check('homepage renders none of the recruiter FAQ questions',
+    meetQs.every((q) => !visible.includes(q)),
+    meetQs.filter((q) => visible.includes(q)).join(' | '));
+  check('homepage has no "Straight answers" FAQ section', !visible.includes('Straight answers'));
+  check('homepage has no inline Ask Me Anything CTA block (floating widget comes from the layout)',
+    !visible.includes('Architectural Integrity • Global Operations'));
   check('/meet still carries the FULL question set',
     (collectTypedNodes(extractJsonLd(builtHtml['meet.html'], 'meet.html'))
-      .find((n) => n['@type'] === 'FAQPage')?.mainEntity || []).length === allQs.length);
+      .find((n) => n['@type'] === 'FAQPage')?.mainEntity || []).length === meetQs.length);
 }
 
 const visibleMeetTextNodes = new Set(extractVisibleTextNodes(builtHtml['meet.html']));
