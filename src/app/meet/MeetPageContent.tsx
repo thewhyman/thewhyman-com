@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion, Variants } from 'framer-motion';
 import { ChevronRight, MessageSquare, Zap, ShieldCheck, Briefcase } from 'lucide-react';
+import Link from 'next/link';
+import RelatedRail from '@/components/hubs/RelatedRail';
 
 type EngagementCard = {
   icon: React.ComponentType<{ className?: string }>;
@@ -177,6 +179,11 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
           >
             I guard my calendar the way I guard production systems — no waste, no noise. The pricing is intentional: it signals that your time matters too. Show up prepared and we&apos;ll move fast.
           </motion.p>
+
+          <p className="-mt-8 mb-16 text-sm text-zinc-500">
+            Proof of work: taught AI to 1,500+ Fortune 500 executives at UC Berkeley Executive Education.{' '}
+            <Link href="/ai" className="font-bold text-teal-400 underline underline-offset-4 hover:text-teal-300">See the AI resources I share with them →</Link>
+          </p>
         </div>
       </header>
 
@@ -264,6 +271,10 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
       {/* Server-rendered FAQ, passed in from the server page so its 13 answers
           ship in the static HTML rather than behind this client boundary. */}
       {children}
+
+      <section className="relative z-10 mx-auto mt-20 max-w-screen-xl px-2 md:px-8">
+        <RelatedRail />
+      </section>
 
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />

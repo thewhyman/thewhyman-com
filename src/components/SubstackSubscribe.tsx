@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import { SUBSTACK_HOME, SUBSTACK_SUBSCRIBE_POST } from '@/data/channels';
 
 /**
  * Native Substack subscribe for thewhyman.blog, styled in the site's Ink theme.
@@ -11,10 +12,7 @@ import React, { useRef, useState } from 'react';
  * This posts the same form the embed itself posts (action /api/v1/free?nojs=true, source=embed, field `email`; verified
  * from the live embed markup) into a hidden iframe, so the visitor never leaves the page or the modal.
  */
-export const SUBSTACK_SUBSCRIBE_URL = 'https://www.thewhyman.blog/api/v1/free?nojs=true';
-export const SUBSTACK_HOME = 'https://www.thewhyman.blog/';
-
-export default function SubstackSubscribe({ id = 'substack' }: { id?: string }) {
+export default function SubstackSubscribe({ id = 'substack', sentExtra }: { id?: string; sentExtra?: React.ReactNode }) {
   const [state, setState] = useState<'idle' | 'sent'>('idle');
   const formRef = useRef<HTMLFormElement>(null);
   const frame = `substack-target-${id}`;
@@ -29,12 +27,13 @@ export default function SubstackSubscribe({ id = 'substack' }: { id?: string }) 
           <a href={SUBSTACK_HOME} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs text-[#9fc4c6] underline underline-offset-4 hover:text-white">
             Nothing arrived? Subscribe on Substack ↗
           </a>
+          {sentExtra && <div className="mt-4 border-t border-[#68CFD2]/30 pt-4 text-left">{sentExtra}</div>}
         </div>
       ) : (
         <form
           ref={formRef}
           method="post"
-          action={SUBSTACK_SUBSCRIBE_URL}
+          action={SUBSTACK_SUBSCRIBE_POST}
           target={frame}
           onSubmit={(e) => {
             const f = e.currentTarget;

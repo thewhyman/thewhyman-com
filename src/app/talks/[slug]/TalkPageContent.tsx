@@ -4,6 +4,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Download, ExternalLink, ArrowRight, ChevronRight, MessageSquare } from 'lucide-react';
 import Link from 'next/link';
+import RelatedRail from '@/components/hubs/RelatedRail';
+import { resolveSubstackUrl } from '@/data/talk-links';
 import type { Talk, ThemeColor, AccentColor, LinkedInPost } from '@/data/talks';
 
 const themeColorMap: Record<ThemeColor, string> = {
@@ -283,7 +285,7 @@ export default function TalkPageContent({ talk }: { talk: Talk }) {
             </p>
           </div>
           <a
-            href={talk.substackUrl}
+            href={resolveSubstackUrl(talk.substackUrl)}
             target="_blank"
             rel="noopener noreferrer"
             className="shrink-0 flex items-center gap-2 h-12 px-8 rounded-xl bg-teal-500 text-black font-black text-xs uppercase tracking-widest hover:bg-emerald-400 transition-all"
@@ -291,6 +293,8 @@ export default function TalkPageContent({ talk }: { talk: Talk }) {
             Read on Substack <ArrowRight className="w-4 h-4" />
           </a>
         </motion.div>
+
+        <RelatedRail current="talks" className="mt-20" />
       </section>
     </main>
   );

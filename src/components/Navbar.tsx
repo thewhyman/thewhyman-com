@@ -8,21 +8,22 @@ import { NAVBAR_EXTERNAL_LINKS } from '@/data/navbarExternalLinks';
 
 const PRODUCTS = NAVBAR_EXTERNAL_LINKS.products;
 
-const THOUGHT_LINKS = [
-  { label: 'Thought Leadership', href: '/#thought-leadership', external: false },
-  { label: 'Resources', href: '/resources', external: false },
-  { label: 'Talks', href: '/talks', external: false },
-  { label: 'AI Resources', href: '/ai', external: false },
-  { label: 'Crypto Reading Order', href: '/crypto', external: false },
+// Single list drives desktop dropdown + mobile accordion so the two can never drift.
+export const RESOURCE_LINKS = [
+  { label: 'Articles', href: '/#thought-leadership' },
+  { label: 'AI Resources', href: '/ai' },
+  { label: 'Crypto Resources', href: '/crypto' },
+  { label: 'Talks', href: '/talks' },
+  { label: 'All Resources', href: '/resources' },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<'products' | 'thought' | null>(null);
-  const [mobileExpanded, setMobileExpanded] = useState<'products' | 'thought' | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<'products' | 'resources' | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<'products' | 'resources' | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  function openDrop(which: 'products' | 'thought') {
+  function openDrop(which: 'products' | 'resources') {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setOpenDropdown(which);
   }
@@ -100,18 +101,18 @@ export default function Navbar() {
           </AnimatePresence>
         </div>
 
-        {/* Thought Leadership dropdown */}
+        {/* Resources dropdown */}
         <div
           className="relative"
-          onMouseEnter={() => openDrop('thought')}
+          onMouseEnter={() => openDrop('resources')}
           onMouseLeave={closeDrop}
         >
           <button className="flex items-center gap-1 hover:text-purple-400 transition-colors">
-            Thought Leadership
-            <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${openDropdown === 'thought' ? 'rotate-180' : ''}`} />
+            Resources
+            <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${openDropdown === 'resources' ? 'rotate-180' : ''}`} />
           </button>
           <AnimatePresence>
-            {openDropdown === 'thought' && (
+            {openDropdown === 'resources' && (
               <motion.div
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -121,7 +122,7 @@ export default function Navbar() {
                 onMouseLeave={closeDrop}
                 className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-52 bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl"
               >
-                {THOUGHT_LINKS.map((t) => (
+                {RESOURCE_LINKS.map((t) => (
                   <Link
                     key={t.label}
                     href={t.href}
@@ -149,17 +150,8 @@ export default function Navbar() {
           onClick={() => window.dispatchEvent(new CustomEvent('open-follow'))}
           className="rounded-xl bg-teal-400 px-4 py-3 font-black text-black transition-colors hover:bg-white"
         >
-          Follow everywhere
+          Follow
         </button>
-
-        <div className="hidden 2xl:flex items-center gap-4">
-          <a href={NAVBAR_EXTERNAL_LINKS.profiles.github.href} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          </a>
-          <a href={NAVBAR_EXTERNAL_LINKS.profiles.linkedin.href} target="_blank" rel="noopener noreferrer" className="hover:text-[#0A66C2] transition-colors" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-        </div>
 
         <Link
           href="/meet"
@@ -176,7 +168,7 @@ export default function Navbar() {
           onClick={() => { setIsOpen(false); window.dispatchEvent(new CustomEvent('open-follow')); }}
           className="rounded-lg bg-teal-400 px-3 py-2 text-[11px] font-black uppercase tracking-wider text-black"
         >
-          Follow all
+          Follow
         </button>
         <button
           onClick={() => setIsOpen(!isOpen)}
@@ -270,17 +262,17 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
-            {/* Thought Leadership accordion */}
+            {/* Resources accordion */}
             <div className="flex flex-col gap-0">
               <button
-                onClick={() => setMobileExpanded(mobileExpanded === 'thought' ? null : 'thought')}
+                onClick={() => setMobileExpanded(mobileExpanded === 'resources' ? null : 'resources')}
                 className="group flex items-center justify-between text-xl font-black uppercase tracking-[0.2em] text-zinc-400 hover:text-purple-400 transition-all"
               >
-                <span>Thought Leadership</span>
-                <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileExpanded === 'thought' ? 'rotate-180 text-purple-400' : ''}`} />
+                <span>Resources</span>
+                <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileExpanded === 'resources' ? 'rotate-180 text-purple-400' : ''}`} />
               </button>
               <AnimatePresence>
-                {mobileExpanded === 'thought' && (
+                {mobileExpanded === 'resources' && (
                   <motion.div
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
@@ -289,7 +281,7 @@ export default function Navbar() {
                     className="overflow-hidden"
                   >
                     <div className="pt-4 pl-4 flex flex-col gap-4 border-l border-purple-400/20 ml-2 mt-3">
-                      {THOUGHT_LINKS.map((t) => (
+                      {RESOURCE_LINKS.map((t) => (
                         <Link
                           key={t.label}
                           href={t.href}
@@ -342,14 +334,6 @@ export default function Navbar() {
             </div>
 
             <div className="mt-auto mb-12 flex flex-col gap-6">
-              <div className="flex items-center gap-6">
-                <a href="https://github.com/thewhyman" target="_blank" rel="noopener noreferrer" className="text-zinc-600 hover:text-white transition-colors">
-                  <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-                <a href="https://linkedin.com/in/thewhyman" target="_blank" rel="noopener noreferrer" className="text-zinc-600 hover:text-[#0A66C2] transition-colors">
-                  <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                </a>
-              </div>
               <div className="flex flex-col gap-2">
                 <span className="text-[10px] font-black text-zinc-600 tracking-widest uppercase">The Architect</span>
                 <span className="text-xl font-bold tracking-tight text-zinc-400">Anand Vallamsetla</span>

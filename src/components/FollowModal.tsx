@@ -4,18 +4,15 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Check, X } from 'lucide-react';
 import SubstackSubscribe from './SubstackSubscribe';
+import ShareBar from './ShareBar';
+import { CHANNEL_BY_ID, FOLLOW_ALL_CHANNELS } from '@/data/channels';
 
 /** One-shot "Follow everywhere" dialog. Opens: automatically on first visit to "/", and any time via the
  *  `open-follow` window event (header button). Skip / Escape / backdrop / close store dismissal in
  *  localStorage so repeat visitors are not blocked; the header button always reopens it. */
 export const FOLLOW_DISMISSED_KEY = 'twm-follow-dismissed';
 
-const PLATFORMS = [
-  { id: 'linkedin', sub: 'Daily posts on AI & leadership', label: 'LinkedIn', cta: 'Follow', href: 'https://www.linkedin.com/in/thewhyman/' },
-  { id: 'x', sub: 'Daily takes & threads', label: 'X', cta: 'Follow @thewhyman', href: 'https://x.com/intent/follow?screen_name=thewhyman' },
-  { id: 'instagram', sub: 'Visual takeaways & quote cards', label: 'Instagram', cta: 'Follow @anandvallam', href: 'https://www.instagram.com/anandvallam/' },
-  { id: 'youtube', sub: 'Occasional watch lists & playlists', label: 'YouTube', cta: 'Subscribe', href: 'https://www.youtube.com/@thewhyman007?sub_confirmation=1' },
-] as const;
+const PLATFORMS = FOLLOW_ALL_CHANNELS.map((c) => ({ id: c.id, sub: c.sub, label: c.label, cta: c.cta, href: c.followUrl }));
 
 /** Open a URL in a new tab keeping noopener + noreferrer semantics AND a usable handle.
  *  window.open(url, '_blank', 'noopener,noreferrer') always returns null per the HTML spec, even when the tab
@@ -143,8 +140,8 @@ export default function FollowModal() {
 
         <section className="mt-6" aria-label="Subscribe on Substack">
           <h3 className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#68CFD2]">Newsletter · Substack</h3>
-          <p className="mb-2 mt-0.5 text-xs font-normal text-[#9fc4c6]">Weekly articles to your inbox</p>
-          <SubstackSubscribe id="modal" />
+          <p className="mb-2 mt-0.5 text-xs font-normal text-[#9fc4c6]">{CHANNEL_BY_ID.substack.sub}</p>
+          <SubstackSubscribe id="modal" sentExtra={<ShareBar heading="Know someone who'd like this?" note="Recommend this page to a friend in one click." />} />
         </section>
 
         <div className="mt-5">

@@ -408,10 +408,23 @@ console.log('\nJSON-LD anti-fabrication contract:');
 const canonical = JSON.parse(readText(path.join(ROOT, 'data/canonical.json')));
 const linkedin = JSON.parse(readText(path.join(ROOT, 'data/linkedin_public.json')));
 const sourceLeaves = new Set([...collectStringLeaves(canonical), ...collectStringLeaves(linkedin)]);
+// Pages that carry a per-page WebPage/CollectionPage node (in addition to the site-wide Person + WebSite graph).
+const PAGE_NODE_FILES = [
+  'meet.html', 'resources.html', 'ai.html', 'crypto.html', 'talks.html', 'build-details.html', 'invent-details.html', 'lead-details.html',
+  ...fs.readdirSync(path.join(OUT, 'talks')).filter((f) => f.endsWith('.html')).map((f) => `talks/${f}`),
+];
 const builtHtml = {
   'index.html': readText(path.join(OUT, 'index.html')),
   'meet.html': readText(path.join(OUT, 'meet.html')),
+  ...Object.fromEntries(PAGE_NODE_FILES.map((f) => [f, readText(path.join(OUT, f))])),
 };
+// A page node may only restate the page's OWN public <title> and <meta name="description">, read from the built HTML.
+const pageMetaFor = (html) => ({
+  name: decodeEntities((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ''),
+  description: decodeEntities((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || ''),
+});
+let currentPageMeta = null;
+let pageNodeCount = 0;
 const blocksByFile = {};
 let jsonLdError = '';
 try {
@@ -470,10 +483,11 @@ check('every FAQ entry has a non-empty question and answer', faqPages.length > 0
     && typeof question.acceptedAnswer?.text === 'string' && question.acceptedAnswer.text.trim())));
 
 const externalRouteSource = readText(path.join(ROOT, 'src/data/navbarExternalLinks.ts'));
-const productRouteSource = externalRouteSource.match(/products:\s*\[([\s\S]*?)\],\s*profiles:/)?.[1] || '';
-const profileRouteSource = externalRouteSource.match(/profiles:\s*\{([\s\S]*?)\n  \},\n\};/)?.[1] || '';
+const productRouteSource = externalRouteSource.match(/products:\s*\[([\s\S]*?)\n  \],/)?.[1] || '';
+// Personal-profile URLs now live in the single channel config (src/data/channels.ts): the 5 channels + GitHub.
+const channelsSource = readText(path.join(ROOT, 'src/data/channels.ts'));
 const declaredProductUrls = [...productRouteSource.matchAll(/\bhref:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
-const declaredPersonalProfileUrls = [...profileRouteSource.matchAll(/\bhref:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
+const declaredPersonalProfileUrls = [...channelsSource.matchAll(/\bprofileUrl:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
 const expectedCommitDate = execFileSync(
   'git',
   ['-C', ROOT, 'log', '-1', '--format=%cI', '--', ...SOURCE_COMMIT_PATHS],
@@ -482,13 +496,13 @@ const expectedCommitDate = execFileSync(
 const ALLOWED_PROPERTIES = new Set([
   '@context', '@graph', '@type', '@id', 'name', 'jobTitle', 'description', 'url',
   'knowsAbout', 'alumniOf', 'worksFor', 'sameAs', 'dateModified', 'mainEntity',
-  'author', 'acceptedAnswer', 'text',
+  'author', 'acceptedAnswer', 'text', 'isPartOf', 'about',
 ]);
 const ALLOWED_STRUCTURAL_VALUES = new Set([
   'https://schema.org', 'Person', 'Organization', 'EducationalOrganization', 'WebSite',
-  'ProfilePage', 'FAQPage', 'Question', 'Answer',
+  'ProfilePage', 'FAQPage', 'Question', 'Answer', 'WebPage', 'CollectionPage',
 ]);
-const ALLOWED_IDS = new Set(['#person', '#website', '#profile']);
+const ALLOWED_IDS = new Set(['#person', '#website', '#profile', '#webpage']);
 const classCounts = { 1: 0, 2: 0, 3: 0 };
 const classificationErrors = [];
 
@@ -535,6 +549,15 @@ function classifyJsonLd(value, location = '$', schemaType = '') {
         || (currentType === 'Question' && key === 'name')
         || (currentType === 'Answer' && key === 'text')
       );
+      const isPageMeta = (currentType === 'WebPage' || currentType === 'CollectionPage') && ['name', 'description'].includes(key);
+      if (isPageMeta) {
+        classCounts[1]++;
+        if (key === 'name') pageNodeCount++;
+        if (!currentPageMeta || !currentPageMeta[key] || child !== currentPageMeta[key]) {
+          classificationErrors.push(`${childLocation}: page ${key} ${JSON.stringify(child)} is not the page's own public ${key === 'name' ? '<title>' : 'meta description'}`);
+        }
+        continue;
+      }
       if (isClass1) {
         classCounts[1]++;
         if (!sourceLeaves.has(child)) classificationErrors.push(`${childLocation}: Class-1 value has no canonical JSON source`);
@@ -570,7 +593,23 @@ function classifyJsonLd(value, location = '$', schemaType = '') {
 }
 
 for (const [filename, blocks] of Object.entries(blocksByFile)) {
+  currentPageMeta = pageMetaFor(builtHtml[filename]);
   blocks.forEach((block, index) => classifyJsonLd(block, `${filename}[${index}]`));
+}
+check('every public page in PAGE_NODE_FILES ships exactly one WebPage/CollectionPage node tied to Person + WebSite',
+  PAGE_NODE_FILES.every((f) => {
+    const nodes = (collectTypedNodes(blocksByFile[f]) || []).filter((n) => n['@type'] === 'WebPage' || n['@type'] === 'CollectionPage');
+    return nodes.length === 1 && nodes[0].isPartOf?.['@id'] === `${SITE_URL}/#website` && nodes[0].about?.['@id'] === `${SITE_URL}/#person`;
+  }));
+check('page-node name/description were exercised and each equals the page public title/description', pageNodeCount === PAGE_NODE_FILES.length, `${pageNodeCount} of ${PAGE_NODE_FILES.length}`);
+// Mutation guard: a fabricated description MUST be rejected by the same classifier.
+{
+  const before = classificationErrors.length;
+  currentPageMeta = { name: 'Real title', description: 'Real description' };
+  classifyJsonLd({ '@type': 'WebPage', '@id': `${SITE_URL}/ai#webpage`, url: `${SITE_URL}/ai`, name: 'Real title', description: 'A fabricated claim' }, 'mutation');
+  const caught = classificationErrors.length === before + 1;
+  classificationErrors.length = before; // discard the intentional error
+  check('classifier rejects a page description that is not the page public description', caught);
 }
 check('Class 1: every biographical/FAQ leaf equals a canonical JSON value',
   !classificationErrors.some((error) => /Class-1/.test(error)),

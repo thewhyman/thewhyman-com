@@ -2,10 +2,17 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Zap, ArrowUpRight, Pin, PenLine, Code2 } from 'lucide-react';
+import { ExternalLink, Zap, ArrowUpRight, Pin, PenLine, Code2, Mic, Layers } from 'lucide-react';
+import Link from 'next/link';
 import linkedinData from '../../../data/linkedin_public.json';
 import substackPosts from '../../../data/substack_posts.json';
 import RouteCTA from '../../components/RouteCTA';
+import FollowButton from '../../components/FollowButton';
+import ResourceSubNav from '../../components/hubs/ResourceSubNav';
+import HubCard from '../../components/hubs/HubCard';
+import { talks } from '../../data/talks';
+import { SUBSTACK_HOME } from '../../data/channels';
+import { resourceImage } from '../../data/resourceImage';
 
 // The Substack feed is refetched on every build. It also carries Substack's own
 // referral/housekeeping posts, which are not articles — drop them so the section
@@ -21,6 +28,22 @@ function getInitials(title: string): string {
   if (words.length === 0) return 'W';
   if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
   return (words[0][0] + words[1][0]).toUpperCase();
+}
+
+/** Substack post thumbnail with a clean tile fallback (never a broken image). */
+function ArticleImage({ src }: { src?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) {
+    return (
+      <div aria-hidden="true" className="-mx-6 -mt-6 mb-5 flex aspect-video items-center justify-center rounded-t-[inherit] border-b border-white/5 bg-gradient-to-br from-[#0f2f34] to-[#071a1d]">
+        <PenLine className="w-8 h-8 text-teal-400/60" />
+      </div>
+    );
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt="" aria-hidden="true" loading="lazy" decoding="async" onError={() => setFailed(true)} className="-mx-6 -mt-6 mb-5 aspect-video w-[calc(100%+3rem)] max-w-none rounded-t-[inherit] border-b border-white/5 bg-zinc-900 object-cover" />
+  );
 }
 
 function PinnedCard({ post, i }: { post: FeaturedPost; i: number }) {
@@ -78,17 +101,9 @@ function PinnedCard({ post, i }: { post: FeaturedPost; i: number }) {
 }
 
 
-const decks = [
-  {
-    title: 'AI Resources',
-    embedUrl: 'https://docs.google.com/presentation/d/15IxsbAc0x_dOALrvXwgNxY7Kc67U4sunudrVTYAD5gs/embed?start=false&loop=false',
-    viewUrl: 'https://docs.google.com/presentation/d/15IxsbAc0x_dOALrvXwgNxY7Kc67U4sunudrVTYAD5gs/edit',
-  },
-  {
-    title: 'Blockchain Resources',
-    embedUrl: 'https://docs.google.com/presentation/d/1t7uV8uUH1p3pMirrqQgG-87_YN1NCH7dulpjKD4K5u0/embed?start=false&loop=false',
-    viewUrl: 'https://docs.google.com/presentation/d/1t7uV8uUH1p3pMirrqQgG-87_YN1NCH7dulpjKD4K5u0/edit',
-  },
+const originalDecks = [
+  { title: 'AI Resources', viewUrl: 'https://docs.google.com/presentation/d/15IxsbAc0x_dOALrvXwgNxY7Kc67U4sunudrVTYAD5gs/edit' },
+  { title: 'Blockchain Resources', viewUrl: 'https://docs.google.com/presentation/d/1t7uV8uUH1p3pMirrqQgG-87_YN1NCH7dulpjKD4K5u0/edit' },
 ];
 
 export default function ResourcesPage() {
@@ -120,11 +135,13 @@ export default function ResourcesPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="max-w-2xl text-xl text-zinc-400 mb-20 leading-relaxed"
+          className="max-w-2xl text-xl text-zinc-400 mb-10 leading-relaxed"
         >
           Writing, open source, and decks — on agentic harnesses, evaluation architecture,
           applied AI, and blockchain.
         </motion.p>
+
+        <ResourceSubNav current="all" className="mb-16" />
 
         {/* Pinned */}
         <div className="mb-24">
@@ -141,14 +158,14 @@ export default function ResourcesPage() {
 
         {/* Latest Writing — pulled live from the Substack feed at build time */}
         {articles.length > 0 && (
-          <div className="mb-24">
+          <div id="articles" className="mb-24 scroll-mt-28">
             <div className="flex items-center justify-between mb-8 flex-wrap gap-3">
               <div className="flex items-center gap-2">
                 <PenLine className="w-3 h-3 text-teal-400" />
                 <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase">Latest Writing</div>
               </div>
               <a
-                href="https://www.thewhyman.blog"
+                href={SUBSTACK_HOME}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-[11px] font-black text-zinc-500 hover:text-teal-400 transition-colors uppercase tracking-widest"
@@ -169,6 +186,7 @@ export default function ResourcesPage() {
                   transition={{ delay: i * 0.1 }}
                   className="glass-card p-6 group hover:border-teal-500/30 transition-all border-white/5 flex flex-col"
                 >
+                  <ArticleImage src={post.image} />
                   <div className="flex items-center justify-between mb-3">
                     <div className="text-[10px] font-black text-teal-400 tracking-widest uppercase">{post.date}</div>
                     <ArrowUpRight className="w-4 h-4 text-zinc-700 group-hover:text-teal-400 transition-colors" />
@@ -184,7 +202,7 @@ export default function ResourcesPage() {
         )}
 
         {/* Open source */}
-        <div className="mb-24">
+        <div id="open-source" className="mb-24 scroll-mt-28">
           <div className="flex items-center gap-2 mb-8">
             <Code2 className="w-3 h-3 text-teal-400" />
             <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase">Open Source</div>
@@ -198,6 +216,8 @@ export default function ResourcesPage() {
             viewport={{ once: true }}
             className="glass-card p-8 border-white/5 hover:border-teal-500/30 transition-all flex flex-col md:flex-row md:items-center gap-6 group"
           >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/codi/co-dialectic-preview.png" alt="Co-Dialectic preview" loading="lazy" decoding="async" className="w-full md:w-72 shrink-0 rounded-xl border border-white/10 object-cover" />
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-3">
                 <h3 className="text-2xl font-black text-white group-hover:text-teal-300 transition-colors">Co-Dialectic</h3>
@@ -221,39 +241,53 @@ export default function ResourcesPage() {
           </motion.a>
         </div>
 
-        {/* Decks */}
-        <div className="space-y-16">
-          {decks.map((deck, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.15 }}
-              className="glass-card p-8 border-white/5"
-            >
-              <div className="flex items-center justify-between mb-6">
-                <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase">{deck.title}</div>
-                <a
-                  href={deck.viewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-[11px] font-black text-zinc-500 hover:text-teal-400 transition-colors uppercase tracking-widest"
-                >
-                  Open full screen <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-              <div className="w-full rounded-xl overflow-hidden border border-white/5 bg-black aspect-video">
-                <iframe
-                  src={deck.embedUrl}
-                  className="w-full h-full"
-                  allowFullScreen
-                  title={deck.title}
-                />
-              </div>
-            </motion.div>
-          ))}
+        {/* Talks strip */}
+        <div className="mb-24">
+          <div className="flex items-center justify-between mb-8 flex-wrap gap-3">
+            <div className="flex items-center gap-2">
+              <Mic className="w-3 h-3 text-teal-400" />
+              <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase">Talks</div>
+            </div>
+            <Link href="/talks" className="flex items-center gap-2 text-[11px] font-black text-zinc-500 hover:text-teal-400 transition-colors uppercase tracking-widest">
+              All talks <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {talks.map((t) => (
+              <Link key={t.slug} href={`/talks/${t.slug}`} className="glass-card p-0 group hover:border-teal-500/30 transition-all border-white/5 flex flex-col overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={resourceImage(t.videoUrl) ?? `/talks/${t.slug}.png`} alt={t.title} width={1280} height={720} loading="lazy" decoding="async" className="aspect-video w-full object-cover border-b border-white/5" />
+                <div className="p-5">
+                  <div className="text-[10px] font-black text-teal-400 tracking-widest uppercase mb-2">{t.date}</div>
+                  <h3 className="text-sm font-bold text-white leading-snug group-hover:text-teal-300 transition-colors">{t.title}</h3>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
+
+        {/* AI + Crypto hubs (replace the two embedded Google Slides decks; the originals stay one click away) */}
+        <div className="mb-8">
+          <div className="flex items-center gap-2 mb-8">
+            <Layers className="w-3 h-3 text-teal-400" />
+            <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase">AI & Crypto Resources</div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <HubCard hub="ai" />
+            <HubCard hub="crypto" />
+          </div>
+          <p className="mt-4 text-xs text-zinc-500">
+            Original decks:{' '}
+            {originalDecks.map((d, i) => (
+              <React.Fragment key={d.title}>
+                {i > 0 && ' · '}
+                <a href={d.viewUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-teal-400">{d.title} ↗</a>
+              </React.Fragment>
+            ))}
+          </p>
+        </div>
+
+        <FollowButton className="mt-12" />
 
         <RouteCTA />
       </section>

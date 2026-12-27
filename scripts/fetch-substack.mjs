@@ -5,7 +5,8 @@
  * Runs as part of the prebuild step.
  */
 
-import { writeFileSync } from 'fs';
+import { writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'fs';
+import { createHash } from 'crypto';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -13,6 +14,26 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUTPUT = join(__dirname, '../data/substack_posts.json');
 const FEED_URL = 'https://thewhyman.substack.com/feed';
 const MAX_POSTS = 4;
+const IMG_DIR = join(__dirname, '../public/substack-images');
+
+/** Download a post image into public/substack-images/ so pages never depend on an expiring Substack CDN URL.
+ *  Returns the local site path, or '' on any failure (the caller then keeps the remote URL; components fall back to a tile). */
+async function vendorImage(postUrl, remote) {
+  if (!remote) return '';
+  const file = `${createHash('sha1').update(postUrl).digest('hex').slice(0, 12)}.jpg`;
+  try {
+    const { default: sharp } = await import('sharp');
+    const big = remote.replace(/w_\d+/, 'w_720'); // feed thumbnails are w_256; cards render ~380px
+    const r = await fetch(big, { headers: { 'User-Agent': 'thewhyman-com-build/1.0' } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    mkdirSync(IMG_DIR, { recursive: true });
+    await sharp(Buffer.from(await r.arrayBuffer())).resize({ width: 720, withoutEnlargement: true }).jpeg({ quality: 80, mozjpeg: true }).toFile(join(IMG_DIR, file));
+    return `/substack-images/${file}`;
+  } catch (e) {
+    console.log(`  (could not vendor image for ${postUrl}: ${e.message})`);
+    return existsSync(join(IMG_DIR, file)) ? `/substack-images/${file}` : '';
+  }
+}
 
 function parseDate(pubDate) {
   try {
@@ -85,6 +106,16 @@ async function main() {
       image,
     };
   });
+
+  for (const p of posts) {
+    const local = await vendorImage(p.url, p.image);
+    if (local) p.image = local; // else keep the remote URL as a last resort
+  }
+  // drop vendored images no current post references
+  if (existsSync(IMG_DIR)) {
+    const keep = new Set(posts.map((p) => p.image.split('/').pop()));
+    for (const f of readdirSync(IMG_DIR)) if (!keep.has(f)) unlinkSync(join(IMG_DIR, f));
+  }
 
   writeFileSync(OUTPUT, JSON.stringify(posts, null, 2));
   console.log(`Wrote ${posts.length} posts to data/substack_posts.json`);

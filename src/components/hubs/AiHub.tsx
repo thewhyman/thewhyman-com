@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Search, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, FileText, GraduationCap, Play, Search, Users, Wrench, X } from 'lucide-react';
+import { resourceImage } from '@/data/resourceImage';
 import type { AiCategory, AiResource } from '@/data/aiResources';
 
 function matches(item: AiResource, cat: AiCategory, q: string): boolean {
@@ -13,9 +14,65 @@ function matches(item: AiResource, cat: AiCategory, q: string): boolean {
   return q.split(/\s+/).every((t) => hay.includes(t));
 }
 
+const isYouTubeVideo = (u?: string) => !!u && /youtube\.com\/watch|youtu\.be\//.test(u);
+const isPlay = (item: AiResource) => isYouTubeVideo(item.url) || /video|podcast|ted|playlist|movie|series|documentary/i.test(item.kind);
+
+function KindIcon({ kind }: { kind: string }) {
+  const k = kind.toLowerCase();
+  const cls = 'h-8 w-8 text-[#3AA7AB]';
+  if (/book/.test(k)) return <BookOpen className={cls} aria-hidden="true" />;
+  if (/course/.test(k)) return <GraduationCap className={cls} aria-hidden="true" />;
+  if (/video|podcast|ted|playlist|movie|series|documentary|youtube/.test(k)) return <Play className={cls} aria-hidden="true" />;
+  if (/community|person/.test(k)) return <Users className={cls} aria-hidden="true" />;
+  if (/tool/.test(k)) return <Wrench className={cls} aria-hidden="true" />;
+  return <FileText className={cls} aria-hidden="true" />;
+}
+
+/** Card media: vendored image when present, otherwise a clean typographic tile (never a broken image). */
+function CardMedia({ item, src }: { item: AiResource; src?: string }) {
+  const [failed, setFailed] = useState(false);
+  const isBook = /book/i.test(item.kind);
+  const box = isBook ? 'h-60' : 'aspect-video';
+  const play = isPlay(item);
+  const showImg = !!src && !failed;
+  const inner = showImg ? (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={isBook ? `Cover of ${item.title}` : ''}
+        aria-hidden={isBook ? undefined : true}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        className={isBook ? 'h-full w-auto max-w-full rounded-sm object-contain shadow-[0_8px_24px_-6px_rgba(0,0,0,0.7)]' : 'h-full w-full object-cover'}
+      />
+      {play && !isBook && (
+        <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-black/60 ring-1 ring-white/40"><Play className="ml-0.5 h-5 w-5 fill-white text-white" /></span>
+        </span>
+      )}
+    </>
+  ) : (
+    <div data-fallback="true" className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center">
+      <KindIcon kind={item.kind} />
+      {isBook ? <span className="line-clamp-3 text-sm font-extrabold leading-snug text-white [text-wrap:balance]">{item.title}</span> : <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#3AA7AB]">{item.kind}</span>}
+      {isBook && item.by && <span className="line-clamp-1 text-[11px] text-[#9fc4c6]">{item.by}</span>}
+    </div>
+  );
+  return (
+    <div className={`relative mb-4 flex w-full items-center justify-center overflow-hidden rounded-xl bg-[#071a1d] ${isBook && showImg ? 'py-3' : ''} ${box}`} style={showImg ? undefined : { background: 'linear-gradient(135deg,#0f2f34,#071a1d)' }}>
+      {inner}
+    </div>
+  );
+}
+
 function Card({ item }: { item: AiResource }) {
+  const src = item.image ?? resourceImage(item.url);
+  const media = <CardMedia item={item} src={src} />;
   return (
     <li className="group flex flex-col rounded-2xl border border-[#3AA7AB]/20 bg-[#0C262A]/70 p-5 transition-colors hover:border-[#68CFD2]/60">
+      {item.url && !item.unavailable ? <a href={item.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">{media}</a> : media}
       <div className="mb-2 flex items-center justify-between gap-2">
         <span className="rounded-full bg-[#3AA7AB]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#68CFD2]">{item.kind}</span>
         {item.url ? <ArrowUpRight className="h-4 w-4 text-[#3AA7AB]/60 transition-colors group-hover:text-[#68CFD2]" aria-hidden="true" /> : null}

@@ -12,6 +12,8 @@
  *  - raixyz.bio (slide 1 "AI Tools") is excluded: it does not resolve (verified 2026-12-26).
  */
 
+import { YT_CHANNEL } from '@/data/channels';
+
 export type AiLink = { label: string; url: string };
 
 export type AiResource = {
@@ -22,6 +24,7 @@ export type AiResource = {
   url?: string; // absent = the deck gave no link (shown as plain text)
   unavailable?: boolean; // original link is currently dead; entry is kept
   more?: AiLink[]; // additional deck links for the same item
+  image?: string; // vendored local image (book cover verified against the title, or a branded card). Missing = harvested thumb or kind tile
 };
 
 export type AiCategory = {
@@ -84,13 +87,13 @@ export const AI_CATEGORIES: AiCategory[] = [
     title: 'Books',
     blurb: 'We All Are Going To Be OK - if we do our part well!',
     items: [
-      { title: '21 Lessons for the 21st Century', kind: 'Book', by: 'Yuval Noah Harari', url: `${T}21-lessons-for-the-21st-century_yuval-noah-harari/18874265/` },
-      { title: 'Solve for Happy: Engineering Your Path to Joy', kind: 'Book', by: 'Mo Gawdat', url: `${T}solve-for-happy-engineering-your-path-to-joy_mo-gawdat/11649698/` },
-      { title: 'The Singularity Is Nearer', kind: 'Book', by: 'Ray Kurzweil', url: `${T}the-singularity-is-nearer_ray-kurzweil/38316446/` },
-      { title: 'Who Moved My Cheese?', kind: 'Book', by: 'Spencer Johnson, M.D.', url: `${T}who-moved-my-cheese-an-a-mazing-way-to-deal-with-change-in-your-work-and-in-your-life_spencer-johnson/251648/` },
-      { title: 'The Present', kind: 'Book', by: 'Spencer Johnson', url: `${T}the-present--the-secret-to-enjoying-your-work-and-life-now-by-spencer-johnson/246022/` },
-      { title: 'The Almanack of Naval Ravikant', kind: 'Book', by: 'Naval Ravikant, with Eric Jorgenson', url: `${T}the-almanack-of-naval-ravikant-a-guide-to-wealth-and-happiness/26886788/` },
-      { title: 'Start with Why', kind: 'Book', by: 'Simon Sinek', url: `${T}start-with-why-how-great-leaders-inspire-everyone-to-take-action_simon-sinek/256446/` },
+      { title: '21 Lessons for the 21st Century', kind: 'Book', image: '/ai/covers/21-lessons-for-the-21st-century.jpg', by: 'Yuval Noah Harari', url: `${T}21-lessons-for-the-21st-century_yuval-noah-harari/18874265/` },
+      { title: 'Solve for Happy: Engineering Your Path to Joy', kind: 'Book', image: '/ai/covers/solve-for-happy.jpg', by: 'Mo Gawdat', url: `${T}solve-for-happy-engineering-your-path-to-joy_mo-gawdat/11649698/` },
+      { title: 'The Singularity Is Nearer', kind: 'Book', image: '/ai/covers/the-singularity-is-nearer.jpg', by: 'Ray Kurzweil', url: `${T}the-singularity-is-nearer_ray-kurzweil/38316446/` },
+      { title: 'Who Moved My Cheese?', kind: 'Book', image: '/ai/covers/who-moved-my-cheese.jpg', by: 'Spencer Johnson, M.D.', url: `${T}who-moved-my-cheese-an-a-mazing-way-to-deal-with-change-in-your-work-and-in-your-life_spencer-johnson/251648/` },
+      { title: 'The Present', kind: 'Book', image: '/ai/covers/the-present.jpg', by: 'Spencer Johnson', url: `${T}the-present--the-secret-to-enjoying-your-work-and-life-now-by-spencer-johnson/246022/` },
+      { title: 'The Almanack of Naval Ravikant', kind: 'Book', image: '/ai/covers/the-almanack-of-naval-ravikant.jpg', by: 'Naval Ravikant, with Eric Jorgenson', url: `${T}the-almanack-of-naval-ravikant-a-guide-to-wealth-and-happiness/26886788/` },
+      { title: 'Start with Why', kind: 'Book', image: '/ai/covers/start-with-why.jpg', by: 'Simon Sinek', url: `${T}start-with-why-how-great-leaders-inspire-everyone-to-take-action_simon-sinek/256446/` },
       { title: 'Exponential Organizations 2.0', kind: 'Book', by: 'Salim Ismail, Peter H. Diamandis, Michael S. Malone', url: `${T}exponential-organizations-20-the-new-playbook-for-10x-growth-and-impact/50246325/` },
       {
         title: 'Neural Networks and Deep Learning',
@@ -185,8 +188,8 @@ export const AI_CATEGORIES: AiCategory[] = [
     title: 'YouTube: Why / What / How Playlists',
     blurb: 'The Why Man on YouTube keeps playlists for each topic. Verified against the channel: the AI topic has one playlist; separate AI WHY / HOW / WHAT playlists were not found.',
     items: [
-      { title: 'The Why Man (@thewhyman007)', kind: 'YouTube channel', note: 'Subscribe for the Why / What / How playlists on every topic.', url: 'https://www.youtube.com/@thewhyman007' },
-      { title: 'Artificial Intelligence: Must Watch', kind: 'YouTube playlist', by: 'The Why Man', url: 'https://www.youtube.com/playlist?list=PLlZOlowYsk_LBE8t7BNeQgIABsxK4fmnF' },
+      { title: 'The Why Man (@thewhyman007)', kind: 'YouTube channel', note: 'Subscribe for the Why / What / How playlists on every topic.', url: YT_CHANNEL },
+      { title: 'Artificial Intelligence: Must Watch', kind: 'YouTube playlist', by: 'The Why Man', image: '/ai/playlist-ai.png', url: 'https://www.youtube.com/playlist?list=PLlZOlowYsk_LBE8t7BNeQgIABsxK4fmnF' },
     ],
   },
   {

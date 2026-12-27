@@ -112,3 +112,22 @@ export const faqPageSchema = buildFaqPageSchema(FAQ_ITEMS);
  * content, which is the pattern this ticket exists to avoid.
  */
 export const homepageFaqSchema = buildFaqPageSchema(HOMEPAGE_FAQ_ITEMS);
+
+/**
+ * Per-page WebPage / CollectionPage node, tied to the site-wide Person and WebSite by @id.
+ * name + description are the page's OWN public <title> and <meta description> (callers pass the same object to
+ * pageMetadata), nothing else is asserted; agent-surface.test.js verifies the equality against the built HTML.
+ */
+export function pageSchema({ title, description, path, type = 'WebPage' }: { title: string; description: string; path: string; type?: 'WebPage' | 'CollectionPage' }) {
+  const url = `${SITE_URL}${path === '/' ? '/' : path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    '@id': `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: { '@id': person['@id'] },
+  };
+}

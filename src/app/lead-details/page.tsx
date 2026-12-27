@@ -4,7 +4,8 @@ import React from 'react';
 import { motion, Variants } from 'framer-motion';
 import { Users, Globe, TrendingUp, ChevronLeft, ArrowUpRight, BookOpen, ShieldCheck, BarChart } from 'lucide-react';
 import Link from 'next/link';
-import RouteCTA from '../../components/RouteCTA';import canonicalData from '../../../data/canonical.json';
+import RouteCTA from '../../components/RouteCTA';
+import RelatedRail from '../../components/hubs/RelatedRail';import canonicalData from '../../../data/canonical.json';
 
 export default function LeadDetails() {
   const containerVariants: Variants = {
@@ -151,6 +152,7 @@ export default function LeadDetails() {
         </div>
 
         <RouteCTA />
+        <RelatedRail className="mt-16" />
       </div>
 
       {/* Grid Pattern */}

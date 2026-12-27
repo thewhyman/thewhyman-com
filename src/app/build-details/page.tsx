@@ -5,6 +5,7 @@ import { motion, Variants } from 'framer-motion';
 import { Cpu, ShieldCheck, Globe, ChevronLeft, ArrowUpRight, Zap, Target } from 'lucide-react';
 import Link from 'next/link';
 import RouteCTA from '../../components/RouteCTA';
+import RelatedRail from '../../components/hubs/RelatedRail';
 import canonicalData from '../../../data/canonical.json';
 
 export default function BuildDetails() {
@@ -125,6 +126,7 @@ export default function BuildDetails() {
         </div>
 
         <RouteCTA />
+        <RelatedRail className="mt-16" />
       </div>
 
       {/* Grid Pattern */}
