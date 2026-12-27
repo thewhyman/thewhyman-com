@@ -112,9 +112,9 @@ export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase"
+            className="flex flex-wrap items-center justify-center gap-2 mb-6 px-4 py-1.5 rounded-2xl sm:rounded-full bg-white/5 border border-white/10 text-[10px] font-black text-teal-400 tracking-[0.2em] sm:tracking-[0.3em] uppercase text-center"
           >
-            THE WHY MAN • FOUNDER, EXPONENTIALOS • EX-GOOGLE • BERKELEY HAAS EMBA 2026
+            THE WHY MAN • EX-AI FUND EIR WITH ANDREW NG • EX-GOOGLE • FOUNDER, EXPONENTIALOS • BERKELEY HAAS EMBA
           </motion.div>
           
           <motion.h1 
@@ -146,7 +146,7 @@ export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
             className="max-w-2xl text-xl text-zinc-400 mb-12 leading-relaxed"
           >
             Founder, Exponential OS — a multi-agent harness with a constitution, agentic memory, model routing and composable skills.
-            25+ years in engineering. 6 years at Google across a ~$40B portfolio, $500M+ ROI. Most recently Engineer in Residence at AI Fund, Andrew Ng&apos;s venture studio.
+            25+ years in engineering. 6 years at Google across a ~$40B portfolio, $500M+ ROI. Most recently Engineer in Residence at AI Fund, the venture studio founded by Andrew Ng (Google Brain, Coursera).
           </motion.p>
 
           <div className="flex flex-col md:flex-row gap-4 md:gap-6 w-full md:w-auto mt-4 px-6 md:px-0">
@@ -240,7 +240,7 @@ export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
                 <Users className="text-indigo-400 w-7 h-7" />
               </div>
               <h3 className="text-2xl font-bold mb-4 uppercase tracking-tighter text-indigo-400">LEAD</h3>
-              <p className="text-zinc-400 text-sm leading-relaxed mb-10">Berkeley Haas EMBA 2026. UC Berkeley Faculty — 1,500+ Fortune 500 executives taught AI systems. Leading 50+ engineers at scale. $40B Google portfolio.</p>
+              <p className="text-zinc-400 text-sm leading-relaxed mb-10">Berkeley Haas EMBA. UC Berkeley Faculty — 1,500+ Fortune 500 executives taught AI systems. Leading 50+ engineers at scale. $40B Google portfolio.</p>
               <Link href="/lead-details" className="text-xs font-black text-indigo-400 uppercase tracking-widest flex items-center gap-2 hover:gap-4 transition-all group/link">
                 View Case Studies <ChevronRight className="w-4 h-4" />
               </Link>
@@ -319,7 +319,7 @@ export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
             className="px-10 py-5 rounded-full bg-white text-black font-black flex items-center gap-4 shadow-[0_0_30px_rgba(255,255,255,0.1)] hover:bg-teal-400 transition-all text-sm uppercase tracking-widest"
           >
             <MessageSquare className="w-5 h-5" />
-            Engage The Why Man Concierge
+            Ask Me Anything
           </motion.button>
           
           <div className="mt-8 flex items-center gap-6 text-zinc-400 group cursor-default">
