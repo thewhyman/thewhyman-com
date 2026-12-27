@@ -6,6 +6,7 @@ import { Cpu, Rocket, Users, ChevronRight, ShieldCheck, ArrowUpRight } from 'luc
 import Link from 'next/link';
 import InlineSubscribe from '../components/InlineSubscribe';
 import CredentialStrip from '../components/CredentialStrip';
+import ProofBar from '../components/ProofBar';
 
 /** Compact pointers out to the rest of the site. One line each; the dedicated pages own the detail. */
 const POINTERS = [
@@ -144,6 +145,7 @@ export default function HeroPage() {
             className="mt-6 w-full"
           >
             <CredentialStrip />
+            <ProofBar />
           </motion.div>
         </div>
       </header>
