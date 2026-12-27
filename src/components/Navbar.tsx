@@ -17,7 +17,7 @@ function Badge({ text }: { text: string }) {
   );
 }
 
-type DropdownKey = 'products' | 'writing' | 'guides';
+type DropdownKey = 'about' | 'products' | 'writing' | 'guides';
 
 // One class string for EVERY top-level desktop item (links and dropdown buttons) so they can never drift.
 // Buttons do not inherit text-transform/font from their parent the way anchors do, so everything is explicit.
@@ -29,8 +29,15 @@ const MOBILE_ITEM =
 
 // One list drives the desktop dropdowns AND the mobile accordions so the two can never drift.
 // WRITING & TALKS = what Anand produced. GUIDES = curated references (AI and Crypto, kept separate, never combined).
-type NavGroup = { key: 'writing' | 'guides'; label: string; hover: string; border: string; links: { label: string; href: string }[] };
+type NavGroup = { key: 'about' | 'writing' | 'guides'; label: string; hover: string; border: string; links: { label: string; href: string; sub?: string }[] };
 export const NAV_GROUPS: NavGroup[] = [
+  {
+    key: 'about', label: 'About', hover: 'hover:text-teal-400', border: 'border-teal-400/20',
+    links: [
+      { label: 'Methodology', href: '/#methodology', sub: 'Why · How · What operating philosophy' },
+      { label: 'Case Studies', href: '/#dimensions', sub: 'Enterprise AI systems & leadership impact' },
+    ],
+  },
   {
     key: 'writing', label: 'Writing & Talks', hover: 'hover:text-purple-400', border: 'border-purple-400/20',
     links: [{ label: 'Articles', href: '/articles' }, { label: 'Talks', href: '/talks' }],
@@ -86,6 +93,91 @@ export default function Navbar() {
     if (closeTimer.current) clearTimeout(closeTimer.current);
   }
 
+  const renderDesktopGroup = (g: NavGroup) => (
+          <div
+            key={g.key}
+            className="relative"
+            onMouseEnter={() => openDrop(g.key)}
+            onMouseLeave={closeDrop}
+            onBlur={onWrapperBlur}
+          >
+            <button
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={openDropdown === g.key}
+              onClick={(e) => onTriggerClick(g.key, e)}
+              className={`${NAV_ITEM} flex items-center gap-1 ${g.hover}`}
+            >
+              {g.label}
+              <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${openDropdown === g.key ? 'rotate-180' : ''}`} />
+            </button>
+            <AnimatePresence>
+              {openDropdown === g.key && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.15 }}
+                  onMouseEnter={keepOpen}
+                  onMouseLeave={closeDrop}
+                  className={`absolute top-full left-1/2 -translate-x-1/2 mt-4 ${g.links.some((t) => t.sub) ? 'w-72' : 'w-52'} bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl`}
+                >
+                  {g.links.map((t) => (
+                    <Link
+                      key={t.label}
+                      href={t.href}
+                      onClick={() => setOpenDropdown(null)}
+                      className={`block px-4 py-3 rounded-xl ${g.key === 'about' ? 'hover:bg-teal-400/10 hover:text-teal-400' : 'hover:bg-purple-400/10 hover:text-purple-400'} text-[11px] font-black uppercase tracking-[0.15em] text-zinc-400 transition-colors`}
+                    >
+                      {t.label}
+                      {t.sub ? <span className="mt-1 block text-[10px] font-medium normal-case tracking-normal text-zinc-500">{t.sub}</span> : null}
+                    </Link>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+  );
+
+  const renderMobileGroup = (g: NavGroup) => (
+              <div key={g.key} className="flex flex-col gap-0">
+                <button
+                  type="button"
+                  aria-expanded={mobileExpanded === g.key}
+                  onClick={() => setMobileExpanded(mobileExpanded === g.key ? null : g.key)}
+                  className={`group flex items-center justify-between ${MOBILE_ITEM} ${g.hover}`}
+                >
+                  <span>{g.label}</span>
+                  <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileExpanded === g.key ? `rotate-180 ${g.key === 'about' ? 'text-teal-400' : 'text-purple-400'}` : ''}`} />
+                </button>
+                <AnimatePresence>
+                  {mobileExpanded === g.key && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className={`pt-4 pl-4 flex flex-col gap-4 border-l ${g.border} ml-2 mt-3`}>
+                        {g.links.map((t) => (
+                          <Link
+                            key={t.label}
+                            href={t.href}
+                            onClick={() => setIsOpen(false)}
+                            className={`text-base font-black uppercase tracking-[0.15em] text-zinc-400 ${g.key === 'about' ? 'hover:text-teal-400' : 'hover:text-purple-400'} transition-colors`}
+                          >
+                            {t.label}
+                            {t.sub ? <span className="mt-1 block text-xs font-medium normal-case tracking-normal text-zinc-500">{t.sub}</span> : null}
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+  );
+
   return (
     <nav className={`fixed top-0 w-full z-[100] px-4 sm:px-6 lg:px-8 xl:px-12 h-24 flex items-center justify-between border-b border-white/10 transition-all duration-300 ${isOpen ? 'bg-black' : 'bg-black/60 backdrop-blur-xl'}`}>
 
@@ -102,8 +194,8 @@ export default function Navbar() {
 
       {/* Desktop nav */}
       <div ref={desktopRef} className="hidden min-[1180px]:flex gap-5 xl:gap-7 items-center whitespace-nowrap">
-        <Link href="/#methodology" className={`${NAV_ITEM} hover:text-teal-400`}>Methodology</Link>
-        <Link href="/#dimensions" className={`${NAV_ITEM} hover:text-teal-400`}>Case Studies</Link>
+        {/* ABOUT dropdown (from NAV_GROUPS), then Products, then Writing & Talks / Guides */}
+        {NAV_GROUPS.filter((g) => g.key === 'about').map(renderDesktopGroup)}
 
         {/* Products dropdown */}
         <div
@@ -173,49 +265,7 @@ export default function Navbar() {
         </div>
 
         {/* Writing & Talks and Guides dropdowns (from NAV_GROUPS) */}
-        {NAV_GROUPS.map((g) => (
-          <div
-            key={g.key}
-            className="relative"
-            onMouseEnter={() => openDrop(g.key)}
-            onMouseLeave={closeDrop}
-            onBlur={onWrapperBlur}
-          >
-            <button
-              type="button"
-              aria-haspopup="true"
-              aria-expanded={openDropdown === g.key}
-              onClick={(e) => onTriggerClick(g.key, e)}
-              className={`${NAV_ITEM} flex items-center gap-1 ${g.hover}`}
-            >
-              {g.label}
-              <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${openDropdown === g.key ? 'rotate-180' : ''}`} />
-            </button>
-            <AnimatePresence>
-              {openDropdown === g.key && (
-                <motion.div
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.15 }}
-                  onMouseEnter={keepOpen}
-                  onMouseLeave={closeDrop}
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-52 bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl"
-                >
-                  {g.links.map((t) => (
-                    <Link
-                      key={t.label}
-                      href={t.href}
-                      className="block px-4 py-3 rounded-xl hover:bg-purple-400/10 text-[11px] font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-purple-400 transition-colors"
-                    >
-                      {t.label}
-                    </Link>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        ))}
+        {NAV_GROUPS.filter((g) => g.key !== 'about').map(renderDesktopGroup)}
 
         {/* CTA hierarchy: MEET is a plain secondary link; FOLLOW is the one highlighted primary CTA, far right. */}
         <Link href="/meet" className={`${NAV_ITEM} hover:text-teal-400`}>Meet</Link>
@@ -264,23 +314,7 @@ export default function Navbar() {
               Directory
             </div>
 
-            <Link
-              href="/#methodology"
-              onClick={() => setIsOpen(false)}
-              className={`group flex items-center justify-between ${MOBILE_ITEM} hover:text-teal-400`}
-            >
-              <span>Methodology</span>
-              <div className="w-8 h-px bg-teal-400/0 group-hover:w-12 group-hover:bg-teal-400 transition-all" />
-            </Link>
-
-            <Link
-              href="/#dimensions"
-              onClick={() => setIsOpen(false)}
-              className={`group flex items-center justify-between ${MOBILE_ITEM} hover:text-teal-400`}
-            >
-              <span>Case Studies</span>
-              <div className="w-8 h-px bg-teal-400/0 group-hover:w-12 group-hover:bg-teal-400 transition-all" />
-            </Link>
+            {NAV_GROUPS.filter((g) => g.key === 'about').map(renderMobileGroup)}
 
             {/* Products accordion */}
             <div className="flex flex-col gap-0">
@@ -345,43 +379,7 @@ export default function Navbar() {
             </div>
 
             {/* Writing & Talks / Guides accordions (from NAV_GROUPS) */}
-            {NAV_GROUPS.map((g) => (
-              <div key={g.key} className="flex flex-col gap-0">
-                <button
-                  type="button"
-                  aria-expanded={mobileExpanded === g.key}
-                  onClick={() => setMobileExpanded(mobileExpanded === g.key ? null : g.key)}
-                  className={`group flex items-center justify-between ${MOBILE_ITEM} ${g.hover}`}
-                >
-                  <span>{g.label}</span>
-                  <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileExpanded === g.key ? 'rotate-180 text-purple-400' : ''}`} />
-                </button>
-                <AnimatePresence>
-                  {mobileExpanded === g.key && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <div className={`pt-4 pl-4 flex flex-col gap-4 border-l ${g.border} ml-2 mt-3`}>
-                        {g.links.map((t) => (
-                          <Link
-                            key={t.label}
-                            href={t.href}
-                            onClick={() => setIsOpen(false)}
-                            className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-purple-400 transition-colors"
-                          >
-                            {t.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            ))}
+            {NAV_GROUPS.filter((g) => g.key !== 'about').map(renderMobileGroup)}
 
             <Link
               href="/meet"
