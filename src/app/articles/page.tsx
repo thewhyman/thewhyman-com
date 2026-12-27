@@ -2,7 +2,6 @@ import React from 'react';
 import { ExternalLink, Pin, PenLine } from 'lucide-react';
 import ResourceSubNav from '@/components/hubs/ResourceSubNav';
 import RelatedRail from '@/components/hubs/RelatedRail';
-import FollowButton from '@/components/FollowButton';
 import InlineSubscribe from '@/components/InlineSubscribe';
 import { ArticleCard, PinnedCard } from '@/components/articles/ArticleCards';
 import { ARTICLES, PINNED_POSTS } from '@/data/articles';
@@ -58,7 +57,6 @@ export default function ArticlesPage() {
         )}
 
         <RelatedRail current="articles" className="mt-20" />
-        <FollowButton className="mt-12" />
       </section>
     </main>
   );

@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import FollowButton from '@/components/FollowButton';
 import { NAVBAR_EXTERNAL_LINKS } from '@/data/navbarExternalLinks';
 
 const PRODUCTS = NAVBAR_EXTERNAL_LINKS.products;
@@ -47,8 +46,6 @@ export default function ProductsPage() {
             );
           })}
         </ul>
-
-        <FollowButton className="mt-16" />
       </section>
     </main>
   );

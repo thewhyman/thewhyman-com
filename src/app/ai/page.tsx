@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import InkHero from '@/components/hubs/InkHero';
 import AiHub from '@/components/hubs/AiHub';
 import { AI_CATEGORIES, AI_HERO } from '@/data/aiResources';
-import FollowButton from '@/components/FollowButton';
 import { pageMetadata } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 import { pageSchema } from '@/lib/structuredData';
@@ -26,7 +25,6 @@ export default function AiPage() {
         <AiHub categories={AI_CATEGORIES} midSlot={<InlineSubscribe className="my-0" />} />
       </div>
       <RelatedRail current="ai" className="mt-16" />
-      <FollowButton className="mt-12" />
     </main>
   );
 }

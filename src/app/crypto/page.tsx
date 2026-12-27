@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import InkHero from '@/components/hubs/InkHero';
-import FollowButton from '@/components/FollowButton';
 import { CRYPTO_INTRO, CRYPTO_STEPS, CRYPTO_SUBSCRIBE, YT_CHANNEL } from '@/data/cryptoPath';
 import FollowTrigger from '@/components/FollowTrigger';
 import { pageMetadata } from '@/lib/seo';
@@ -96,7 +95,6 @@ export default function CryptoPage() {
         <a href={YT_CHANNEL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#68CFD2] underline underline-offset-4 hover:text-white">The Why Man on YouTube (@thewhyman007) ↗</a>
       </p>
       <RelatedRail current="crypto" className="mt-16" />
-      <FollowButton className="mt-12" />
     </main>
   );
 }

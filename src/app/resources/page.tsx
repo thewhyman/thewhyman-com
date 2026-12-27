@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Mic, PenLine } from 'lucide-react';
-import FollowButton from '@/components/FollowButton';
 import HubCard from '@/components/hubs/HubCard';
 import { ARTICLES } from '@/data/articles';
 import { talks } from '@/data/talks';
@@ -107,8 +106,6 @@ export default function ExplorePage() {
             </div>
           </div>
         </section>
-
-        <FollowButton className="mt-16" />
       </section>
     </main>
   );

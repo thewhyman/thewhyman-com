@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import FollowButton from '@/components/FollowButton';
 
 const REPO = 'https://github.com/Exponential-OS/prompt-engineering-in-action';
 
@@ -65,8 +64,6 @@ export default function OpenSourcePage() {
             </li>
           </ul>
         </section>
-
-        <FollowButton className="mt-16" />
       </section>
     </main>
   );
