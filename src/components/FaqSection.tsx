@@ -48,33 +48,32 @@ export default function FaqSection({
       Still unanswered? <AskMeAnythingButton /> takes follow-ups
     </>
   ),
-  className = 'relative z-10 px-2 md:px-8 mt-28 md:mt-36',
+  className = 'relative z-10 px-5 sm:px-8 mt-14',
 }: FaqSectionProps) {
   return (
     <section id={sectionId} aria-labelledby={id} className={className}>
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-14">
-          <div className="inline-flex items-center px-4 py-1.5 mb-6 rounded-full bg-white/5 border border-white/10 text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase">
+      <div className="max-w-4xl">
+        <div className="mb-6">
+          <div className="inline-flex items-center px-3.5 py-1.5 mb-3 rounded-full bg-white/5 border border-white/10 text-[11px] font-black text-teal-300 tracking-[0.2em] uppercase">
             {eyebrow}
           </div>
-          <h2 id={id} className="text-4xl md:text-5xl font-black tracking-tight leading-[0.95]">
-            {headingLead}
-            <br />
+          <h2 id={id} className="text-2xl md:text-3xl font-black tracking-tight leading-tight [text-wrap:balance]">
+            {headingLead}{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">
               {headingAccent}
             </span>
           </h2>
-          <p className="max-w-xl mx-auto mt-6 text-zinc-400 leading-relaxed">{intro}</p>
+          <p className="mt-2 max-w-2xl text-zinc-300 leading-relaxed">{intro}</p>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           {items.map((item) => (
             <details
               key={item.q}
               className="group bg-white/5 border border-white/10 rounded-2xl transition-colors open:border-teal-500/30 hover:border-white/20 open:bg-white/[0.07]"
             >
-              <summary className="flex items-start gap-4 cursor-pointer list-none p-6 [&::-webkit-details-marker]:hidden">
-                <span className="flex-1 text-base md:text-lg font-semibold text-zinc-100 leading-snug group-open:text-teal-400 transition-colors">
+              <summary className="flex items-start gap-4 cursor-pointer list-none p-4 md:p-5 [&::-webkit-details-marker]:hidden">
+                <span className="flex-1 text-base font-semibold text-zinc-100 leading-snug group-open:text-teal-400 transition-colors">
                   {item.q}
                 </span>
                 <span
@@ -94,7 +93,7 @@ export default function FaqSection({
                   </svg>
                 </span>
               </summary>
-              <p className="px-6 pb-6 -mt-1 text-sm md:text-[15px] text-zinc-400 leading-relaxed">
+              <p className="px-4 md:px-5 pb-5 -mt-1 text-sm md:text-[15px] text-zinc-300 leading-relaxed">
                 {item.a}
               </p>
             </details>
@@ -102,7 +101,7 @@ export default function FaqSection({
         </div>
 
         {footer ? (
-          <div className="text-center mt-14 text-xs font-bold text-zinc-500 tracking-[0.3em] uppercase">
+          <div className="mt-8 text-xs font-bold text-zinc-400 tracking-[0.2em] uppercase">
             {footer}
           </div>
         ) : null}

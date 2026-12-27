@@ -69,32 +69,9 @@ const ENGAGEMENT_CARDS: EngagementCard[] = [
  *  Kept as a literal in the card because scripts/build-agent-surface.js parses ENGAGEMENT_CARDS from this file. */
 const CONSULTING_BOOKING_URL = ENGAGEMENT_CARDS.find((c) => c.title === 'Consulting')?.ctaHref ?? '';
 
-const ACCENT_STYLES: Record<string, { iconBg: string; iconBorder: string; iconText: string; titleText: string }> = {
-  teal: {
-    iconBg: 'bg-teal-500/10',
-    iconBorder: 'border-teal-500/20',
-    iconText: 'text-teal-400',
-    titleText: 'text-teal-400',
-  },
-  emerald: {
-    iconBg: 'bg-emerald-500/10',
-    iconBorder: 'border-emerald-500/20',
-    iconText: 'text-emerald-400',
-    titleText: 'text-emerald-400',
-  },
-  indigo: {
-    iconBg: 'bg-indigo-500/10',
-    iconBorder: 'border-indigo-500/20',
-    iconText: 'text-indigo-400',
-    titleText: 'text-indigo-400',
-  },
-  amber: {
-    iconBg: 'bg-amber-500/10',
-    iconBorder: 'border-amber-500/20',
-    iconText: 'text-amber-400',
-    titleText: 'text-amber-400',
-  },
-};
+/** One teal style for every booking card (the four per-card accent colours were visual noise). Keys kept for the card data. */
+const TEAL = { iconBg: 'bg-teal-500/10', iconBorder: 'border-teal-500/20', iconText: 'text-teal-300', titleText: 'text-teal-300' };
+const ACCENT_STYLES: Record<string, typeof TEAL> = { teal: TEAL, emerald: TEAL, indigo: TEAL, amber: TEAL };
 
 const INTENT: Record<string, { eyebrow: string; line: string }> = {
   recruiter: {
@@ -147,56 +124,29 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
   };
 
   return (
-    <main className="relative min-h-screen pt-24 pb-20 px-6 overflow-hidden bg-[#050505] text-zinc-100">
-      {/* Dynamic Background Effects */}
-      <div className="absolute top-0 -left-1/4 w-[800px] h-[800px] bg-teal-500/10 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 -right-1/4 w-[600px] h-[600px] bg-emerald-500/10 blur-[100px] rounded-full pointer-events-none" />
-
-      <header className="relative z-10 pt-24 pb-12 px-2 md:px-8">
-        <div className="max-w-screen-xl mx-auto flex flex-col items-center text-center">
-          <IntentBanner />
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase"
-          >
-            BOOK A MEETING • ANAND VALLAMSETLA
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-5xl md:text-7xl font-black tracking-tight mb-8 leading-[0.9]"
-          >
-            Let&apos;s <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400 drop-shadow-[0_0_40px_rgba(52,211,153,0.3)]">
-              Connect
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="max-w-2xl text-lg md:text-xl text-zinc-400 mb-16 leading-relaxed"
-          >
-            I guard my calendar the way I guard production systems — no waste, no noise. The pricing is intentional: it signals that your time matters too. Show up prepared and we&apos;ll move fast.
-          </motion.p>
+    <main className="relative min-h-screen pt-28 pb-16 px-5 sm:px-8 overflow-hidden bg-[#050505] text-zinc-100">
+      <header className="relative z-10 mx-auto mb-8 max-w-6xl">
+        <IntentBanner />
+        <div className="mb-4 flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-teal-300 sm:tracking-[0.25em]">
+          Book a meeting · Anand Vallamsetla
         </div>
+        <h1 className="max-w-4xl text-4xl font-black leading-[1.05] tracking-tight text-white [text-wrap:balance] sm:text-5xl">Let&apos;s Connect</h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-300 [text-wrap:pretty] sm:text-lg">
+          I guard my calendar the way I guard production systems — no waste, no noise. The pricing is intentional: it signals that your time matters too. Show up prepared and we&apos;ll move fast.
+        </p>
       </header>
 
       {/* Engagement Cards */}
-      <section aria-labelledby="engagement-heading" className="relative z-10 px-2 md:px-8">
+      <section aria-labelledby="engagement-heading" className="relative z-10 mx-auto max-w-6xl">
         <h2
           id="engagement-heading"
-          className="max-w-screen-xl mx-auto mb-10 text-2xl md:text-3xl font-black tracking-tight text-zinc-100"
+          className="mb-2 text-xl md:text-2xl font-black tracking-tight text-zinc-100"
         >
           How would you like to connect?
         </h2>
         <p
           data-testid="meet-remote-note"
-          className="max-w-screen-xl mx-auto -mt-6 mb-10 text-[10px] sm:text-xs font-bold text-zinc-500 tracking-[0.2em] sm:tracking-[0.3em] uppercase leading-relaxed text-balance"
+          className="mb-6 text-xs font-bold text-zinc-400 tracking-[0.15em] sm:tracking-[0.22em] uppercase leading-relaxed text-balance"
         >
           All sessions remote • Time is the only non-renewable resource
         </p>
@@ -204,41 +154,40 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
           {ENGAGEMENT_CARDS.map((card) => {
             const Icon = card.icon;
             const accent = ACCENT_STYLES[card.accent];
             const cardClasses = [
-              'bg-white/5 border rounded-2xl p-8 flex flex-col group transition-all',
+              'bg-white/5 border rounded-2xl p-5 sm:p-6 flex flex-col group transition-all',
               card.highlight
-                ? 'border-teal-500/30 shadow-[0_0_40px_rgba(20,184,166,0.1)] md:scale-[1.04] hover:border-teal-400/50'
+                ? 'border-teal-500/30 shadow-[0_0_40px_rgba(20,184,166,0.1)] hover:border-teal-400/50'
                 : 'border-white/10 hover:border-white/20',
             ].join(' ');
 
             return (
               <motion.div key={card.title} variants={itemVariants} className={cardClasses}>
-                <div
-                  className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-8 border ${accent.iconBg} ${accent.iconBorder} group-hover:scale-110 transition-transform`}
-                >
-                  <Icon className={`w-7 h-7 ${accent.iconText}`} />
+                <div className="mb-2 flex items-center gap-3">
+                  <div className={`w-9 h-9 rounded-lg flex items-center justify-center border ${accent.iconBg} ${accent.iconBorder}`}>
+                    <Icon className={`w-[18px] h-[18px] ${accent.iconText}`} />
+                  </div>
+                  <h3 className={`text-xl font-bold uppercase tracking-tight ${accent.titleText}`}>
+                    {card.title}
+                  </h3>
                 </div>
 
-                <h3 className={`text-2xl font-bold mb-3 uppercase tracking-tighter ${accent.titleText}`}>
-                  {card.title}
-                </h3>
-
-                <div className="inline-flex self-start items-center px-3 py-1 mb-6 rounded-full bg-white/5 border border-white/10 text-[10px] font-black text-zinc-300 tracking-[0.2em] uppercase">
+                <div className="inline-flex self-start items-center px-3 py-1 mb-3 rounded-full bg-white/5 border border-white/10 text-[11px] font-black text-zinc-200 tracking-[0.15em] uppercase">
                   {card.price}
                 </div>
 
-                <p className="text-zinc-400 text-sm leading-relaxed mb-10 flex-1">{card.description}</p>
+                <p className="text-zinc-300 text-sm leading-relaxed mb-5 flex-1">{card.description}</p>
 
                 {card.preLink ? (
                   <a
                     href={card.preLink.href}
                     data-testid="recruiter-faq-jump"
-                    className="mb-4 self-start text-sm font-bold text-teal-400 underline underline-offset-4 hover:text-teal-300"
+                    className="mb-3 self-start text-sm font-bold text-teal-300 underline underline-offset-4 hover:text-teal-300"
                   >
                     {card.preLink.label}
                   </a>
@@ -249,7 +198,7 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
                     href={card.ctaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-12 px-6 rounded-xl bg-teal-500 text-black font-black text-xs uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-emerald-400 transition-all"
+                    className="h-11 px-6 rounded-xl bg-teal-500 text-black font-black text-xs uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-emerald-400 transition-all"
                   >
                     {card.ctaLabel}
                     <ChevronRight className="w-4 h-4" />
@@ -257,7 +206,7 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
                 ) : (
                   <a
                     href={card.ctaHref}
-                    className={`h-12 px-6 rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-3 transition-all ${
+                    className={`h-11 px-6 rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-3 transition-all ${
                       card.highlight
                         ? 'bg-teal-500 text-black hover:bg-emerald-400'
                         : 'bg-white/5 border border-white/10 text-white hover:bg-white/10'
@@ -277,19 +226,19 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
       <section
         id="community"
         aria-labelledby="community-heading"
-        className="relative z-10 mx-auto mt-20 max-w-screen-xl scroll-mt-24 px-2 md:px-8"
+        className="relative z-10 mx-auto mt-10 max-w-6xl scroll-mt-24"
       >
-        <div className="rounded-2xl border border-teal-500/30 bg-teal-500/[0.05] p-6 md:p-10 shadow-[0_0_40px_rgba(20,184,166,0.08)]">
-          <div className="inline-flex items-center px-3 py-1 mb-4 rounded-full bg-white/5 border border-white/10 text-[10px] font-black text-teal-400 tracking-[0.2em] uppercase">
+        <div className="rounded-2xl border border-teal-500/30 bg-teal-500/[0.05] p-5 md:p-7">
+          <div className="inline-flex items-center px-3 py-1 mb-3 rounded-full bg-white/5 border border-white/10 text-[11px] font-black text-teal-300 tracking-[0.15em] uppercase">
             Limited community slots each month
           </div>
-          <h2 id="community-heading" className="text-2xl md:text-3xl font-black tracking-tight text-zinc-100 mb-2">
+          <h2 id="community-heading" className="text-xl md:text-2xl font-black tracking-tight text-zinc-100 mb-2">
             Community Slot: a free 30-min session
           </h2>
-          <p className="text-sm text-zinc-400 mb-6 max-w-2xl">
+          <p className="text-sm text-zinc-300 mb-4 max-w-2xl">
             For people who follow and share the work. Career advice, choosing a college major, startup advice, or AI tech advice.
           </p>
-          <ol className="grid gap-3 mb-8 max-w-2xl text-sm text-zinc-300">
+          <ol className="grid gap-2 mb-5 max-w-2xl text-sm text-zinc-300">
             <li className="flex gap-3">
               <span className="font-black text-teal-400">1.</span>
               <span>
@@ -312,7 +261,7 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
               <span>Book your free 30-min session: Career Advice, Choosing a College Major, Startup Advice, or AI Tech Advice.</span>
             </li>
           </ol>
-          <p className="mb-3 text-xs text-zinc-400">
+          <p className="mb-3 text-sm text-zinc-300">
             In the booking note, drop your social handle or the link to your reshare.
           </p>
           <a
@@ -320,7 +269,7 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
             target="_blank"
             rel="noopener noreferrer"
             data-testid="community-book"
-            className="h-12 px-6 rounded-xl bg-teal-500 text-black font-black text-xs uppercase tracking-widest inline-flex w-full sm:w-auto items-center justify-center gap-3 hover:bg-emerald-400 transition-all"
+            className="h-11 px-6 rounded-xl bg-teal-500 text-black font-black text-xs uppercase tracking-widest inline-flex w-full sm:w-auto items-center justify-center gap-3 hover:bg-emerald-400 transition-all"
           >
             Book Community Slot
             <ChevronRight className="w-4 h-4" />
@@ -332,9 +281,6 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
           ship in the static HTML rather than behind this client boundary. */}
       {children}
 
-
-      <section className="relative z-10 mx-auto mt-20 max-w-screen-xl px-2 md:px-8">
-      </section>
 
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />

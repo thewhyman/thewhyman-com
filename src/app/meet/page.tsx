@@ -19,7 +19,7 @@ export default function MeetPage() {
       <JsonLd data={pageSchema(PAGE)} />
       <JsonLd data={faqPageSchema} />
       <MeetPageContent>
-        <FaqSection sectionId="recruiter-faq" className="relative z-10 scroll-mt-24 px-2 md:px-8 mt-20" />
+        <FaqSection sectionId="recruiter-faq" className="relative z-10 scroll-mt-24 mx-auto max-w-6xl mt-10 px-0 sm:px-0" />
       </MeetPageContent>
     </>
   );
