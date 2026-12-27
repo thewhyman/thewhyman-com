@@ -59,7 +59,7 @@ export const AI_CATEGORIES: AiCategory[] = [
   {
     id: 'courses',
     title: 'Hands-On Courses (Free)',
-    blurb: 'Hands-On Courses FREE · Hands-On Courses (MUST DO)',
+    blurb: 'Free · Must do',
     items: [
       {
         title: 'Beginner: Introduction to Generative AI Learning Path',

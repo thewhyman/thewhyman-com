@@ -29,7 +29,7 @@ export default function ResourceSubNav({ current, className = '' }: { current: S
   return (
     <nav aria-label={group.label} data-testid="resource-subnav" className={`no-scrollbar flex items-center gap-x-5 gap-y-2 overflow-x-auto pb-1 ${className}`}>
       <div className="flex shrink-0 items-center gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#68CFD2]">{group.label}</span>
+        <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#68CFD2]">{group.label}</span>
         <ul className="flex gap-2">
           {group.items.map((i) => {
             const active = i.key === current;

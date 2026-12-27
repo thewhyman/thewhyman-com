@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import InkHero from '@/components/hubs/InkHero';
+import PageHeader from '@/components/PageHeader';
 import AiHub from '@/components/hubs/AiHub';
 import { AI_CATEGORIES, AI_HERO } from '@/data/aiResources';
 import { pageMetadata } from '@/lib/seo';
@@ -17,14 +17,18 @@ export const metadata: Metadata = pageMetadata({ ...PAGE, image: '/ai/og.png', i
 
 export default function AiPage() {
   return (
-    <main className="mx-auto max-w-6xl px-5 pb-24 pt-32 sm:px-8">
+    <main className="mx-auto max-w-6xl px-5 pb-20 pt-28 sm:px-8">
       <JsonLd data={pageSchema({ ...PAGE, type: 'CollectionPage' })} />
-      <InkHero lineOne="Artificial Intelligence" lineTwo="Guide" sub={AI_HERO.sub} tagline={AI_HERO.tagline} />
-      <ResourceSubNav current="ai" className="mt-6" />
-      <div className="mt-8">
-        <AiHub categories={AI_CATEGORIES} midSlot={<InlineSubscribe className="my-0" />} />
+      <PageHeader
+        eyebrow="The Why Man · Guides"
+        title="Artificial Intelligence Guide"
+        sub={<>{AI_HERO.sub}. <span className="text-zinc-400">{AI_HERO.tagline}</span></>}
+      />
+      <ResourceSubNav current="ai" className="mb-8" />
+      <div>
+        <AiHub categories={AI_CATEGORIES} midSlot={<InlineSubscribe key="mid-subscribe" className="my-0" />} />
       </div>
-      <RelatedRail current="ai" className="mt-16" />
+      <RelatedRail current="ai" className="mt-14" />
     </main>
   );
 }

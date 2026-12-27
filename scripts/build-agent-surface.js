@@ -802,6 +802,8 @@ function buildHeaders() {
     '  Cache-Control: public, max-age=0, must-revalidate',
     '/*/og.png',
     '  Cache-Control: public, max-age=0, must-revalidate',
+    '/resources/pinned-*.png',
+    '  Cache-Control: public, max-age=0, must-revalidate',
     '',
   ].join('\n');
 }

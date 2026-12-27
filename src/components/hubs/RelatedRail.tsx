@@ -9,7 +9,7 @@ export default function RelatedRail({ current, heading = 'More from The Why Man'
   const keys = HUB_ORDER.filter((k) => k !== current && k !== sibling).slice(0, 3);
   return (
     <section aria-label={heading} className={className} data-testid="related-rail">
-      <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#68CFD2]">{heading}</h2>
+      <h2 className="text-xs font-black uppercase tracking-[0.22em] text-teal-300">{heading}</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
         {keys.map((k) => <HubCard key={k} hub={k} />)}
       </div>

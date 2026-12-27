@@ -11,7 +11,12 @@ export type PinnedPost = (typeof linkedinData.featured_posts)[number];
 const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** Selected items from his LinkedIn Featured section (read from his live profile 2026-12-27). */
-export const PINNED_POSTS: PinnedPost[] = linkedinData.featured_posts;
+const PINNED_IMAGE_VERSION = '20261227';
+export const PINNED_POSTS: PinnedPost[] = linkedinData.featured_posts.map((p) => ({
+  ...p,
+  // The card PNGs keep their file name when regenerated: version the URL so a cached older image is never served.
+  image: p.image ? `${p.image}?v=${PINNED_IMAGE_VERSION}` : p.image,
+}));
 
 const pinnedTitles = new Set(PINNED_POSTS.map((p) => norm(p.title)));
 
