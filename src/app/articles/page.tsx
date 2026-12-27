@@ -32,8 +32,6 @@ export default function ArticlesPage() {
           </div>
         </div>
 
-        <InlineSubscribe />
-
         {ARTICLES.length > 0 && (
           <div id="articles" className="scroll-mt-28">
             <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
@@ -55,6 +53,8 @@ export default function ArticlesPage() {
             </div>
           </div>
         )}
+
+        <InlineSubscribe />
 
         <RelatedRail current="articles" className="mt-20" />
       </section>

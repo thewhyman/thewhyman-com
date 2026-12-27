@@ -9,7 +9,6 @@ import JsonLd from '@/components/JsonLd';
 import { pageSchema } from '@/lib/structuredData';
 import ResourceSubNav from '@/components/hubs/ResourceSubNav';
 import RelatedRail from '@/components/hubs/RelatedRail';
-import InlineSubscribe from '@/components/InlineSubscribe';
 import { resourceImage } from '@/data/resourceImage';
 
 const TITLE = 'Crypto Guide | The Why Man';
@@ -35,7 +34,6 @@ export default function CryptoPage() {
       {/* The reading path is rendered as two lists around one subscribe card. */}
       {[CRYPTO_STEPS.slice(0, SPLIT_AT), CRYPTO_STEPS.slice(SPLIT_AT)].map((steps, part) => (
       <React.Fragment key={part}>
-      {part === 1 && <InlineSubscribe />}
       <ol className={`relative space-y-0 ${part === 0 ? 'mt-10' : ''}`} start={part === 0 ? 1 : SPLIT_AT + 1} aria-label={part === 0 ? 'Crypto reading path' : 'Crypto reading path, continued'}>
         {steps.map((s, i) => { const idx = part === 0 ? i : SPLIT_AT + i; return (
           <li key={s.key} className="relative flex gap-4 pb-10 sm:gap-6" id={s.key.toLowerCase()}>

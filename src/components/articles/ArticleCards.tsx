@@ -46,7 +46,7 @@ export function ArticleCard({ post, i = 0 }: { post: Article; i?: number }) {
         <ArrowUpRight className="w-4 h-4 text-zinc-700 group-hover:text-teal-400 transition-colors" />
       </div>
       <h3 className="text-base font-bold text-white leading-snug mb-2 group-hover:text-teal-300 transition-colors">{post.title}</h3>
-      <p className="text-xs text-zinc-500 leading-relaxed line-clamp-4">{post.description}</p>
+      <p className="text-[13px] text-zinc-400 leading-relaxed line-clamp-4">{post.description}</p>
     </motion.a>
   );
 }
@@ -98,7 +98,7 @@ export function PinnedCard({ post, i = 0 }: { post: PinnedPost; i?: number }) {
             <ArrowUpRight className="w-4 h-4 text-zinc-700 group-hover:text-teal-400 transition-colors" />
           </div>
           <h3 className="text-base font-bold text-white leading-snug mb-2 group-hover:text-teal-300 transition-colors">{post.title}</h3>
-          <p className="text-xs text-zinc-500 leading-relaxed line-clamp-3">{post.description}</p>
+          <p className="text-[13px] text-zinc-400 leading-relaxed line-clamp-3">{post.description}</p>
         </div>
       </div>
     </motion.a>

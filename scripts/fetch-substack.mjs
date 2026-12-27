@@ -57,6 +57,8 @@ function extractContentImage(itemXml) {
 function stripCdata(str) {
   return str
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&#8212;/g, '—')
     .replace(/&#8211;/g, '–')
     .replace(/&#038;/g, '&')

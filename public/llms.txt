@@ -16,7 +16,7 @@
 ## Writing, talks and guides
 
 - [Explore](https://thewhyman.com/resources): Writing, projects, and the origin of The Why Man. First, Anand's philosophy was deeply shaped by Simon Sinek's 'Start with Why' video.
-- [Articles](https://thewhyman.com/articles): Articles and pinned posts by Anand Vallamsetla. Substack (thewhyman.blog) is the newsletter channel; thewhyman.com is home.
+- [Articles](https://thewhyman.com/articles): Articles and featured posts by Anand Vallamsetla. Substack (thewhyman.blog) is the newsletter channel; thewhyman.com is home.
 - [Talks](https://thewhyman.com/talks): Public talks and presentation materials by Anand Vallamsetla.
 
 ## Agent resources

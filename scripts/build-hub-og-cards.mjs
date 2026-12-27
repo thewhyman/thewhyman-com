@@ -26,7 +26,7 @@ const cards={
   crypto:['Crypto Guide','Start with WHY, then HOW, then WHAT','THE WHY MAN · THEWHYMAN.COM/CRYPTO'],
   'open-source':['Open Source','Co-Dialectic, free on GitHub','AGPL-3.0 · WORKS WITH CLAUDE, CHATGPT AND GEMINI'],
   products:['Products','ExponentialOS &amp; open source','CO-DIALECTIC · XHUMANOS · XTEAMOS · XOS.NAME'],
-  articles:['Articles','Essays &amp; pinned posts','THE WHY MAN · THEWHYMAN.COM/ARTICLES'],
+  articles:['Articles','Essays &amp; featured posts','THE WHY MAN · THEWHYMAN.COM/ARTICLES'],
 };
 for(const [slug,args] of Object.entries(cards)){
   if(only&&only!==slug)continue;

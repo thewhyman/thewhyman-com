@@ -3,7 +3,7 @@ import { CRYPTO_STEPS } from '@/data/cryptoPath';
 import { talks } from '@/data/talks';
 
 /** Bump when any hub card PNG changes. Cloudflare serves the og.png cards with max-age=14400, so a same-URL swap (e.g. "Artificial Intelligence Resources" to "Artificial Intelligence Guide") stays stale in browsers for hours; a new query string forces a refetch. */
-export const HUB_IMAGE_VERSION = '20261227';
+export const HUB_IMAGE_VERSION = '20261227b';
 const v = (path: string) => `${path}?v=${HUB_IMAGE_VERSION}`;
 
 export type HubKey = 'ai' | 'crypto' | 'talks' | 'articles' | 'resources';

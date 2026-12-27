@@ -270,27 +270,19 @@ export default function HeroPage() {
       </section>
 
       {/* Pointers out to the rest of the site (id kept as #resources for old backlinks). One teaser each; the dedicated pages own the detail. */}
-      <section id="resources" className="relative z-10 px-8 pb-8">
+      <section id="resources" className="relative z-10 px-8 pb-10">
         <div className="max-w-screen-xl mx-auto">
           <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase mb-6 text-center">GO DEEPER</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
-            {POINTERS.slice(0, 2).map((p) => <PointerCard key={p.id} p={p} />)}
+            {POINTERS.map((p) => <PointerCard key={p.id} p={p} />)}
           </div>
         </div>
       </section>
 
-      {/* The one subscribe card on the page (anchor id kept as #subscribe), mid-flow between the pointer rows. The floating Follow widget covers every other channel. */}
-      <section id="subscribe" className="relative z-10 px-8 pb-8">
+      {/* The one subscribe card on the page (anchor id kept as #subscribe). The floating Follow widget covers every other channel. */}
+      <section id="subscribe" className="relative z-10 px-8 pb-12">
         <div className="max-w-4xl mx-auto">
           <InlineSubscribe className="my-0" />
-        </div>
-      </section>
-
-      <section className="relative z-10 px-8 pb-10">
-        <div className="max-w-screen-xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
-            {POINTERS.slice(2).map((p) => <PointerCard key={p.id} p={p} />)}
-          </div>
         </div>
       </section>
 

@@ -71,13 +71,13 @@ export default function TalksIndexPage() {
           {talks.slice(0, 3).map((talk, i) => <TalkCard key={talk.slug} talk={talk} i={i} />)}
         </div>
 
-        <InlineSubscribe />
-
         {talks.length > 3 && (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
             {talks.slice(3).map((talk, i) => <TalkCard key={talk.slug} talk={talk} i={i} />)}
           </div>
         )}
+
+        <InlineSubscribe />
 
         <RelatedRail current="talks" className="mt-20" />
       </section>

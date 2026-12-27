@@ -7,7 +7,7 @@
 - [Home](https://thewhyman.com/): Canonical site content for Anand Vallamsetla.
 - [Meet](https://thewhyman.com/meet): Canonical site content for meet.
 - [Explore](https://thewhyman.com/resources): Overview of Writing & Talks and the separate AI and Crypto Guides.
-- [Articles](https://thewhyman.com/articles): Anand's own articles and pinned posts (Writing & Talks).
+- [Articles](https://thewhyman.com/articles): Anand's own articles and featured posts (Writing & Talks).
 - [Build details](https://thewhyman.com/build-details): Canonical site content for build details.
 - [Invent details](https://thewhyman.com/invent-details): Canonical site content for invent details.
 - [Lead details](https://thewhyman.com/lead-details): Canonical site content for lead details.
@@ -790,35 +790,35 @@ Transformed paper-based processing from nearly 1 week to under 60 seconds (99%+ 
 
 ### Featured posts
 
-#### Building a Reliable AI Agent: 10 Architectural Decisions
+#### Andrew Ng's new book, Letters from The Batch
 
-- **Date:** Mar 2026
+- **Date:** Jun 2026
 
 - **Image:** /resources/pinned-1.png
 
-- **Description:** Published LinkedIn article detailing the architectural decisions behind deploying a Medicaid Copilot for FQHCs using a 5-layer LLM defense strategy.
+- **Description:** At AI Fund's annual summer party every founder went home with a signed copy of Andrew Ng's book. His point on "10x marketers": the real shift is running more experiments and learning what customers want.
 
-- **Url:** https://www.linkedin.com/pulse/building-reliable-ai-agent-10-architectural-decisions-vallamsetla-ygacc/
+- **Url:** https://www.linkedin.com/feed/update/urn:li:activity:7471713932399796224/
 
-#### Everyone's Talking About Socratic Prompting. Here's What Comes After.
+#### Keynote at Manipal University Jaipur: AI Is Not a Tool or a Threat
 
-- **Date:** April 2026
+- **Date:** Dec 2026
 
 - **Image:** /resources/pinned-2.png
 
-- **Description:** Published LinkedIn article and launch of 'Co-Dialectic' — an open-source, bidirectional AI coaching system that corrects prompt quality in real-time.
+- **Description:** A 10 minute keynote for IC-DIGICOM 2026 on the Cyborg: one entity, two kinds of intelligence, with the value at the boundary between them.
 
-- **Url:** https://www.linkedin.com/posts/thewhyman_ai-promptengineering-socraticprompting-activity-7442253066516672512-7wGU
+- **Url:** https://www.linkedin.com/feed/update/urn:li:activity:7537021174095024128/
 
-#### Supply Chain Analytics: Tracing Recall from 6 Months to 30 Seconds
+#### Only 18¢ of Your AI Dollar Reaches the Product. Here's How to Fix It.
 
-- **Date:** May 2023
+- **Date:** Aug 2026
 
 - **Image:** /resources/pinned-3.png
 
-- **Description:** Demonstrated AI/Blockchain supply chain solution yielding a 51,840,000% efficiency gain inside Google.
+- **Description:** The ClawCamp SF lightning talk: where the other 82 cents go, three leaks eating the yield, and two changes you can make on Monday.
 
-- **Url:** https://www.linkedin.com/posts/thewhyman_supplychain-hackathon-mostcomplex-activity-7064763422067884032-ReAT
+- **Url:** https://www.linkedin.com/feed/update/urn:li:activity:7494563358805827584/
 
 ### Recommendations
 
