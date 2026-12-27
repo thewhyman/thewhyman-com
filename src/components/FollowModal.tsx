@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Check, X } from 'lucide-react';
 import SubstackSubscribe from './SubstackSubscribe';
@@ -182,7 +183,21 @@ export default function FollowModal() {
           ))}
         </ul>
 
-        <div className="mt-6 text-center">
+        <Link
+          href="/meet#community"
+          data-testid="follow-community-card"
+          onClick={() => {
+            close();
+            // Already on /meet: the route does not change, so scroll explicitly once the modal unlocks the body.
+            if (pathname === '/meet') setTimeout(() => document.getElementById('community')?.scrollIntoView({ behavior: 'smooth' }), 50);
+          }}
+          className="mt-5 block rounded-xl border border-[#68CFD2]/40 bg-[#68CFD2]/10 px-4 py-3 transition-colors hover:border-[#68CFD2]"
+        >
+          <span className="block text-sm font-extrabold text-white">Unlock a free 30-min session <span aria-hidden="true">→</span></span>
+          <span className="mt-0.5 block text-xs text-[#9fc4c6]">Career, College Major, Startup, or AI Tech advice.</span>
+        </Link>
+
+        <div className="mt-4 text-center">
           <button type="button" onClick={close} className="text-xs text-[#9fc4c6]/70 underline underline-offset-4 hover:text-white">
             Skip for now
           </button>

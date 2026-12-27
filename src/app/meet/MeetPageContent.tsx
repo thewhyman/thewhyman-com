@@ -65,6 +65,10 @@ const ENGAGEMENT_CARDS: EngagementCard[] = [
   },
 ];
 
+/** The Community Slot reuses the Consulting booking link (single source: the Consulting card above).
+ *  Kept as a literal in the card because scripts/build-agent-surface.js parses ENGAGEMENT_CARDS from this file. */
+const CONSULTING_BOOKING_URL = ENGAGEMENT_CARDS.find((c) => c.title === 'Consulting')?.ctaHref ?? '';
+
 const ACCENT_STYLES: Record<string, { iconBg: string; iconBorder: string; iconText: string; titleText: string }> = {
   teal: {
     iconBg: 'bg-teal-500/10',
@@ -271,6 +275,62 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
       {/* Server-rendered FAQ, passed in from the server page so its 13 answers
           ship in the static HTML rather than behind this client boundary. */}
       {children}
+
+
+      {/* Community Slot: bottom card. Linked from the Follow modal via /meet#community. */}
+      <section
+        id="community"
+        aria-labelledby="community-heading"
+        className="relative z-10 mx-auto mt-20 max-w-screen-xl scroll-mt-24 px-2 md:px-8"
+      >
+        <div className="rounded-2xl border border-teal-500/30 bg-teal-500/[0.05] p-6 md:p-10 shadow-[0_0_40px_rgba(20,184,166,0.08)]">
+          <div className="inline-flex items-center px-3 py-1 mb-4 rounded-full bg-white/5 border border-white/10 text-[10px] font-black text-teal-400 tracking-[0.2em] uppercase">
+            Limited community slots each month
+          </div>
+          <h2 id="community-heading" className="text-2xl md:text-3xl font-black tracking-tight text-zinc-100 mb-2">
+            Community Slot: a free 30-min session
+          </h2>
+          <p className="text-sm text-zinc-400 mb-6 max-w-2xl">
+            For people who follow and share the work. Career advice, choosing a college major, startup advice, or AI tech advice.
+          </p>
+          <ol className="grid gap-3 mb-8 max-w-2xl text-sm text-zinc-300">
+            <li className="flex gap-3">
+              <span className="font-black text-teal-400">1.</span>
+              <span>
+                Follow all 5 channels.{' '}
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event('open-follow'))}
+                  className="font-bold text-teal-400 underline underline-offset-4 hover:text-teal-300"
+                >
+                  Open the Follow window →
+                </button>
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <span className="font-black text-teal-400">2.</span>
+              <span>Reshare 1 piece of content on LinkedIn or X (your main network).</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="font-black text-teal-400">3.</span>
+              <span>Book your free 30-min session: Career Advice, Choosing a College Major, Startup Advice, or AI Tech Advice.</span>
+            </li>
+          </ol>
+          <p className="mb-3 text-xs text-zinc-400">
+            In the booking note, drop your social handle or the link to your reshare.
+          </p>
+          <a
+            href={CONSULTING_BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="community-book"
+            className="h-12 px-6 rounded-xl bg-teal-500 text-black font-black text-xs uppercase tracking-widest inline-flex w-full sm:w-auto items-center justify-center gap-3 hover:bg-emerald-400 transition-all"
+          >
+            Book Community Slot
+            <ChevronRight className="w-4 h-4" />
+          </a>
+        </div>
+      </section>
 
       <section className="relative z-10 mx-auto mt-20 max-w-screen-xl px-2 md:px-8">
         <RelatedRail />
