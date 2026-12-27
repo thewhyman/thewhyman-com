@@ -1,0 +1,57 @@
+/**
+ * Source: thewhy.li/crypto (a Substack post body). Titles are the original anchor text, verbatim;
+ * the 12 links are the 12 thewhyman.blog/p/ reading links in the original, in the original order.
+ * Intro copy is the original text. The original "30 day free trial" button pointed at
+ * thewhyman.com/subscribe?coupon=..., which 404s now that thewhyman.com is this site, so it is not carried over.
+ */
+export type CryptoLink = { title: string; url: string };
+export type CryptoStep = {
+  key: 'WHY' | 'HOW' | 'WHAT' | 'YOUTUBE' | 'AMA';
+  step: number;
+  heading: string;
+  copy?: string;
+  links: CryptoLink[];
+};
+
+const B = 'https://www.thewhyman.blog/p/';
+
+export const CRYPTO_INTRO = {
+  order: 'Always start with WHY posts, then move on to HOW, and then to WHAT.',
+  numbered: 'Each of these categories are numbered.',
+  closing: 'Enjoy!',
+};
+
+export const CRYPTO_STEPS: CryptoStep[] = [
+  {
+    key: 'WHY', step: 1, heading: 'WHY?',
+    copy: 'These posts give you a good idea of why you should invest in crypto space. If you are not yet convinced, it will help you break your mental barrier.',
+    links: [
+      { title: "Crypto WHY: #1 - Once in a Generation Wealth Creation Opportunity, Don't Miss Out!", url: `${B}caseforcrypto` },
+      { title: 'Crypto WHY: #2 - Additional Material', url: `${B}cryptomaterial` },
+    ],
+  },
+  {
+    key: 'HOW', step: 2, heading: 'HOW?',
+    copy: 'These posts introduce you to the strategies and give you an overview of the market dynamics that are specific to crypto. And some introduce you to the general investing principles and ideas.',
+    links: [
+      { title: 'Crypto HOW: #1 - General Investing Principles and Strategies', url: `${B}investing` },
+      { title: 'Crypto HOW: #2 - Crypto Macro Market Cycles', url: `${B}cryptomacro` },
+      { title: 'Crypto HOW: #3 - Portfolio Modeling and Testing', url: `${B}cryptoportfolio` },
+      { title: 'Crypto HOW: #4 - Crypto Market Dynamics', url: `${B}cryptomarketdynamics` },
+    ],
+  },
+  {
+    key: 'WHAT', step: 3, heading: 'WHAT?',
+    copy: 'These posts give you the tools necessary for you to be successful in the crypto space. Also, cover the coins/tokens that are important to take a look or invest. I will be posting about at least 1 coin/token a week.',
+    links: [
+      { title: 'Crypto WHAT: #1 - Tools and Discounts', url: `${B}cryptotools` },
+      { title: 'Crypto WHAT: - #2 - Model Portfolio', url: `${B}cryptomodelportfolio` },
+      { title: 'Crypto WHAT: #3 - Note to DOGE Buyers', url: `${B}doge` },
+      { title: 'Crypto WHAT: #4 - Top 101 Tokens By Purpose', url: `${B}cryptotokens` },
+    ],
+  },
+  { key: 'YOUTUBE', step: 4, heading: 'Youtube Channel & Playlists', links: [{ title: 'Crypto: Youtube Channel & Playlists', url: `${B}cryptoyoutube` }] },
+  { key: 'AMA', step: 5, heading: 'Ask Me Anything', links: [{ title: 'Crypto: Ask Me Anything (AMA)', url: `${B}cryptoama` }] },
+];
+
+export const CRYPTO_SUBSCRIBE = { label: 'Subscribe now', url: 'https://www.thewhyman.blog/subscribe?' };

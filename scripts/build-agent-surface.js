@@ -23,7 +23,15 @@ const STATIC_ROUTES = [
   '/invent-details',
   '/lead-details',
   '/talks',
+  '/ai',
+  '/crypto',
 ];
+
+// Routes whose generic humanized label/description would read badly (e.g. "Ai").
+const ROUTE_OVERRIDES = {
+  '/ai': ['AI Resources', 'Curated AI learning resources (books, courses, videos, talks) shared with UC Berkeley Executive Education cohorts.'],
+  '/crypto': ['Crypto Reading Order', 'A 12-post reading path: start with WHY, then HOW, then WHAT.'],
+};
 
 const AI_AGENTS = [
   'GPTBot',
@@ -502,7 +510,9 @@ function buildLlmsFull(canonical, linkedin) {
     '',
     '## Main routes',
     '',
-    ...STATIC_ROUTES.map((route) => `- [${route === '/' ? 'Home' : humanize(route.slice(1))}](${SITE_URL}${route}): Canonical site content for ${route === '/' ? canonical.basics.name : route.slice(1).replace(/-/g, ' ')}.`),
+    ...STATIC_ROUTES.map((route) => (ROUTE_OVERRIDES[route]
+      ? `- [${ROUTE_OVERRIDES[route][0]}](${SITE_URL}${route}): ${ROUTE_OVERRIDES[route][1]}`
+      : `- [${route === '/' ? 'Home' : humanize(route.slice(1))}](${SITE_URL}${route}): Canonical site content for ${route === '/' ? canonical.basics.name : route.slice(1).replace(/-/g, ' ')}.`)),
     '',
     '## Basics',
     '',

@@ -12,6 +12,8 @@ const THOUGHT_LINKS = [
   { label: 'Thought Leadership', href: '/#thought-leadership', external: false },
   { label: 'Resources', href: '/resources', external: false },
   { label: 'Talks', href: '/talks', external: false },
+  { label: 'AI Resources', href: '/ai', external: false },
+  { label: 'Crypto Reading Order', href: '/crypto', external: false },
 ];
 
 export default function Navbar() {

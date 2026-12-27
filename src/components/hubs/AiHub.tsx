@@ -1,0 +1,122 @@
+'use client';
+
+import React, { useMemo, useState } from 'react';
+import { ArrowUpRight, Search, X } from 'lucide-react';
+import type { AiCategory, AiResource } from '@/data/aiResources';
+
+function matches(item: AiResource, cat: AiCategory, q: string): boolean {
+  if (!q) return true;
+  const hay = [item.title, item.kind, item.by, item.note, cat.title, ...(item.more ?? []).map((m) => m.label)]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  return q.split(/\s+/).every((t) => hay.includes(t));
+}
+
+function Card({ item }: { item: AiResource }) {
+  return (
+    <li className="group flex flex-col rounded-2xl border border-[#3AA7AB]/20 bg-[#0C262A]/70 p-5 transition-colors hover:border-[#68CFD2]/60">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span className="rounded-full bg-[#3AA7AB]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#68CFD2]">{item.kind}</span>
+        <ArrowUpRight className="h-4 w-4 text-[#3AA7AB]/60 transition-colors group-hover:text-[#68CFD2]" aria-hidden="true" />
+      </div>
+      <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-base font-bold leading-snug text-white hover:text-[#68CFD2]">
+        <span className="[text-wrap:balance]">{item.title}</span>
+      </a>
+      {item.by && <p className="mt-1 text-xs font-medium text-[#9fc4c6]">{item.by}</p>}
+      {item.note && <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.note}</p>}
+      {item.more && (
+        <div className="mt-3 flex flex-wrap gap-3 text-xs">
+          {item.more.map((m) => (
+            <a key={m.url} href={m.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#68CFD2] underline decoration-[#3AA7AB]/50 underline-offset-4 hover:text-white">
+              {m.label} ↗
+            </a>
+          ))}
+        </div>
+      )}
+    </li>
+  );
+}
+
+export default function AiHub({ categories }: { categories: AiCategory[] }) {
+  const [query, setQuery] = useState('');
+  const [active, setActive] = useState<string>('all');
+  const q = query.trim().toLowerCase();
+
+  const view = useMemo(
+    () =>
+      categories
+        .filter((c) => active === 'all' || c.id === active)
+        .map((c) => ({ ...c, shown: c.items.filter((i) => matches(i, c, q)) }))
+        .filter((c) => c.shown.length > 0),
+    [categories, active, q],
+  );
+  const total = view.reduce((n, c) => n + c.shown.length, 0);
+
+  return (
+    <section aria-label="AI resources">
+      <div className="sticky top-24 z-30 -mx-2 mb-8 rounded-2xl border border-[#3AA7AB]/25 bg-[#071a1d]/90 p-3 backdrop-blur-xl sm:p-4">
+        <label className="relative block">
+          <span className="sr-only">Search AI resources</span>
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3AA7AB]" aria-hidden="true" />
+          <input
+            id="ai-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search books, courses, videos, people…"
+            autoComplete="off"
+            className="w-full rounded-xl border border-[#3AA7AB]/30 bg-[#0C262A] py-3 pl-11 pr-11 text-sm text-white placeholder:text-zinc-500 focus:border-[#68CFD2] focus:outline-none"
+          />
+          {query && (
+            <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-zinc-400 hover:text-white">
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </label>
+        <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Categories">
+          {[{ id: 'all', title: 'All' }, ...categories.map((c) => ({ id: c.id, title: c.title }))].map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => setActive(c.id)}
+              aria-pressed={active === c.id}
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                active === c.id ? 'border-[#68CFD2] bg-[#68CFD2] text-[#0C262A]' : 'border-[#3AA7AB]/30 text-[#9fc4c6] hover:border-[#68CFD2]/70 hover:text-white'
+              }`}
+            >
+              {c.title}
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 px-1 text-xs text-zinc-500" aria-live="polite" id="ai-count">
+          {total} {total === 1 ? 'resource' : 'resources'}
+        </p>
+      </div>
+
+      {view.length === 0 && (
+        <p className="rounded-2xl border border-dashed border-[#3AA7AB]/30 p-10 text-center text-zinc-400">
+          Nothing matches “{query}”. Try a shorter search, or{' '}
+          <button type="button" className="font-semibold text-[#68CFD2] underline" onClick={() => { setQuery(''); setActive('all'); }}>
+            clear filters
+          </button>
+          .
+        </p>
+      )}
+
+      <div className="space-y-12">
+        {view.map((c) => (
+          <section key={c.id} id={c.id} className="scroll-mt-56">
+            <h2 className="text-2xl font-extrabold tracking-tight text-white">{c.title}</h2>
+            {c.blurb && <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#9fc4c6]">{c.blurb}</p>}
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {c.shown.map((i) => (
+                <Card key={i.url + i.title} item={i} />
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+  );
+}
