@@ -3,7 +3,6 @@
 import React from 'react';
 import { motion, Variants } from 'framer-motion';
 import { ChevronRight, MessageSquare, Zap, ShieldCheck, Briefcase } from 'lucide-react';
-import RelatedRail from '@/components/hubs/RelatedRail';
 
 type EngagementCard = {
   icon: React.ComponentType<{ className?: string }>;
@@ -335,7 +334,6 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
 
 
       <section className="relative z-10 mx-auto mt-20 max-w-screen-xl px-2 md:px-8">
-        <RelatedRail />
       </section>
 
       {/* Background Grid Pattern */}

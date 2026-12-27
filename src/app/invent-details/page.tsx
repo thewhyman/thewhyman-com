@@ -5,7 +5,6 @@ import { motion, Variants } from 'framer-motion';
 import { Rocket, Sparkles, Zap, ChevronLeft, ArrowUpRight, Trophy, Code } from 'lucide-react';
 import Link from 'next/link';
 import RouteCTA from '../../components/RouteCTA';
-import RelatedRail from '../../components/hubs/RelatedRail';
 import canonicalData from '../../../data/canonical.json';
 
 export default function InventDetails() {
@@ -132,7 +131,6 @@ export default function InventDetails() {
         </div>
 
         <RouteCTA />
-        <RelatedRail className="mt-16" />
       </div>
 
       {/* Grid Pattern */}
