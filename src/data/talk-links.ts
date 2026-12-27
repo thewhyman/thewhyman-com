@@ -12,3 +12,8 @@ export function resolveSubstackUrl(url: string): string {
     return url;
   }
 }
+
+/** True when the talk has no per-essay link (only the generic Substack home), so the page must not promise "the essay behind this talk". */
+export function isSubstackHome(url: string): boolean {
+  return resolveSubstackUrl(url) === SUBSTACK_HOME;
+}
