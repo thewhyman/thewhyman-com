@@ -641,9 +641,9 @@ export default function WhyManConcierge() {
             role="dialog"
             aria-modal="false"
             aria-label="The Why Man Concierge"
-            className="fixed inset-y-0 right-0 w-full sm:w-[440px] lg:w-[480px] bg-[#0a0a0a] border-l border-white/10 flex flex-col z-50 shadow-2xl shadow-black overflow-hidden animate-in fade-in duration-200"
+            className="fixed top-24 bottom-0 right-0 w-full sm:w-[440px] lg:w-[480px] bg-[#0a0a0a] border-l border-white/10 flex flex-col z-50 shadow-2xl shadow-black overflow-hidden animate-in fade-in duration-200"
           >
-            {/* Header */}
+            {/* Header. The panel starts BELOW the fixed navbar (h-24 = top-24) so the header and its close button are never covered by it. */}
             <div className="p-6 border-b border-white/5 bg-white/[0.02] flex justify-between items-center">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center border border-teal-500/20">

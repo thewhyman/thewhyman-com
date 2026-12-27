@@ -17,7 +17,8 @@ export default function ShareBar({
   note,
   className = '',
   tone = 'ink',
-}: { heading?: string; note?: string; className?: string; tone?: 'ink' | 'dark' }) {
+  compact = false,
+}: { heading?: string; note?: string; className?: string; tone?: 'ink' | 'dark'; compact?: boolean }) {
   const pathname = usePathname();
   const [title, setTitle] = useState('The Why Man');
   const [copied, setCopied] = useState(false);
@@ -74,13 +75,13 @@ export default function ShareBar({
   const btn = tone === 'ink'
     ? 'border-[#3AA7AB]/40 text-white hover:border-[#68CFD2] hover:text-[#68CFD2]'
     : 'border-white/15 text-zinc-300 hover:border-teal-400/60 hover:text-teal-300';
-  const base = `inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#68CFD2] ${btn}`;
+  const base = `inline-flex items-center gap-1.5 rounded-full border ${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-2 text-xs'} font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#68CFD2] ${btn}`;
 
   return (
-    <div className={className} data-testid="share-bar" role="group" aria-label="Share or recommend this page">
+    <div className={`${className} ${compact ? 'flex flex-wrap items-center gap-x-3 gap-y-2' : ''}`} data-testid="share-bar" role="group" aria-label="Share or recommend this page">
       <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#68CFD2]">{heading}</p>
-      {note && <p className="mt-1 text-xs text-[#9fc4c6]">{note}</p>}
-      <div className="mt-3 flex flex-wrap gap-2">
+      {note && !compact && <p className="mt-1 text-xs text-[#9fc4c6]">{note}</p>}
+      <div className={`${compact ? '' : 'mt-3 '}flex flex-wrap gap-1.5 sm:gap-2`}>
         <button type="button" onClick={copy} data-share="copy" className={base}>
           {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Link2 className="h-3.5 w-3.5" aria-hidden="true" />}
           <span>{copied ? 'Copied!' : 'Copy link'}</span>
