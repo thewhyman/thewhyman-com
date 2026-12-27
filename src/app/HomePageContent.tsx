@@ -14,9 +14,15 @@ const POINTERS = [
   {
     id: 'products',
     kicker: 'PRODUCTS',
-    title: 'Co-Dialectic',
-    blurb: 'A free, open-source prompt and context optimizer.',
-    links: [{ label: 'Open source', href: '/open-source' }],
+    title: 'ExponentialOS & open source',
+    blurb: 'Co-Dialectic, a free open-source prompt optimizer, plus xHumanOS for careers, xTeamOS for teams and xos.name.',
+    links: [
+      { label: 'All Products', href: '/products' },
+      { label: 'Co-Dialectic', href: '/open-source' },
+      { label: 'xHumanOS', href: 'https://exponentialos.io/xhumanOS/' },
+      { label: 'xTeamOS', href: 'https://exponentialos.io/xteamos/' },
+      { label: 'xos.name', href: 'https://xos.name' },
+    ],
   },
   {
     id: 'thought-leadership',
@@ -61,9 +67,15 @@ function PointerCard({ p }: { p: (typeof POINTERS)[number] }) {
       <p className="text-zinc-400 text-sm leading-relaxed mb-5 flex-1">{p.blurb}</p>
       <div className="flex flex-wrap gap-x-5 gap-y-2">
         {p.links.map((l) => (
-          <Link key={l.href} href={l.href} className="text-xs font-black text-teal-400 uppercase tracking-widest inline-flex items-center gap-1 hover:text-emerald-300 transition-colors">
-            {l.label} <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
+          l.href.startsWith('http') ? (
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-xs font-black text-teal-400 uppercase tracking-widest inline-flex items-center gap-1 hover:text-emerald-300 transition-colors">
+              {l.label} <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          ) : (
+            <Link key={l.href} href={l.href} className="text-xs font-black text-teal-400 uppercase tracking-widest inline-flex items-center gap-1 hover:text-emerald-300 transition-colors">
+              {l.label} <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          )
         ))}
       </div>
     </div>
