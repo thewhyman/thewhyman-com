@@ -148,7 +148,7 @@ export default function HeroPage() {
             transition={{ delay: 0.2 }}
             className="max-w-3xl text-base md:text-lg text-zinc-300 mb-6 leading-relaxed"
           >
-            Most recently Engineer in Residence at AI Fund, the venture studio founded by <span className="text-zinc-200 font-semibold">Andrew Ng</span> (Google Brain, Coursera). Ex-Google: 6 years across a ~$40B portfolio, $500M+ ROI. Founder of <span className="text-zinc-200 font-semibold">ExponentialOS</span>, a multi-agent harness with a constitution, agentic memory, model routing and composable skills. Berkeley Haas EMBA and UC Berkeley Executive Education faculty.
+            Most recently Engineer in Residence at AI Fund, the venture studio founded by <span className="text-zinc-200 font-semibold whitespace-nowrap">Andrew Ng</span> (Google Brain, Coursera). Ex-Google: 6 years across a ~$40B portfolio, $500M+ ROI. Founder of <span className="text-zinc-200 font-semibold">ExponentialOS</span>, a multi-agent harness with a constitution, agentic memory, model routing and composable skills. Berkeley Haas EMBA and UC Berkeley Executive Education faculty.
           </motion.p>
 
           <div className="flex flex-col md:flex-row gap-3 md:gap-6 w-full md:w-auto px-2 md:px-0">

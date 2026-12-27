@@ -25,7 +25,7 @@ export default function ProofBar() {
         const inner = (
           <>
             <div className="whitespace-nowrap text-2xl font-black leading-none text-teal-400 sm:text-[1.7rem]">{s.value}</div>
-            <div className="mt-1.5 text-xs leading-snug text-zinc-300">{s.label}</div>
+            <div className="mt-1.5 text-xs leading-snug text-zinc-300">{s.label.split('Co-Dialectic').flatMap((part, i, a) => i < a.length - 1 ? [part, <span key={i} className="whitespace-nowrap">Co-Dialectic</span>] : [part])}</div>
           </>
         );
         const tile = 'block h-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-center';

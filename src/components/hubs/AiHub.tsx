@@ -58,7 +58,7 @@ function Row({ item, hidden }: { item: AiResource; hidden?: boolean }) {
   const media = <RowMedia item={item} src={src} />;
   const meta = [item.kind, item.by].filter(Boolean).join(' · ');
   return (
-    <li hidden={hidden} className="group flex gap-3 rounded-xl border border-[#3AA7AB]/20 bg-[#0C262A]/70 p-3 transition-colors hover:border-[#68CFD2]/60">
+    <li hidden={hidden} className={`${hidden ? 'hidden' : 'flex'} group gap-3 rounded-xl border border-[#3AA7AB]/20 bg-[#0C262A]/70 p-3 transition-colors hover:border-[#68CFD2]/60`}>
       {item.url && !item.unavailable ? <a href={item.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="shrink-0">{media}</a> : media}
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
