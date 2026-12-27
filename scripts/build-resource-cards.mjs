@@ -50,7 +50,7 @@ if (!only) await save(hubCard('Anand Vallamsetla', 'The Why Man', 'AI ARCHITECT 
 
 // 2. Pinned LinkedIn posts (replaces 3 expired, 403-ing licdn URLs). 1280x720
 const linkedin = JSON.parse(fs.readFileSync(ROOT + '/data/linkedin_public.json', 'utf8'));
-const pinKind = ['LINKEDIN ARTICLE', 'LINKEDIN POST', 'LINKEDIN POST'];
+const pinKind = ['LINKEDIN POST', 'LINKEDIN POST', 'LINKEDIN POST'];
 for (let i = 0; (!only || only === 'pinned') && i < linkedin.featured_posts.length; i++) {
   const p = linkedin.featured_posts[i];
   const lines = wrap(p.title, 26).slice(0, 4);

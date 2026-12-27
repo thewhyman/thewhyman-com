@@ -26,5 +26,19 @@
     "description": "California's 240 billionaires are buying the wrong insurance, and the people building AI just told us why.",
     "url": "https://www.thewhyman.blog/p/your-bunker-has-an-air-intake",
     "image": "/substack-images/d09e9389c993.jpg"
+  },
+  {
+    "title": "Cost, Latency, Precision: How Much of the AI Tradeoff Is Real?",
+    "date": "Sep 2026",
+    "description": "The Economics of Shipping AI #2 &#183; Measure first, then decide. The 18&#162; piece measured the cost bar. This one measures the latency bar. The goal never moves.",
+    "url": "https://www.thewhyman.blog/p/cost-latency-precision-how-much-of",
+    "image": "/substack-images/c403c757f181.jpg"
+  },
+  {
+    "title": "Everyone Is Asking the Wrong Question About AI",
+    "date": "Sep 2026",
+    "description": "The 7 Habits of the AI World — twenty-six years, and the three words I would put on a wall.",
+    "url": "https://www.thewhyman.blog/p/everyone-is-asking-the-wrong-question",
+    "image": "/substack-images/02cb66d445c2.jpg"
   }
 ]

@@ -16,7 +16,7 @@ export const HUBS: Record<HubKey, { key: HubKey; label: string; href: string; bl
   ai: { key: 'ai', label: 'AI Guide', href: '/ai', blurb: `${aiCount} curated books, courses, videos and talks, shared with UC Berkeley Executive Education cohorts.`, image: v('/ai/og.png'), imageAlt: 'Artificial Intelligence Guide' },
   crypto: { key: 'crypto', label: 'Crypto Guide', href: '/crypto', blurb: `Crypto Reading Order: ${cryptoPosts} posts, start with WHY, then HOW, then WHAT.`, image: v('/crypto/og.png'), imageAlt: 'Crypto Guide' },
   talks: { key: 'talks', label: 'Talks', href: '/talks', blurb: `${talks.length} keynotes and sessions on agentic systems, applied AI and the future of work.`, image: v('/talks/og.png'), imageAlt: 'Talks by The Why Man' },
-  articles: { key: 'articles', label: 'Articles', href: '/articles', blurb: 'My own articles and pinned posts on agentic harnesses, evaluation architecture and applied AI.', image: v('/articles/og.png'), imageAlt: 'Articles by The Why Man' },
+  articles: { key: 'articles', label: 'Articles', href: '/articles', blurb: 'My own articles and featured posts on agentic harnesses, evaluation architecture and applied AI.', image: v('/articles/og.png'), imageAlt: 'Articles by The Why Man' },
   resources: { key: 'resources', label: 'Explore', href: '/resources', blurb: 'Writing & Talks, plus the AI and Crypto Guides, in one place.', image: v('/resources/og.png'), imageAlt: 'Explore The Why Man' },
 };
 

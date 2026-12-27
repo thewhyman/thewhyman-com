@@ -95,25 +95,25 @@
   ],
   "featured_posts": [
     {
-      "title": "Building a Reliable AI Agent: 10 Architectural Decisions",
-      "date": "Mar 2026",
+      "title": "Andrew Ng's new book, Letters from The Batch",
+      "date": "Jun 2026",
       "image": "/resources/pinned-1.png",
-      "description": "Published LinkedIn article detailing the architectural decisions behind deploying a Medicaid Copilot for FQHCs using a 5-layer LLM defense strategy.",
-      "url": "https://www.linkedin.com/pulse/building-reliable-ai-agent-10-architectural-decisions-vallamsetla-ygacc/"
+      "description": "At AI Fund's annual summer party every founder went home with a signed copy of Andrew Ng's book. His point on \"10x marketers\": the real shift is running more experiments and learning what customers want.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7471713932399796224/"
     },
     {
-      "title": "Everyone's Talking About Socratic Prompting. Here's What Comes After.",
-      "date": "April 2026",
+      "title": "Keynote at Manipal University Jaipur: AI Is Not a Tool or a Threat",
+      "date": "Dec 2026",
       "image": "/resources/pinned-2.png",
-      "description": "Published LinkedIn article and launch of 'Co-Dialectic' — an open-source, bidirectional AI coaching system that corrects prompt quality in real-time.",
-      "url": "https://www.linkedin.com/posts/thewhyman_ai-promptengineering-socraticprompting-activity-7442253066516672512-7wGU"
+      "description": "A 10 minute keynote for IC-DIGICOM 2026 on the Cyborg: one entity, two kinds of intelligence, with the value at the boundary between them.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537021174095024128/"
     },
     {
-      "title": "Supply Chain Analytics: Tracing Recall from 6 Months to 30 Seconds",
-      "date": "May 2023",
+      "title": "Only 18¢ of Your AI Dollar Reaches the Product. Here's How to Fix It.",
+      "date": "Aug 2026",
       "image": "/resources/pinned-3.png",
-      "description": "Demonstrated AI/Blockchain supply chain solution yielding a 51,840,000% efficiency gain inside Google.",
-      "url": "https://www.linkedin.com/posts/thewhyman_supplychain-hackathon-mostcomplex-activity-7064763422067884032-ReAT"
+      "description": "The ClawCamp SF lightning talk: where the other 82 cents go, three leaks eating the yield, and two changes you can make on Monday.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7494563358805827584/"
     }
   ],
   "recommendations": [

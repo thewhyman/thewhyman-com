@@ -17,7 +17,7 @@ export default function ArticlesPage() {
         </div>
         <h1 className="mb-6 text-5xl font-black leading-[0.9] tracking-tight md:text-7xl">ARTICLES</h1>
         <p className="mb-10 max-w-2xl text-xl leading-relaxed text-zinc-400">
-          My own writing and pinned posts, on agentic harnesses, evaluation architecture, applied AI and the future of work.
+          My own writing and featured posts, on agentic harnesses, evaluation architecture, applied AI and the future of work.
         </p>
 
         <ResourceSubNav current="articles" className="mb-14" />
@@ -25,7 +25,7 @@ export default function ArticlesPage() {
         <div className="mb-8">
           <div className="mb-8 flex items-center gap-2">
             <Pin className="h-3 w-3 text-teal-400" />
-            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-teal-400">Pinned posts</h2>
+            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-teal-400">Featured on LinkedIn</h2>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {PINNED_POSTS.map((post, i) => <PinnedCard key={post.url} post={post} i={i} />)}

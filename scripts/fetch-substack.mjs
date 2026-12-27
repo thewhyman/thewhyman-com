@@ -13,7 +13,7 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUTPUT = join(__dirname, '../data/substack_posts.json');
 const FEED_URL = 'https://thewhyman.substack.com/feed';
-const MAX_POSTS = 4;
+const MAX_POSTS = 6;
 const IMG_DIR = join(__dirname, '../public/substack-images');
 
 /** Download a post image into public/substack-images/ so pages never depend on an expiring Substack CDN URL.

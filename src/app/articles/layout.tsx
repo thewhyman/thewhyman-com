@@ -4,7 +4,7 @@ import { pageSchema } from '@/lib/structuredData';
 
 const PAGE = {
   title: 'Articles | The Why Man',
-  description: "Anand Vallamsetla's articles and pinned posts on agentic harnesses, evaluation architecture, applied AI and the future of work.",
+  description: "Anand Vallamsetla's articles and featured posts on agentic harnesses, evaluation architecture, applied AI and the future of work.",
   path: '/articles',
   image: '/articles/og.png',
   imageAlt: 'Articles by The Why Man',
