@@ -79,6 +79,18 @@ function negotiated(response, contentType) {
   });
 }
 
+// Social/hub card images keep the same URL when their pixels change. Cloudflare's
+// zone-level Browser Cache TTL overrides public/_headers max-age=0 (live: max-age=14400),
+// but it leaves no-cache alone, so force revalidation here.
+const CARD_IMAGE_PATH = /^\/(?:og\.png|[^/]+\/og\.png|resources\/pinned-[^/]+\.png)$/;
+
+function withCardCacheControl(response, pathname) {
+  if (!CARD_IMAGE_PATH.test(pathname) || !response.ok) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'no-cache, must-revalidate');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export async function onRequest(context) {
   const { request } = context;
   const methodCanNegotiate = request.method === 'GET' || request.method === 'HEAD';
@@ -91,5 +103,5 @@ export async function onRequest(context) {
     if (assetResponse.ok) return negotiated(assetResponse, 'text/markdown; charset=utf-8');
   }
 
-  return negotiated(await context.next());
+  return withCardCacheControl(negotiated(await context.next()), pathname);
 }

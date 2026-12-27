@@ -127,4 +127,13 @@ await check('equal preference and ordinary browser Accept fall through', async (
   }
 });
 
+await check('card images revalidate with no-cache; other paths untouched', async () => {
+  for (const p of ['/ai/og.png', '/og.png', '/resources/pinned-1.png']) {
+    const response = await onRequest(contextFor(p).context);
+    assert.equal(response.headers.get('Cache-Control'), 'no-cache, must-revalidate', p);
+  }
+  const page = await onRequest(contextFor('/talks').context);
+  assert.equal(page.headers.get('Cache-Control'), null);
+});
+
 fs.rmSync(tempDirectory, { recursive: true, force: true });

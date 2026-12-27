@@ -786,7 +786,7 @@ function buildHeaders() {
     "font-src 'self'",
     "img-src 'self' data: https://media.licdn.com https://substack-post-media.s3.amazonaws.com https://substackcdn.com https://*.google-analytics.com https://*.googletagmanager.com",
     "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
-    "frame-src 'self' https://docs.google.com https://www.thewhyman.blog",
+    "frame-src 'self' https://docs.google.com https://www.thewhyman.blog https://www.youtube-nocookie.com",
     "form-action 'self' https://www.thewhyman.blog",
   ].join('; ');
 
