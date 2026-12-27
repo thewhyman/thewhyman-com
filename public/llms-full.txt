@@ -186,7 +186,7 @@
 ###### Achievements
 
 - Conceptualized a multi-agent wisdom marketplace that properly incentivizes creators over IP theft.
-- Built 'gPals' (Omni Personal Digital Companions), iterating 14 prototypes during a single hackathon to validate a multi-billion dollarTAM.
+- Built 'gPals' (Omni Personal Digital Companions), iterating 14 prototypes during a single hackathon to validate a multi-billion dollar TAM.
 - Secured buy-in and $3.7B revenue validation from the GCP Finance Director by executing 50+ face-to-face customer interviews.
 
 ##### iSCaaS+ (Intelligent Supply Chain AI)
