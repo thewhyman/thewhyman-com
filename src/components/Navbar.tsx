@@ -8,6 +8,15 @@ import { NAVBAR_EXTERNAL_LINKS } from '@/data/navbarExternalLinks';
 
 const PRODUCTS = NAVBAR_EXTERNAL_LINKS.products;
 
+/** Highlighted pill for the open-source product (shared by the desktop dropdown and the mobile accordion). */
+function Badge({ text }: { text: string }) {
+  return (
+    <span className="rounded-full border border-amber-400/60 bg-amber-400/15 px-2 py-0.5 text-[9px] font-black uppercase leading-none tracking-[0.15em] text-amber-300">
+      {text}
+    </span>
+  );
+}
+
 type DropdownKey = 'products' | 'writing' | 'guides';
 
 // One class string for EVERY top-level desktop item (links and dropdown buttons) so they can never drift.
@@ -134,7 +143,7 @@ export default function Navbar() {
                         rel="noopener noreferrer"
                         className="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-amber-400/10 transition-colors group"
                       >
-                        <span className="text-[11px] font-black tracking-[0.15em] text-white group-hover:text-amber-400 transition-colors">{p.label}</span>
+                        <span className="flex items-center gap-2"><span className="text-[11px] font-black tracking-[0.15em] text-white group-hover:text-amber-400 transition-colors">{p.label}</span>{p.badge && <Badge text={p.badge} />}</span>
                         <span className="text-[10px] font-medium text-zinc-500 normal-case tracking-normal">{p.sub}</span>
                       </a>
                     ) : (
@@ -142,9 +151,9 @@ export default function Navbar() {
                         key={p.label}
                         href={p.href}
                         onClick={() => setOpenDropdown(null)}
-                        className="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-amber-400/10 transition-colors group"
+                        className={`flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-amber-400/10 transition-colors group ${p.badge ? 'bg-amber-400/5 ring-1 ring-amber-400/30 mb-1' : ''}`}
                       >
-                        <span className="text-[11px] font-black tracking-[0.15em] text-white group-hover:text-amber-400 transition-colors">{p.label}</span>
+                        <span className="flex items-center gap-2"><span className="text-[11px] font-black tracking-[0.15em] text-white group-hover:text-amber-400 transition-colors">{p.label}</span>{p.badge && <Badge text={p.badge} />}</span>
                         <span className="text-[10px] font-medium text-zinc-500 normal-case tracking-normal">{p.sub}</span>
                       </Link>
                     )
@@ -305,7 +314,7 @@ export default function Navbar() {
                               onClick={() => setIsOpen(false)}
                               className="flex flex-col"
                             >
-                              <span className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-amber-400 transition-colors">{p.label}</span>
+                              <span className="flex items-center gap-2"><span className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-amber-400 transition-colors">{p.label}</span>{p.badge && <Badge text={p.badge} />}</span>
                               <span className="text-xs text-zinc-600 normal-case">{p.sub}</span>
                             </a>
                           ) : (
@@ -315,7 +324,7 @@ export default function Navbar() {
                               onClick={() => setIsOpen(false)}
                               className="flex flex-col"
                             >
-                              <span className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-amber-400 transition-colors">{p.label}</span>
+                              <span className="flex items-center gap-2"><span className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-amber-400 transition-colors">{p.label}</span>{p.badge && <Badge text={p.badge} />}</span>
                               <span className="text-xs text-zinc-600 normal-case">{p.sub}</span>
                             </Link>
                           )
