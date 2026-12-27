@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Download, ExternalLink, ArrowRight, ChevronRight, MessageSquare } from 'lucide-react';
 import Link from 'next/link';
 import RelatedRail from '@/components/hubs/RelatedRail';
-import { resolveSubstackUrl } from '@/data/talk-links';
+import { resolveSubstackUrl, isSubstackHome } from '@/data/talk-links';
 import type { Talk, ThemeColor, AccentColor, LinkedInPost } from '@/data/talks';
 
 const themeColorMap: Record<ThemeColor, string> = {
@@ -275,13 +275,15 @@ export default function TalkPageContent({ talk }: { talk: Talk }) {
         >
           <div>
             <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase mb-3">
-              Full Piece
+              {isSubstackHome(talk.substackUrl) ? 'Keep reading' : 'Full Piece'}
             </div>
             <h3 className="text-2xl font-black text-white mb-2">
-              Read the deep-dive on Substack
+              {isSubstackHome(talk.substackUrl) ? 'More writing from The Why Man' : 'Read the deep-dive on Substack'}
             </h3>
             <p className="text-zinc-400 text-sm">
-              The full essay behind this talk — the why and the how, in long form.
+              {isSubstackHome(talk.substackUrl)
+                ? 'New essays go out by newsletter on Substack. thewhyman.com is home.'
+                : 'The full essay behind this talk — the why and the how, in long form.'}
             </p>
           </div>
           <a
@@ -290,7 +292,7 @@ export default function TalkPageContent({ talk }: { talk: Talk }) {
             rel="noopener noreferrer"
             className="shrink-0 flex items-center gap-2 h-12 px-8 rounded-xl bg-teal-500 text-black font-black text-xs uppercase tracking-widest hover:bg-emerald-400 transition-all"
           >
-            Read on Substack <ArrowRight className="w-4 h-4" />
+            {isSubstackHome(talk.substackUrl) ? 'Browse the newsletter' : 'Read on Substack'} <ArrowRight className="w-4 h-4" />
           </a>
         </motion.div>
 
