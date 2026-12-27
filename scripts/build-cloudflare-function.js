@@ -319,6 +319,7 @@ const BLOCKS = {
            'tell me about anand','tell me about him','who is he','who is anand','about anand','overview','background','summary','what does he do','his career','career'] },
   tracks_invent:      { data: tracks.invent,
     keys: ['invent','invented','invention','0 to 1','0to1','zero to one','hackathon','hackathons','innovation','innovate','patent','prototype','blockchain','web3','supply chain',
+           'founder','founders','co-founder','cofounder','founded','founding','startup','startups','entrepreneur','entrepreneurial','repeat founder','letmetop','prior startup','earlier venture','previous company','first company','adaptive learning','iit',
            'tell me about anand','tell me about him','who is he','who is anand','about anand','overview','background','summary','what does he do','his career','career'] },
   exponentialOsDepth: { data: canonicalData.exponentialOsDepth,
     keys: ['exponential os','exponentialos','harness','layers','control plane','memory layer','agentic','mcp','skills','plugin','sdlc','routing','jury','constitution'] },

@@ -43,6 +43,8 @@ const check = (name, cond, detail) => {
 // [question, block that MUST be selected]
 const cases = [
   ["Tell me about Anand — who he is and what he's known for.", null],
+  ["Has he founded a startup before ExponentialOS?", 'tracks_invent'],
+  ["Tell me about LetMeTop and his founder track record.", 'tracks_invent'],
   ["Tell me about Anand's leadership — team sizes and scope.", 'tracks_lead'],
   // ALTITUDE: a METHOD question must route to howHeWorks, NOT to the artefact
   // portfolio. Routing it to tracks_build is what made the bot answer "how do

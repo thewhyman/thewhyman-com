@@ -229,13 +229,14 @@
 
 - **Role:** Co-Founder and CTO
 
+- **Period:** 2010 - 2012
+
 ###### Achievements
 
 - Co-founded and led engineering for an early adaptive learning platform for IIT exam aspirants, built during India's low-connectivity era — before 'AI-powered learning' was a product category.
 - Architected an offline-first adaptive test-prep system end-to-end, including the personalized scoring models and the analytics used to measure learning improvement.
 - Piloted across multiple centers with measurable learner improvement.
-- Secured lead investor commitment for expansion; not pursued due to market timing.
-- His earliest founder role, and the first instance of a pattern that repeats: building the adaptive-learning idea a decade before the tooling existed to make it easy.
+- His earliest founder role (2010-2012). Together with Resilience AI DAO and ExponentialOS, it makes Anand a repeat founder.
 
 #### Awards
 

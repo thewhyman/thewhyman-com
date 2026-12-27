@@ -101,6 +101,13 @@ export default function CareerTimeline() {
             </li>
           ))}
         </ol>
+        <p
+          data-testid="earlier-venture-note"
+          className="mx-auto mt-4 max-w-3xl rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-center text-[13px] leading-snug text-zinc-400"
+        >
+          <span className="font-semibold text-zinc-300">Earlier venture:</span> Co-Founder &amp; CTO, LetMeTop (2010–2012)
+          {' '}— built an offline-first adaptive learning platform for IIT aspirants.
+        </p>
       </div>
     </section>
   );
