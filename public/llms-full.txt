@@ -7,12 +7,13 @@
 - [Home](https://thewhyman.com/): Canonical site content for Anand Vallamsetla.
 - [Meet](https://thewhyman.com/meet): Canonical site content for meet.
 - [Resources](https://thewhyman.com/resources): Canonical site content for resources.
+- [Articles](https://thewhyman.com/articles): Anand's own articles and pinned posts (Writing & Talks).
 - [Build details](https://thewhyman.com/build-details): Canonical site content for build details.
 - [Invent details](https://thewhyman.com/invent-details): Canonical site content for invent details.
 - [Lead details](https://thewhyman.com/lead-details): Canonical site content for lead details.
 - [Talks](https://thewhyman.com/talks): Canonical site content for talks.
-- [AI Resources](https://thewhyman.com/ai): Curated AI learning resources (books, courses, videos, talks) shared with UC Berkeley Executive Education cohorts.
-- [Crypto Reading Order](https://thewhyman.com/crypto): A 12-post reading path: start with WHY, then HOW, then WHAT.
+- [AI Guide](https://thewhyman.com/ai): Curated AI learning resources (books, courses, videos, talks) shared with UC Berkeley Executive Education cohorts.
+- [Crypto Guide](https://thewhyman.com/crypto): Crypto Reading Order: an 11-post reading path, start with WHY, then HOW, then WHAT.
 
 ## Basics
 
@@ -468,7 +469,7 @@
 
 ## Published writing
 
-- **Where:** Substack: thewhyman.blog · LinkedIn articles · site: thewhyman.com
+- **Where:** Home: thewhyman.com (articles at thewhyman.com/articles) · Newsletter: Substack (thewhyman.blog) · LinkedIn articles
 
 ### Articles
 

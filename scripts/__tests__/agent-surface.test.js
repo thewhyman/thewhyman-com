@@ -410,7 +410,7 @@ const linkedin = JSON.parse(readText(path.join(ROOT, 'data/linkedin_public.json'
 const sourceLeaves = new Set([...collectStringLeaves(canonical), ...collectStringLeaves(linkedin)]);
 // Pages that carry a per-page WebPage/CollectionPage node (in addition to the site-wide Person + WebSite graph).
 const PAGE_NODE_FILES = [
-  'meet.html', 'resources.html', 'ai.html', 'crypto.html', 'talks.html', 'build-details.html', 'invent-details.html', 'lead-details.html',
+  'meet.html', 'resources.html', 'articles.html', 'ai.html', 'crypto.html', 'talks.html', 'build-details.html', 'invent-details.html', 'lead-details.html',
   ...fs.readdirSync(path.join(OUT, 'talks')).filter((f) => f.endsWith('.html')).map((f) => `talks/${f}`),
 ];
 const builtHtml = {
