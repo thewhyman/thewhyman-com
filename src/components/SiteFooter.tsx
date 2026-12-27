@@ -48,8 +48,9 @@ export default function SiteFooter() {
           <ShareBar compact heading="Share" />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#9fc4c6]">
             <span className="font-bold text-white">The Why Man · Anand Vallamsetla</span>
-            <Link href="/resources" className="hover:text-white">Resources</Link>
+            <Link href="/resources" className="hover:text-white">Explore</Link>
             <Link href="/talks" className="hover:text-white">Talks</Link>
+            <Link href="/open-source" className="hover:text-white">Open Source</Link>
             <Link href="/meet" className="hover:text-white">Meet</Link>
             <a href="https://thewhyman.bio" target="_blank" rel="noopener noreferrer" className="hover:text-white">Contact Info</a>
             <a href={GITHUB.profileUrl} target="_blank" rel="noopener noreferrer" data-channel="github" className="inline-flex items-center gap-1 hover:text-white">

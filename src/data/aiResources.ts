@@ -154,7 +154,7 @@ export const AI_CATEGORIES: AiCategory[] = [
   {
     id: 'watch',
     title: 'Movies & TV Series',
-    blurb: 'Fun Learning Resources',
+    blurb: 'Fun Learning',
     items: [
       {
         title: 'Animatrix (Prequel to Matrix: Animation Movie)',

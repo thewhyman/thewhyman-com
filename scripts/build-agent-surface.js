@@ -26,12 +26,15 @@ const STATIC_ROUTES = [
   '/talks',
   '/ai',
   '/crypto',
+  '/open-source',
 ];
 
 // Routes whose generic humanized label/description would read badly (e.g. "Ai").
 const ROUTE_OVERRIDES = {
   '/articles': ['Articles', "Anand's own articles and pinned posts (Writing & Talks)."],
-  '/ai': ['AI Guide', 'Curated AI learning resources (books, courses, videos, talks) shared with UC Berkeley Executive Education cohorts.'],
+  '/resources': ['Explore', 'Overview of Writing & Talks and the separate AI and Crypto Guides.'],
+  '/open-source': ['Open Source', 'Co-Dialectic, a free open-source prompt and context optimizer (AGPL-3.0), and its source on GitHub.'],
+  '/ai': ['AI Guide', 'Curated AI learning materials (books, courses, videos, talks) shared with UC Berkeley Executive Education cohorts.'],
   '/crypto': ['Crypto Guide', 'Crypto Reading Order: an 11-post reading path, start with WHY, then HOW, then WHAT.'],
 };
 
@@ -489,9 +492,9 @@ function buildLlms(canonical) {
     `- [Invent](${SITE_URL}/invent-details): ${trackDescription(tracks.invent)}`,
     `- [Lead](${SITE_URL}/lead-details): ${trackDescription(tracks.lead)}`,
     '',
-    '## Resources and talks',
+    '## Writing, talks and guides',
     '',
-    `- [Resources](${SITE_URL}/resources): Writing, projects, and the origin of The Why Man. ${firstSentence(brand.originStory)}`,
+    `- [Explore](${SITE_URL}/resources): Writing, projects, and the origin of The Why Man. ${firstSentence(brand.originStory)}`,
     `- [Articles](${SITE_URL}/articles): Articles and pinned posts by ${basics.name}. Substack (thewhyman.blog) is the newsletter channel; thewhyman.com is home.`,
     `- [Talks](${SITE_URL}/talks): Public talks and presentation materials by ${basics.name}.`,
     '',
@@ -595,7 +598,7 @@ function buildAgents(canonical, linkedin) {
     '',
     `- [Home](${SITE_URL}/): professional overview and primary navigation.`,
     `- [Meet](${SITE_URL}/meet): public engagement options, rates, and booking links.`,
-    `- [Resources](${SITE_URL}/resources): overview of Writing & Talks and the separate AI and Crypto Guides.`,
+    `- [Explore](${SITE_URL}/resources): overview of Writing & Talks and the separate AI and Crypto Guides.`,
     `- [Articles](${SITE_URL}/articles): articles and pinned posts.`,
     `- [Build](${SITE_URL}/build-details), [Invent](${SITE_URL}/invent-details), and [Lead](${SITE_URL}/lead-details): evidence grouped by professional track.`,
     `- [Talks](${SITE_URL}/talks): public talk abstracts and presentation materials.`,

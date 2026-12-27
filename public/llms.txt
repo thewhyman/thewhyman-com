@@ -13,9 +13,9 @@
 - [Invent](https://thewhyman.com/invent-details): Exponential OS — a multi-agent harness built from zero — The thesis: platform-based agents are loyal to the platform, not the operator. Owning the harness means the constitution, the memory and the agents belong to you.
 - [Lead](https://thewhyman.com/lead-details): AI Fund — product discovery to delivery — Owned the full loop across two major pivots: customer discovery, ICP selection, contextual inquiry and Mom Test interviews, with demand validated before any build was scaled.
 
-## Resources and talks
+## Writing, talks and guides
 
-- [Resources](https://thewhyman.com/resources): Writing, projects, and the origin of The Why Man. First, Anand's philosophy was deeply shaped by Simon Sinek's 'Start with Why' video.
+- [Explore](https://thewhyman.com/resources): Writing, projects, and the origin of The Why Man. First, Anand's philosophy was deeply shaped by Simon Sinek's 'Start with Why' video.
 - [Articles](https://thewhyman.com/articles): Articles and pinned posts by Anand Vallamsetla. Substack (thewhyman.blog) is the newsletter channel; thewhyman.com is home.
 - [Talks](https://thewhyman.com/talks): Public talks and presentation materials by Anand Vallamsetla.
 

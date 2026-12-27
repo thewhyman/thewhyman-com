@@ -10,7 +10,7 @@ Hands-on engineering leader and applied AI architect with 26 years of experience
 
 - [Home](https://thewhyman.com/): professional overview and primary navigation.
 - [Meet](https://thewhyman.com/meet): public engagement options, rates, and booking links.
-- [Resources](https://thewhyman.com/resources): overview of Writing & Talks and the separate AI and Crypto Guides.
+- [Explore](https://thewhyman.com/resources): overview of Writing & Talks and the separate AI and Crypto Guides.
 - [Articles](https://thewhyman.com/articles): articles and pinned posts.
 - [Build](https://thewhyman.com/build-details), [Invent](https://thewhyman.com/invent-details), and [Lead](https://thewhyman.com/lead-details): evidence grouped by professional track.
 - [Talks](https://thewhyman.com/talks): public talk abstracts and presentation materials.

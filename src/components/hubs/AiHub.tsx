@@ -116,10 +116,10 @@ export default function AiHub({ categories, midSlot }: { categories: AiCategory[
   const total = view.reduce((n, c) => n + c.shown.length, 0);
 
   return (
-    <section aria-label="AI resources">
+    <section aria-label="AI Guide">
       <div className="sticky top-24 z-30 -mx-2 mb-8 rounded-2xl border border-[#3AA7AB]/25 bg-[#071a1d]/90 p-3 backdrop-blur-xl sm:p-4">
         <label className="relative block">
-          <span className="sr-only">Search AI resources</span>
+          <span className="sr-only">Search the AI Guide</span>
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3AA7AB]" aria-hidden="true" />
           <input
             id="ai-search"
@@ -152,7 +152,7 @@ export default function AiHub({ categories, midSlot }: { categories: AiCategory[
           ))}
         </div>
         <p className="mt-2 px-1 text-xs text-zinc-500" aria-live="polite" id="ai-count">
-          {total} {total === 1 ? 'resource' : 'resources'}
+          {total} {total === 1 ? 'item' : 'items'}
         </p>
       </div>
 

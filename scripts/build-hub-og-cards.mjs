@@ -24,6 +24,7 @@ const only=process.argv[2]; // optional: ai | crypto | articles (default: all)
 const cards={
   ai:['Artificial Intelligence','Guide','SHARED WITH 1,500+ FORTUNE 500 EXECUTIVES AT UC BERKELEY EXECUTIVE EDUCATION'],
   crypto:['Crypto Guide','Start with WHY, then HOW, then WHAT','THE WHY MAN · THEWHYMAN.COM/CRYPTO'],
+  'open-source':['Open Source','Co-Dialectic, free on GitHub','AGPL-3.0 · WORKS WITH CLAUDE, CHATGPT AND GEMINI'],
   articles:['Articles','Essays &amp; pinned posts','THE WHY MAN · THEWHYMAN.COM/ARTICLES'],
 };
 for(const [slug,args] of Object.entries(cards)){

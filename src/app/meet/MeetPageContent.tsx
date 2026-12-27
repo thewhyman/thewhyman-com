@@ -186,7 +186,7 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
 
           <p className="-mt-8 mb-16 text-sm text-zinc-500">
             Proof of work: taught AI to 1,500+ Fortune 500 executives at UC Berkeley Executive Education.{' '}
-            <Link href="/ai" className="font-bold text-teal-400 underline underline-offset-4 hover:text-teal-300">See the AI resources I share with them →</Link>
+            <Link href="/ai" className="font-bold text-teal-400 underline underline-offset-4 hover:text-teal-300">See the AI Guide I share with them →</Link>
           </p>
         </div>
       </header>

@@ -43,9 +43,10 @@ function hubCard(l1, l2, sub, url) {
 <rect x="70" y="395" width="60" height="4" fill="#3AA7AB"/>
 <text x="70" y="440" font-family="${FONT}" font-weight="700" font-size="19" letter-spacing="2" fill="#9fc4c6">${esc(sub)}</text>${brandFooter(1200, 630, url)}</svg>`;
 }
-await save(hubCard('Resources', 'Writing, open source, talks', 'THE WHY MAN · AI · CRYPTO · TALKS · ARTICLES', 'thewhyman.com/resources'), PUB + '/resources/og.png', 1200, 630);
-await save(hubCard('Talks', 'Keynotes and sessions', 'AGENTIC SYSTEMS · APPLIED AI · THE FUTURE OF WORK', 'thewhyman.com/talks'), PUB + '/talks/og.png', 1200, 630);
-await save(hubCard('Anand Vallamsetla', 'The Why Man', 'AI ARCHITECT · ENGINEERING LEADER · EXPONENTIAL OS', 'thewhyman.com'), PUB + '/og.png', 1200, 630);
+const only = process.argv[2]; // optional: explore | pinned (writes just those cards; default writes everything)
+if (!only || only === 'explore') await save(hubCard('Explore', 'Writing & Talks and Guides', 'THE WHY MAN · ARTICLES · TALKS · AI GUIDE · CRYPTO GUIDE', 'thewhyman.com'), PUB + '/resources/og.png', 1200, 630);
+if (!only) await save(hubCard('Talks', 'Keynotes and sessions', 'AGENTIC SYSTEMS · APPLIED AI · THE FUTURE OF WORK', 'thewhyman.com/talks'), PUB + '/talks/og.png', 1200, 630);
+if (!only) await save(hubCard('Anand Vallamsetla', 'The Why Man', 'AI ARCHITECT · ENGINEERING LEADER · EXPONENTIAL OS', 'thewhyman.com'), PUB + '/og.png', 1200, 630);
 
 // 2. Pinned LinkedIn posts (replaces 3 expired, 403-ing licdn URLs). 1280x720
 const linkedin = JSON.parse(fs.readFileSync(ROOT + '/data/linkedin_public.json', 'utf8'));
@@ -58,9 +59,11 @@ for (let i = 0; i < linkedin.featured_posts.length; i++) {
 <text x="70" y="110" font-family="${FONT}" font-weight="800" font-size="24" letter-spacing="6" fill="#68CFD2">${pinKind[i] || 'LINKEDIN'}</text>
 <g font-family="${FONT}" font-weight="800" font-size="${size}" fill="#fff">${tspans(lines, 70, 210, size + 14)}</g>
 <rect x="70" y="${210 + lines.length * (size + 14) - 30}" width="60" height="4" fill="#3AA7AB"/>
-<text x="70" y="${210 + lines.length * (size + 14) + 20}" font-family="${FONT}" font-weight="700" font-size="24" letter-spacing="3" fill="#9fc4c6">${esc(String(p.date).toUpperCase())}</text>${brandFooter(1280, 720, 'thewhyman.com/resources')}</svg>`;
+<text x="70" y="${210 + lines.length * (size + 14) + 20}" font-family="${FONT}" font-weight="700" font-size="24" letter-spacing="3" fill="#9fc4c6">${esc(String(p.date).toUpperCase())}</text>${brandFooter(1280, 720, 'thewhyman.com/articles')}</svg>`;
   await save(svg, `${PUB}/resources/pinned-${i + 1}.png`, 1280, 720);
 }
+
+if (only) process.exit(0);
 
 // 3. Playlist cards (640x360): WHY / HOW / WHAT + AI
 const playlistCard = (big, small, color) => `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">${defs}<rect width="640" height="360" fill="url(#g)"/>${ring(380, -90, .6)}

@@ -11,7 +11,7 @@ import RelatedRail from '@/components/hubs/RelatedRail';
 import InlineSubscribe from '@/components/InlineSubscribe';
 
 const TITLE = 'Artificial Intelligence Guide | The Why Man';
-const DESC = 'Curated AI learning resources — books, courses, videos, TED talks and more — shared with 1,500+ Fortune 500 executives at UC Berkeley Executive Education.';
+const DESC = 'Curated AI learning materials — books, courses, videos, TED talks and more — shared with 1,500+ Fortune 500 executives at UC Berkeley Executive Education.';
 
 const PAGE = { title: TITLE, description: DESC, path: '/ai' };
 export const metadata: Metadata = pageMetadata({ ...PAGE, image: '/ai/og.png', imageAlt: 'Artificial Intelligence Guide — The Why Man' });

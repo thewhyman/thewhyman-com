@@ -283,12 +283,12 @@ export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Mid-page subscribe card: between the articles and the resources, so it is met in the content flow. */}
+        {/* Mid-page subscribe card: between the articles and the Talks & Guides section, so it is met in the content flow. */}
         <div className="max-w-screen-xl mx-auto mt-24 px-6">
           <InlineSubscribe className="my-0" />
         </div>
 
-        {/* Resources: plain links in the static HTML so visitors (and crawlers) can reach the hubs without a hover menu */}
+        {/* Talks & Guides (anchor id kept as #resources for old backlinks): plain links in the static HTML so visitors (and crawlers) can reach the hubs without a hover menu */}
         <div id="resources" className="max-w-screen-xl mx-auto mt-32 px-6">
           <div className="flex flex-col items-center text-center">
             <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase mb-4">GO DEEPER</div>
@@ -301,7 +301,7 @@ export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
           </div>
           <div className="flex justify-center mt-10">
             <Link href="/resources" className="flex items-center gap-2 text-sm font-black text-zinc-500 hover:text-teal-400 transition-colors uppercase tracking-widest group">
-              Resources overview <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              Explore everything <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>

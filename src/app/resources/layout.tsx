@@ -3,11 +3,11 @@ import { pageMetadata } from '@/lib/seo';
 import { pageSchema } from '@/lib/structuredData';
 
 const PAGE = {
-  title: 'Resources | The Why Man',
-  description: 'Writing & Talks (articles, talks, open source) and the separate AI and Crypto Guides, from The Why Man.',
+  title: 'Explore | The Why Man',
+  description: 'Writing & Talks (articles and talks) and the separate AI and Crypto Guides, from The Why Man.',
   path: '/resources',
   image: '/resources/og.png',
-  imageAlt: 'Resources from The Why Man',
+  imageAlt: 'Explore The Why Man',
 };
 
 export const metadata = pageMetadata(PAGE);
