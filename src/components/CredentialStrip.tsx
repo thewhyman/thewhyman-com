@@ -19,7 +19,7 @@ const MARK = 'opacity-60 brightness-0 invert';
 export default function CredentialStrip() {
   return (
     <div data-testid="credential-strip" className="mx-auto max-w-3xl">
-      <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.3em] text-zinc-500">Experience &amp; affiliations</p>
+      <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-zinc-400">Experience &amp; affiliations</p>
       <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:gap-x-12 text-zinc-400">
         <li aria-label="AI Fund">
           {/* eslint-disable-next-line @next/next/no-img-element */}

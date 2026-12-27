@@ -19,13 +19,13 @@ export default function ProofBar() {
   return (
     <ul
       data-testid="proof-bar"
-      className="mx-auto mt-8 grid w-full max-w-5xl grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"
+      className="mx-auto mt-6 grid w-full max-w-5xl grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"
     >
       {PROOF_STATS.map((s) => {
         const inner = (
           <>
             <div className="whitespace-nowrap text-2xl font-black leading-none text-teal-400 sm:text-[1.7rem]">{s.value}</div>
-            <div className="mt-1.5 text-[11px] leading-snug text-zinc-400">{s.label}</div>
+            <div className="mt-1.5 text-xs leading-snug text-zinc-300">{s.label}</div>
           </>
         );
         const tile = 'block h-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-center';

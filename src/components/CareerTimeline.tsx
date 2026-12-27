@@ -70,18 +70,18 @@ const TONE = {
 
 export default function CareerTimeline() {
   return (
-    <section id="experience" data-testid="career-timeline" className="scroll-mt-24 relative z-10 px-8 pt-16">
-      <div className="max-w-screen-xl mx-auto">
-        <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase mb-2 text-center">WHERE I HAVE WORKED</div>
-        <h2 className="text-center text-4xl font-bold leading-tight text-white mb-3">Experience</h2>
-        <p className="text-center text-sm text-zinc-400 mb-8">Role, scope, and the regulated systems I delivered</p>
-        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+    <section id="experience" data-testid="career-timeline" className="scroll-mt-24 relative z-10 px-2 sm:px-8 pt-12 sm:pt-16">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-xs font-black text-teal-300 tracking-[0.22em] uppercase mb-1 text-center">WHERE I HAVE WORKED</div>
+        <h2 className="text-center text-3xl sm:text-4xl font-bold leading-tight text-white mb-2">Experience</h2>
+        <p className="text-center text-sm text-zinc-300 mb-6">Role, scope, and the regulated systems I delivered</p>
+        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {CAREER_STOPS.map((s) => (
-            <li key={s.org} className="glass-card flex flex-col p-4 border-white/5">
-              <div className="text-[11px] font-black tracking-[0.2em] text-zinc-400">{s.year}</div>
+            <li key={s.org} className="glass-card flex flex-col p-5 border-white/10">
+              <div className="text-xs font-black tracking-[0.2em] text-zinc-300">{s.year}</div>
               <div className={`mt-1 text-lg font-bold leading-tight ${TONE[s.tone ?? 'teal']}`}>{s.org}</div>
-              <div className="mt-0.5 text-xs text-zinc-300">{s.role}</div>
-              <ul className="mt-3 flex-1 space-y-1 text-[13px] leading-snug text-zinc-300">
+              <div className="mt-0.5 text-sm text-zinc-200">{s.role}</div>
+              <ul className="mt-3 flex-1 space-y-1 text-sm leading-snug text-zinc-300">
                 {s.scope.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
@@ -91,7 +91,7 @@ export default function CareerTimeline() {
                   {s.tags.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-300"
+                      className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-200"
                     >
                       {t}
                     </span>
@@ -103,7 +103,7 @@ export default function CareerTimeline() {
         </ol>
         <p
           data-testid="earlier-venture-note"
-          className="mx-auto mt-4 max-w-none rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-center text-[13px] leading-snug text-zinc-400"
+          className="mx-auto mt-4 max-w-none rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-center text-sm leading-snug text-zinc-300"
         >
           <span className="font-semibold text-zinc-300">Earlier venture:</span> Co-Founder &amp; CTO, LetMeTop (2010–2012)
           {' '}— built an offline-first adaptive learning platform for IIT aspirants.
