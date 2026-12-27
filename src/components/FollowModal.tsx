@@ -17,10 +17,52 @@ const PLATFORMS = [
   { id: 'youtube', label: 'YouTube', cta: 'Subscribe', href: 'https://www.youtube.com/@thewhyman007?sub_confirmation=1' },
 ] as const;
 
+/** Open a URL in a new tab keeping noopener + noreferrer semantics AND a usable handle.
+ *  window.open(url, '_blank', 'noopener,noreferrer') always returns null per the HTML spec, even when the tab
+ *  opened, so it cannot distinguish "opened" from "blocked". Instead: open about:blank (handle is non-null only if
+ *  the browser allowed the tab), sever the opener, then navigate via a no-referrer meta refresh. */
+export function openIsolated(url: string): boolean {
+  const win = window.open('about:blank', '_blank');
+  if (!win) return false;
+  try {
+    win.opener = null;
+    win.document.open();
+    win.document.write(
+      `<!doctype html><meta name="referrer" content="no-referrer"><meta http-equiv="refresh" content="0;url=${url.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"><title>Opening…</title>`,
+    );
+    win.document.close();
+  } catch {
+    win.location.replace(url); // cross-origin already / document locked: plain navigation, opener already severed
+  }
+  return true;
+}
+
 export default function FollowModal() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState<Record<string, boolean>>({});
+  const doneRef = useRef<Record<string, boolean>>({});
+  const [blocked, setBlocked] = useState(false);
+
+  const markDone = useCallback((id: string) => {
+    doneRef.current = { ...doneRef.current, [id]: true };
+    setDone(doneRef.current);
+  }, []);
+
+  // Must open every tab synchronously inside the click handler (popup blockers key on the user gesture).
+  const followAll = useCallback(() => {
+    if (PLATFORMS.every((p) => doneRef.current[p.id])) return;
+    let anyBlocked = false;
+    for (const p of PLATFORMS) {
+      if (doneRef.current[p.id]) continue;
+      if (openIsolated(p.href)) markDone(p.id);
+      else anyBlocked = true;
+    }
+    setBlocked(anyBlocked);
+  }, [markDone]);
+
+  const doneCount = PLATFORMS.filter((p) => done[p.id]).length;
+  const allDone = doneCount === PLATFORMS.length;
   const dialogRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
 
@@ -104,14 +146,29 @@ export default function FollowModal() {
           <SubstackSubscribe id="modal" />
         </section>
 
-        <ul className="mt-5 grid gap-2">
+        <div className="mt-5">
+          <button
+            type="button"
+            onClick={followAll}
+            aria-disabled={allDone}
+            data-testid="follow-all-4"
+            className={`w-full rounded-full px-6 py-3.5 text-base font-extrabold transition-opacity ${allDone ? 'border border-[#68CFD2] bg-[#68CFD2]/15 text-[#68CFD2]' : 'bg-[#3AA7AB] text-[#0C262A] shadow-[0_10px_30px_-10px_rgba(104,207,210,0.7)] hover:bg-[#68CFD2]'}`}
+          >
+            {allDone ? 'All 4 channels opened ✓' : doneCount > 0 ? `Open remaining ${PLATFORMS.length - doneCount}` : 'Follow all 4'}
+          </button>
+          <p aria-live="polite" data-testid="follow-all-note" className="mt-2 min-h-[1.25rem] text-center text-xs text-[#9fc4c6]">
+            {blocked && !allDone ? 'Your browser blocked extra tabs. Tap the remaining channels below.' : ''}
+          </p>
+        </div>
+
+        <ul className="mt-2 grid gap-2">
           {PLATFORMS.map((p) => (
             <li key={p.id}>
               <a
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setDone((d) => ({ ...d, [p.id]: true }))}
+                onClick={() => markDone(p.id)}
                 data-platform={p.id}
                 className={`flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-bold transition-colors ${done[p.id] ? 'border-[#68CFD2] bg-[#68CFD2]/15 text-[#68CFD2]' : 'border-[#3AA7AB]/30 text-white hover:border-[#68CFD2]/70'}`}
               >
