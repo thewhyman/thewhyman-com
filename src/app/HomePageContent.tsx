@@ -137,11 +137,11 @@ export default function HeroPage() {
           </motion.p>
 
           <div className="flex flex-col md:flex-row gap-4 md:gap-6 w-full md:w-auto px-6 md:px-0">
-            <a href="https://exponentialos.io" target="_blank" rel="noopener noreferrer" className="h-12 px-10 rounded-xl bg-teal-500 text-black font-black text-sm uppercase tracking-wider flex items-center justify-center gap-3 hover:bg-emerald-400 transition-all w-full md:w-auto">
-              See ExponentialOS <ChevronRight className="w-4 h-4" />
-            </a>
-            <Link href="/meet" className="h-12 px-10 rounded-xl bg-white/5 border border-white/10 text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-3 hover:bg-white/10 transition-all w-full md:w-auto">
-              Work With Me <ChevronRight className="w-4 h-4" />
+            <Link href="/meet" className="h-12 px-10 rounded-xl bg-teal-500 text-black font-black text-sm uppercase tracking-wider flex items-center justify-center gap-3 hover:bg-emerald-400 transition-all w-full md:w-auto">
+              Book a Meeting <ChevronRight className="w-4 h-4" />
+            </Link>
+            <Link href="/#dimensions" className="h-12 px-10 rounded-xl bg-white/5 border border-white/10 text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-3 hover:bg-white/10 transition-all w-full md:w-auto">
+              See Case Studies <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
 
