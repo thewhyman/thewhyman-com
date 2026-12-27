@@ -2,7 +2,6 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Code2, Mic, PenLine } from 'lucide-react';
 import FollowButton from '@/components/FollowButton';
-import ResourceSubNav from '@/components/hubs/ResourceSubNav';
 import HubCard from '@/components/hubs/HubCard';
 import { ARTICLES } from '@/data/articles';
 import { talks } from '@/data/talks';
@@ -31,11 +30,9 @@ export default function ResourcesPage() {
           THE WHY MAN • RESOURCES
         </div>
         <h1 className="mb-6 text-5xl font-black leading-[0.9] tracking-tight md:text-7xl">RESOURCES</h1>
-        <p className="mb-10 max-w-2xl text-xl leading-relaxed text-zinc-400">
+        <p className="mb-16 max-w-2xl text-xl leading-relaxed text-zinc-400">
           Two things live here: what I have written and spoken, and the guides I curate from other people&apos;s work.
         </p>
-
-        <ResourceSubNav current="all" className="mb-16" />
 
         {/* ── WRITING & TALKS: produced content ───────────────────────────── */}
         <section aria-labelledby="writing-talks" className="mb-24">

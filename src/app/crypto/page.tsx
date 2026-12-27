@@ -13,11 +13,11 @@ import RelatedRail from '@/components/hubs/RelatedRail';
 import InlineSubscribe from '@/components/InlineSubscribe';
 import { resourceImage } from '@/data/resourceImage';
 
-const TITLE = 'Crypto Reading Order | The Why Man';
+const TITLE = 'Crypto Guide | The Why Man';
 const DESC = 'Crypto Reading Order — start with WHY, then HOW, then WHAT. An 11-post guided path from The Why Man.';
 
 const PAGE = { title: TITLE, description: DESC, path: '/crypto' };
-export const metadata: Metadata = pageMetadata({ ...PAGE, image: '/crypto/og.png', imageAlt: 'Crypto Reading Order — The Why Man' });
+export const metadata: Metadata = pageMetadata({ ...PAGE, image: '/crypto/og.png', imageAlt: 'Crypto Guide — The Why Man' });
 
 // The reading path is split after step 2 (WHY, HOW | WHAT, YouTube, AMA) so substantial content sits on both sides of the subscribe card.
 const SPLIT_AT = 2;
@@ -26,7 +26,7 @@ export default function CryptoPage() {
   return (
     <main className="mx-auto max-w-4xl px-5 pb-24 pt-32 sm:px-8">
       <JsonLd data={pageSchema({ ...PAGE, type: 'CollectionPage' })} />
-      <InkHero lineOne="Crypto Reading Order" lineTwo="Start with WHY, then HOW, then WHAT" sub="The Why Man · thewhyman.com/crypto" />
+      <InkHero lineOne="Crypto Guide" lineTwo="Start with WHY, then HOW, then WHAT" sub="The Why Man · thewhyman.com/crypto" />
 
       <ResourceSubNav current="crypto" className="mt-6" />
 

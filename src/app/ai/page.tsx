@@ -10,17 +10,17 @@ import ResourceSubNav from '@/components/hubs/ResourceSubNav';
 import RelatedRail from '@/components/hubs/RelatedRail';
 import InlineSubscribe from '@/components/InlineSubscribe';
 
-const TITLE = 'Artificial Intelligence Resources | The Why Man';
+const TITLE = 'Artificial Intelligence Guide | The Why Man';
 const DESC = 'Curated AI learning resources — books, courses, videos, TED talks and more — shared with 1,500+ Fortune 500 executives at UC Berkeley Executive Education.';
 
 const PAGE = { title: TITLE, description: DESC, path: '/ai' };
-export const metadata: Metadata = pageMetadata({ ...PAGE, image: '/ai/og.png', imageAlt: 'Artificial Intelligence Resources — The Why Man' });
+export const metadata: Metadata = pageMetadata({ ...PAGE, image: '/ai/og.png', imageAlt: 'Artificial Intelligence Guide — The Why Man' });
 
 export default function AiPage() {
   return (
     <main className="mx-auto max-w-6xl px-5 pb-24 pt-32 sm:px-8">
       <JsonLd data={pageSchema({ ...PAGE, type: 'CollectionPage' })} />
-      <InkHero lineOne="Artificial Intelligence" lineTwo="Resources" sub={AI_HERO.sub} tagline={AI_HERO.tagline} />
+      <InkHero lineOne="Artificial Intelligence" lineTwo="Guide" sub={AI_HERO.sub} tagline={AI_HERO.tagline} />
       <ResourceSubNav current="ai" className="mt-6" />
       <div className="mt-8">
         <AiHub categories={AI_CATEGORIES} midSlot={<InlineSubscribe className="my-0" />} />

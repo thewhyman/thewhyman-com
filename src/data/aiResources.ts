@@ -210,7 +210,7 @@ export const AI_CATEGORIES: AiCategory[] = [
 ];
 
 export const AI_HERO = {
-  headline: 'Artificial Intelligence Resources',
+  headline: 'Artificial Intelligence Guide',
   sub: 'Shared with 1,500+ Fortune 500 Executives at UC Berkeley Executive Education',
   tagline: '(Will be Updating Regularly - Check Frequently)',
 };

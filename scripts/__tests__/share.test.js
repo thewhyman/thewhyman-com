@@ -20,7 +20,7 @@ check('canonicalUrl never leaks a preview/localhost origin', () => {
   assert.ok(!/localhost|pages\.dev|127\.0\.0\.1/.test(canonicalUrl('/ai')));
 });
 const url = 'https://thewhyman.com/ai';
-const title = 'Artificial Intelligence Resources | The Why Man';
+const title = 'Artificial Intelligence Guide | The Why Man';
 const l = buildShareLinks(url, title);
 check('LinkedIn / X / WhatsApp carry the encoded page URL', () => {
   assert.ok(l.linkedin.startsWith('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url)));
