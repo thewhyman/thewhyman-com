@@ -11,7 +11,6 @@ const GROUPS: { label: string; items: Item[] }[] = [
     items: [
       { key: 'articles', label: 'Articles', href: '/articles' },
       { key: 'talks', label: 'Talks', href: '/talks' },
-      { key: 'open-source', label: 'Open Source', href: '/resources#open-source' },
     ],
   },
   {

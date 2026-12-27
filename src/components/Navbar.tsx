@@ -126,16 +126,28 @@ export default function Navbar() {
               >
                 {PRODUCTS.map((p) =>
                   p.href ? (
-                    <a
-                      key={p.label}
-                      href={p.href}
-                      target={p.external ? '_blank' : undefined}
-                      rel={p.external ? 'noopener noreferrer' : undefined}
-                      className="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-amber-400/10 transition-colors group"
-                    >
-                      <span className="text-[11px] font-black tracking-[0.15em] text-white group-hover:text-amber-400 transition-colors">{p.label}</span>
-                      <span className="text-[10px] font-medium text-zinc-500 normal-case tracking-normal">{p.sub}</span>
-                    </a>
+                    p.external ? (
+                      <a
+                        key={p.label}
+                        href={p.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-amber-400/10 transition-colors group"
+                      >
+                        <span className="text-[11px] font-black tracking-[0.15em] text-white group-hover:text-amber-400 transition-colors">{p.label}</span>
+                        <span className="text-[10px] font-medium text-zinc-500 normal-case tracking-normal">{p.sub}</span>
+                      </a>
+                    ) : (
+                      <Link
+                        key={p.label}
+                        href={p.href}
+                        onClick={() => setOpenDropdown(null)}
+                        className="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-amber-400/10 transition-colors group"
+                      >
+                        <span className="text-[11px] font-black tracking-[0.15em] text-white group-hover:text-amber-400 transition-colors">{p.label}</span>
+                        <span className="text-[10px] font-medium text-zinc-500 normal-case tracking-normal">{p.sub}</span>
+                      </Link>
+                    )
                   ) : (
                     <div key={p.label} className="flex flex-col gap-0.5 px-4 py-3 rounded-xl opacity-40 cursor-not-allowed">
                       <div className="flex items-center gap-2">
@@ -284,17 +296,29 @@ export default function Navbar() {
                     <div className="pt-4 pl-4 flex flex-col gap-4 border-l border-amber-400/20 ml-2 mt-3">
                       {PRODUCTS.map((p) =>
                         p.href ? (
-                          <a
-                            key={p.label}
-                            href={p.href}
-                            target={p.external ? '_blank' : undefined}
-                            rel={p.external ? 'noopener noreferrer' : undefined}
-                            onClick={() => setIsOpen(false)}
-                            className="flex flex-col"
-                          >
-                            <span className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-amber-400 transition-colors">{p.label}</span>
-                            <span className="text-xs text-zinc-600 normal-case">{p.sub}</span>
-                          </a>
+                          p.external ? (
+                            <a
+                              key={p.label}
+                              href={p.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => setIsOpen(false)}
+                              className="flex flex-col"
+                            >
+                              <span className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-amber-400 transition-colors">{p.label}</span>
+                              <span className="text-xs text-zinc-600 normal-case">{p.sub}</span>
+                            </a>
+                          ) : (
+                            <Link
+                              key={p.label}
+                              href={p.href}
+                              onClick={() => setIsOpen(false)}
+                              className="flex flex-col"
+                            >
+                              <span className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-amber-400 transition-colors">{p.label}</span>
+                              <span className="text-xs text-zinc-600 normal-case">{p.sub}</span>
+                            </Link>
+                          )
                         ) : (
                           <div key={p.label} className="flex flex-col opacity-40">
                             <div className="flex items-center gap-2">

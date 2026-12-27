@@ -14,5 +14,6 @@ export const NAVBAR_EXTERNAL_LINKS: NavbarExternalLinks = {
     { label: 'xTeamOS', sub: 'Team performance & culture', href: 'https://exponentialos.io/xteamos/', external: true },
     { label: 'Co-Dialectic', sub: 'AI coaching protocol', href: 'https://github.com/thewhyman/prompt-engineering-in-action', external: true },
     { label: 'xos.name', sub: 'Namespace & brand hub', href: 'https://xos.name', external: true },
+    { label: 'Open Source', sub: 'Free tools, including Co-Dialectic', href: '/resources#open-source', external: false },
   ],
 };
