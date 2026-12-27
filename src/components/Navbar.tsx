@@ -1,12 +1,23 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X, Sparkles, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NAVBAR_EXTERNAL_LINKS } from '@/data/navbarExternalLinks';
+import { CHANNELS } from '@/data/channels';
 
 const PRODUCTS = NAVBAR_EXTERNAL_LINKS.products;
+
+type DropdownKey = 'products' | 'resources' | 'social';
+
+// One class string for EVERY top-level desktop item (links and dropdown buttons) so they can never drift.
+// Buttons do not inherit text-transform/font from their parent the way anchors do, so everything is explicit.
+const NAV_ITEM =
+  'font-sans text-[10px] font-black uppercase tracking-[0.2em] leading-4 text-zinc-500 transition-colors';
+// Same idea for the mobile drawer's top-level rows.
+const MOBILE_ITEM =
+  'font-sans text-xl font-black uppercase tracking-[0.2em] leading-7 text-zinc-400 transition-all';
 
 // Single list drives desktop dropdown + mobile accordion so the two can never drift.
 export const RESOURCE_LINKS = [
@@ -19,11 +30,39 @@ export const RESOURCE_LINKS = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<'products' | 'resources' | null>(null);
-  const [mobileExpanded, setMobileExpanded] = useState<'products' | 'resources' | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<DropdownKey | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<DropdownKey | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const desktopRef = useRef<HTMLDivElement | null>(null);
 
-  function openDrop(which: 'products' | 'resources') {
+  // Escape closes any open dropdown; a press outside the desktop nav closes it too.
+  useEffect(() => {
+    if (!openDropdown) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpenDropdown(null); };
+    const onDown = (e: MouseEvent | TouchEvent) => {
+      if (desktopRef.current && !desktopRef.current.contains(e.target as Node)) setOpenDropdown(null);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('touchstart', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('touchstart', onDown);
+    };
+  }, [openDropdown]);
+
+  // Keyboard-initiated click (detail 0) toggles; a mouse click opens (hover already opened it, so toggling would flicker shut).
+  function onTriggerClick(which: DropdownKey, e: React.MouseEvent) {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpenDropdown((cur) => (e.detail === 0 && cur === which ? null : which));
+  }
+  // Close when keyboard focus leaves the dropdown wrapper entirely.
+  function onWrapperBlur(e: React.FocusEvent<HTMLDivElement>) {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenDropdown(null);
+  }
+
+  function openDrop(which: DropdownKey) {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setOpenDropdown(which);
   }
@@ -49,17 +88,24 @@ export default function Navbar() {
       </Link>
 
       {/* Desktop nav */}
-      <div className="hidden min-[1180px]:flex gap-5 xl:gap-7 items-center whitespace-nowrap text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">
-        <Link href="/#methodology" className="hover:text-teal-400 transition-colors">Methodology</Link>
-        <Link href="/#dimensions" className="hover:text-teal-400 transition-colors">Case Studies</Link>
+      <div ref={desktopRef} className="hidden min-[1180px]:flex gap-5 xl:gap-7 items-center whitespace-nowrap">
+        <Link href="/#methodology" className={`${NAV_ITEM} hover:text-teal-400`}>Methodology</Link>
+        <Link href="/#dimensions" className={`${NAV_ITEM} hover:text-teal-400`}>Case Studies</Link>
 
         {/* Products dropdown */}
         <div
           className="relative"
           onMouseEnter={() => openDrop('products')}
           onMouseLeave={closeDrop}
+          onBlur={onWrapperBlur}
         >
-          <button className="flex items-center gap-1 hover:text-amber-400 transition-colors">
+          <button
+            type="button"
+            aria-haspopup="true"
+            aria-expanded={openDropdown === 'products'}
+            onClick={(e) => onTriggerClick('products', e)}
+            className={`${NAV_ITEM} flex items-center gap-1 hover:text-amber-400`}
+          >
             Products
             <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${openDropdown === 'products' ? 'rotate-180' : ''}`} />
           </button>
@@ -106,8 +152,15 @@ export default function Navbar() {
           className="relative"
           onMouseEnter={() => openDrop('resources')}
           onMouseLeave={closeDrop}
+          onBlur={onWrapperBlur}
         >
-          <button className="flex items-center gap-1 hover:text-purple-400 transition-colors">
+          <button
+            type="button"
+            aria-haspopup="true"
+            aria-expanded={openDropdown === 'resources'}
+            onClick={(e) => onTriggerClick('resources', e)}
+            className={`${NAV_ITEM} flex items-center gap-1 hover:text-purple-400`}
+          >
             Resources
             <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${openDropdown === 'resources' ? 'rotate-180' : ''}`} />
           </button>
@@ -136,14 +189,57 @@ export default function Navbar() {
           </AnimatePresence>
         </div>
 
-        <a
-          href="https://thewhyman.bio"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-teal-400 transition-colors"
+        {/* Social dropdown: fed from CHANNELS (single source of truth, no hardcoded channel URLs) */}
+        <div
+          className="relative"
+          onMouseEnter={() => openDrop('social')}
+          onMouseLeave={closeDrop}
+          onBlur={onWrapperBlur}
         >
-          Contact Info
-        </a>
+          <button
+            type="button"
+            aria-haspopup="true"
+            aria-expanded={openDropdown === 'social'}
+            onClick={(e) => onTriggerClick('social', e)}
+            className={`${NAV_ITEM} flex items-center gap-1 hover:text-teal-400`}
+          >
+            Social
+            <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${openDropdown === 'social' ? 'rotate-180' : ''}`} />
+          </button>
+          <AnimatePresence>
+            {openDropdown === 'social' && (
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.15 }}
+                onMouseEnter={keepOpen}
+                onMouseLeave={closeDrop}
+                className="absolute top-full right-0 mt-4 w-64 max-w-[calc(100vw-2rem)] bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl"
+              >
+                {CHANNELS.map((c) => (
+                  <a
+                    key={c.id}
+                    href={c.followUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-teal-400/10 focus-visible:bg-teal-400/10 focus:outline-none transition-colors group"
+                  >
+                    <span className="text-[11px] font-black tracking-[0.15em] text-white group-hover:text-teal-400 transition-colors">{c.label}</span>
+                    <span className="text-[10px] font-medium text-zinc-500 normal-case tracking-normal">{c.sub}</span>
+                  </a>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => { setOpenDropdown(null); window.dispatchEvent(new CustomEvent('open-follow')); }}
+                  className="mt-1 w-full text-left border-t border-white/10 px-4 pt-3 pb-3 rounded-b-xl text-[11px] font-black tracking-[0.15em] text-teal-400 hover:bg-teal-400/10 focus-visible:bg-teal-400/10 focus:outline-none transition-colors"
+                >
+                  Follow everywhere
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
         <button
           type="button"
@@ -199,7 +295,7 @@ export default function Navbar() {
             <Link
               href="/#methodology"
               onClick={() => setIsOpen(false)}
-              className="group flex items-center justify-between text-xl font-black uppercase tracking-[0.2em] text-zinc-400 hover:text-teal-400 transition-all"
+              className={`group flex items-center justify-between ${MOBILE_ITEM} hover:text-teal-400`}
             >
               <span>Methodology</span>
               <div className="w-8 h-px bg-teal-400/0 group-hover:w-12 group-hover:bg-teal-400 transition-all" />
@@ -208,7 +304,7 @@ export default function Navbar() {
             <Link
               href="/#dimensions"
               onClick={() => setIsOpen(false)}
-              className="group flex items-center justify-between text-xl font-black uppercase tracking-[0.2em] text-zinc-400 hover:text-teal-400 transition-all"
+              className={`group flex items-center justify-between ${MOBILE_ITEM} hover:text-teal-400`}
             >
               <span>Case Studies</span>
               <div className="w-8 h-px bg-teal-400/0 group-hover:w-12 group-hover:bg-teal-400 transition-all" />
@@ -217,8 +313,10 @@ export default function Navbar() {
             {/* Products accordion */}
             <div className="flex flex-col gap-0">
               <button
+                type="button"
+                aria-expanded={mobileExpanded === 'products'}
                 onClick={() => setMobileExpanded(mobileExpanded === 'products' ? null : 'products')}
-                className="group flex items-center justify-between text-xl font-black uppercase tracking-[0.2em] text-zinc-400 hover:text-amber-400 transition-all"
+                className={`group flex items-center justify-between ${MOBILE_ITEM} hover:text-amber-400`}
               >
                 <span>Products</span>
                 <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileExpanded === 'products' ? 'rotate-180 text-amber-400' : ''}`} />
@@ -265,8 +363,10 @@ export default function Navbar() {
             {/* Resources accordion */}
             <div className="flex flex-col gap-0">
               <button
+                type="button"
+                aria-expanded={mobileExpanded === 'resources'}
                 onClick={() => setMobileExpanded(mobileExpanded === 'resources' ? null : 'resources')}
-                className="group flex items-center justify-between text-xl font-black uppercase tracking-[0.2em] text-zinc-400 hover:text-purple-400 transition-all"
+                className={`group flex items-center justify-between ${MOBILE_ITEM} hover:text-purple-400`}
               >
                 <span>Resources</span>
                 <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileExpanded === 'resources' ? 'rotate-180 text-purple-400' : ''}`} />
@@ -297,21 +397,57 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
-            <a
-              href="https://thewhyman.bio"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
-              className="group flex items-center justify-between text-xl font-black uppercase tracking-[0.2em] text-zinc-400 hover:text-teal-400 transition-all"
-            >
-              <span>Contact Info</span>
-              <div className="w-8 h-px bg-teal-400/0 group-hover:w-12 group-hover:bg-teal-400 transition-all" />
-            </a>
+            {/* Social accordion */}
+            <div className="flex flex-col gap-0">
+              <button
+                type="button"
+                aria-expanded={mobileExpanded === 'social'}
+                onClick={() => setMobileExpanded(mobileExpanded === 'social' ? null : 'social')}
+                className={`group flex items-center justify-between ${MOBILE_ITEM} hover:text-teal-400`}
+              >
+                <span>Social</span>
+                <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileExpanded === 'social' ? 'rotate-180 text-teal-400' : ''}`} />
+              </button>
+              <AnimatePresence>
+                {mobileExpanded === 'social' && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="pt-4 pl-4 flex flex-col gap-4 border-l border-teal-400/20 ml-2 mt-3">
+                      {CHANNELS.map((c) => (
+                        <a
+                          key={c.id}
+                          href={c.followUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setIsOpen(false)}
+                          className="flex flex-col"
+                        >
+                          <span className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-teal-400 transition-colors">{c.label}</span>
+                          <span className="text-xs text-zinc-600 normal-case">{c.sub}</span>
+                        </a>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => { setIsOpen(false); window.dispatchEvent(new CustomEvent('open-follow')); }}
+                        className="text-left text-base font-black uppercase tracking-[0.15em] text-teal-400 hover:text-white transition-colors"
+                      >
+                        Follow everywhere
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
             <Link
               href="/meet"
               onClick={() => setIsOpen(false)}
-              className="group flex items-center justify-between text-xl font-black uppercase tracking-[0.2em] text-zinc-400 hover:text-teal-400 transition-all"
+              className={`group flex items-center justify-between ${MOBILE_ITEM} hover:text-teal-400`}
             >
               <span>Meet</span>
               <div className="w-8 h-px bg-teal-400/0 group-hover:w-12 group-hover:bg-teal-400 transition-all" />

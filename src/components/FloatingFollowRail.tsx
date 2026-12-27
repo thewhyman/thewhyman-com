@@ -108,6 +108,8 @@ export default function FloatingFollowRail() {
       ref={shareBtnRef}
       type="button"
       onClick={() => setShareOpen((o) => !o)}
+      aria-label="Share this page"
+      title="Share this page"
       aria-expanded={shareOpen}
       aria-controls="floating-share-popover"
       data-testid="floating-share"
@@ -171,7 +173,6 @@ export default function FloatingFollowRail() {
             'flex h-9 w-9 items-center justify-center rounded-full border border-[#3AA7AB]/40 text-white transition-colors hover:border-[#68CFD2] hover:text-[#68CFD2]',
             <Share2 className="h-4 w-4" aria-hidden="true" />,
           )}
-          <span className="sr-only">Share this page</span>
           {popover('absolute left-full bottom-0 ml-3 w-72')}
         </div>
       </div>
