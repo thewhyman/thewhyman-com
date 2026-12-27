@@ -41,7 +41,6 @@ export const FOLLOW_ALL_CHANNELS = CHANNELS.filter((c) => c.id !== 'substack');
 export const GITHUB = { label: 'GitHub', profileUrl: 'https://github.com/thewhyman' } as const;
 
 export const SUBSTACK_HOME = CHANNEL_BY_ID.substack.profileUrl;
-export const SUBSTACK_SUBSCRIBE_PAGE = `${SUBSTACK_HOME}subscribe`;
 export const SUBSTACK_SUBSCRIBE_POST = `${SUBSTACK_HOME}api/v1/free?nojs=true`;
 export const YT_CHANNEL = CHANNEL_BY_ID.youtube.profileUrl;
 

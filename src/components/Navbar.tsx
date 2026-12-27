@@ -5,11 +5,10 @@ import Link from 'next/link';
 import { Menu, X, Sparkles, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NAVBAR_EXTERNAL_LINKS } from '@/data/navbarExternalLinks';
-import { CHANNELS } from '@/data/channels';
 
 const PRODUCTS = NAVBAR_EXTERNAL_LINKS.products;
 
-type DropdownKey = 'products' | 'resources' | 'social';
+type DropdownKey = 'products' | 'writing' | 'guides';
 
 // One class string for EVERY top-level desktop item (links and dropdown buttons) so they can never drift.
 // Buttons do not inherit text-transform/font from their parent the way anchors do, so everything is explicit.
@@ -19,13 +18,18 @@ const NAV_ITEM =
 const MOBILE_ITEM =
   'font-sans text-xl font-black uppercase tracking-[0.2em] leading-7 text-zinc-400 transition-all';
 
-// Single list drives desktop dropdown + mobile accordion so the two can never drift.
-export const RESOURCE_LINKS = [
-  { label: 'Articles', href: '/#thought-leadership' },
-  { label: 'AI Resources', href: '/ai' },
-  { label: 'Crypto Resources', href: '/crypto' },
-  { label: 'Talks', href: '/talks' },
-  { label: 'All Resources', href: '/resources' },
+// One list drives the desktop dropdowns AND the mobile accordions so the two can never drift.
+// WRITING & TALKS = what Anand produced. GUIDES = curated references (AI and Crypto, kept separate, never combined).
+type NavGroup = { key: 'writing' | 'guides'; label: string; hover: string; border: string; links: { label: string; href: string }[] };
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    key: 'writing', label: 'Writing & Talks', hover: 'hover:text-purple-400', border: 'border-purple-400/20',
+    links: [{ label: 'Articles', href: '/articles' }, { label: 'Talks', href: '/talks' }],
+  },
+  {
+    key: 'guides', label: 'Guides', hover: 'hover:text-purple-400', border: 'border-purple-400/20',
+    links: [{ label: 'AI Guide', href: '/ai' }, { label: 'Crypto Guide', href: '/crypto' }],
+  },
 ];
 
 export default function Navbar() {
@@ -147,114 +151,61 @@ export default function Navbar() {
           </AnimatePresence>
         </div>
 
-        {/* Resources dropdown */}
-        <div
-          className="relative"
-          onMouseEnter={() => openDrop('resources')}
-          onMouseLeave={closeDrop}
-          onBlur={onWrapperBlur}
-        >
-          <button
-            type="button"
-            aria-haspopup="true"
-            aria-expanded={openDropdown === 'resources'}
-            onClick={(e) => onTriggerClick('resources', e)}
-            className={`${NAV_ITEM} flex items-center gap-1 hover:text-purple-400`}
+        {/* Writing & Talks and Guides dropdowns (from NAV_GROUPS) */}
+        {NAV_GROUPS.map((g) => (
+          <div
+            key={g.key}
+            className="relative"
+            onMouseEnter={() => openDrop(g.key)}
+            onMouseLeave={closeDrop}
+            onBlur={onWrapperBlur}
           >
-            Resources
-            <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${openDropdown === 'resources' ? 'rotate-180' : ''}`} />
-          </button>
-          <AnimatePresence>
-            {openDropdown === 'resources' && (
-              <motion.div
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.15 }}
-                onMouseEnter={keepOpen}
-                onMouseLeave={closeDrop}
-                className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-52 bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl"
-              >
-                {RESOURCE_LINKS.map((t) => (
-                  <Link
-                    key={t.label}
-                    href={t.href}
-                    className="block px-4 py-3 rounded-xl hover:bg-purple-400/10 text-[11px] font-black tracking-[0.15em] text-zinc-400 hover:text-purple-400 transition-colors"
-                  >
-                    {t.label}
-                  </Link>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {/* Social dropdown: fed from CHANNELS (single source of truth, no hardcoded channel URLs) */}
-        <div
-          className="relative"
-          onMouseEnter={() => openDrop('social')}
-          onMouseLeave={closeDrop}
-          onBlur={onWrapperBlur}
-        >
-          <button
-            type="button"
-            aria-haspopup="true"
-            aria-expanded={openDropdown === 'social'}
-            onClick={(e) => onTriggerClick('social', e)}
-            className={`${NAV_ITEM} flex items-center gap-1 hover:text-teal-400`}
-          >
-            Social
-            <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${openDropdown === 'social' ? 'rotate-180' : ''}`} />
-          </button>
-          <AnimatePresence>
-            {openDropdown === 'social' && (
-              <motion.div
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.15 }}
-                onMouseEnter={keepOpen}
-                onMouseLeave={closeDrop}
-                className="absolute top-full right-0 mt-4 w-64 max-w-[calc(100vw-2rem)] bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl"
-              >
-                {CHANNELS.map((c) => (
-                  <a
-                    key={c.id}
-                    href={c.followUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-teal-400/10 focus-visible:bg-teal-400/10 focus:outline-none transition-colors group"
-                  >
-                    <span className="text-[11px] font-black tracking-[0.15em] text-white group-hover:text-teal-400 transition-colors">{c.label}</span>
-                    <span className="text-[10px] font-medium text-zinc-500 normal-case tracking-normal">{c.sub}</span>
-                  </a>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => { setOpenDropdown(null); window.dispatchEvent(new CustomEvent('open-follow')); }}
-                  className="mt-1 w-full text-left border-t border-white/10 px-4 pt-3 pb-3 rounded-b-xl text-[11px] font-black tracking-[0.15em] text-teal-400 hover:bg-teal-400/10 focus-visible:bg-teal-400/10 focus:outline-none transition-colors"
+            <button
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={openDropdown === g.key}
+              onClick={(e) => onTriggerClick(g.key, e)}
+              className={`${NAV_ITEM} flex items-center gap-1 ${g.hover}`}
+            >
+              {g.label}
+              <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${openDropdown === g.key ? 'rotate-180' : ''}`} />
+            </button>
+            <AnimatePresence>
+              {openDropdown === g.key && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.15 }}
+                  onMouseEnter={keepOpen}
+                  onMouseLeave={closeDrop}
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-52 bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl"
                 >
-                  Follow everywhere
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+                  {g.links.map((t) => (
+                    <Link
+                      key={t.label}
+                      href={t.href}
+                      className="block px-4 py-3 rounded-xl hover:bg-purple-400/10 text-[11px] font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-purple-400 transition-colors"
+                    >
+                      {t.label}
+                    </Link>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        ))}
+
+        {/* CTA hierarchy: MEET is a plain secondary link; FOLLOW is the one highlighted primary CTA, far right. */}
+        <Link href="/meet" className={`${NAV_ITEM} hover:text-teal-400`}>Meet</Link>
 
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent('open-follow'))}
-          className="rounded-xl bg-teal-400 px-4 py-3 font-black text-black transition-colors hover:bg-white"
+          className="rounded-xl bg-teal-400 px-4 py-3 font-sans text-[10px] font-black uppercase tracking-[0.2em] leading-4 text-black transition-colors hover:bg-white"
         >
           Follow
         </button>
-
-        <Link
-          href="/meet"
-          className="text-white border border-white/10 px-5 xl:px-8 py-3 rounded-xl hover:bg-white/5 hover:border-teal-500/50 transition-all font-black"
-        >
-          Meet
-        </Link>
       </div>
 
       {/* Mobile toggle */}
@@ -360,89 +311,44 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
-            {/* Resources accordion */}
-            <div className="flex flex-col gap-0">
-              <button
-                type="button"
-                aria-expanded={mobileExpanded === 'resources'}
-                onClick={() => setMobileExpanded(mobileExpanded === 'resources' ? null : 'resources')}
-                className={`group flex items-center justify-between ${MOBILE_ITEM} hover:text-purple-400`}
-              >
-                <span>Resources</span>
-                <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileExpanded === 'resources' ? 'rotate-180 text-purple-400' : ''}`} />
-              </button>
-              <AnimatePresence>
-                {mobileExpanded === 'resources' && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="pt-4 pl-4 flex flex-col gap-4 border-l border-purple-400/20 ml-2 mt-3">
-                      {RESOURCE_LINKS.map((t) => (
-                        <Link
-                          key={t.label}
-                          href={t.href}
-                          onClick={() => setIsOpen(false)}
-                          className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-purple-400 transition-colors"
-                        >
-                          {t.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Social accordion */}
-            <div className="flex flex-col gap-0">
-              <button
-                type="button"
-                aria-expanded={mobileExpanded === 'social'}
-                onClick={() => setMobileExpanded(mobileExpanded === 'social' ? null : 'social')}
-                className={`group flex items-center justify-between ${MOBILE_ITEM} hover:text-teal-400`}
-              >
-                <span>Social</span>
-                <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileExpanded === 'social' ? 'rotate-180 text-teal-400' : ''}`} />
-              </button>
-              <AnimatePresence>
-                {mobileExpanded === 'social' && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="pt-4 pl-4 flex flex-col gap-4 border-l border-teal-400/20 ml-2 mt-3">
-                      {CHANNELS.map((c) => (
-                        <a
-                          key={c.id}
-                          href={c.followUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => setIsOpen(false)}
-                          className="flex flex-col"
-                        >
-                          <span className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-teal-400 transition-colors">{c.label}</span>
-                          <span className="text-xs text-zinc-600 normal-case">{c.sub}</span>
-                        </a>
-                      ))}
-                      <button
-                        type="button"
-                        onClick={() => { setIsOpen(false); window.dispatchEvent(new CustomEvent('open-follow')); }}
-                        className="text-left text-base font-black uppercase tracking-[0.15em] text-teal-400 hover:text-white transition-colors"
-                      >
-                        Follow everywhere
-                      </button>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+            {/* Writing & Talks / Guides accordions (from NAV_GROUPS) */}
+            {NAV_GROUPS.map((g) => (
+              <div key={g.key} className="flex flex-col gap-0">
+                <button
+                  type="button"
+                  aria-expanded={mobileExpanded === g.key}
+                  onClick={() => setMobileExpanded(mobileExpanded === g.key ? null : g.key)}
+                  className={`group flex items-center justify-between ${MOBILE_ITEM} ${g.hover}`}
+                >
+                  <span>{g.label}</span>
+                  <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileExpanded === g.key ? 'rotate-180 text-purple-400' : ''}`} />
+                </button>
+                <AnimatePresence>
+                  {mobileExpanded === g.key && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className={`pt-4 pl-4 flex flex-col gap-4 border-l ${g.border} ml-2 mt-3`}>
+                        {g.links.map((t) => (
+                          <Link
+                            key={t.label}
+                            href={t.href}
+                            onClick={() => setIsOpen(false)}
+                            className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-purple-400 transition-colors"
+                          >
+                            {t.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ))}
 
             <Link
               href="/meet"

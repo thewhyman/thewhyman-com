@@ -6,9 +6,9 @@ import { Cpu, Rocket, Users, ChevronRight, MessageSquare, ShieldCheck, Zap } fro
 import Link from 'next/link';
 import WhyManConcierge from '../components/WhyManConcierge';
 import SubstackSubscribe from '../components/SubstackSubscribe';
+import InlineSubscribe from '../components/InlineSubscribe';
 import ChannelLinks from '../components/ChannelLinks';
 import HubCard from '../components/hubs/HubCard';
-import { SUBSTACK_HOME, SUBSTACK_SUBSCRIBE_PAGE } from '../data/channels';
 import linkedinData from '../../data/linkedin_public.json';
 import substackPosts from '../../data/substack_posts.json';
 
@@ -253,17 +253,16 @@ export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
             <div className="text-[10px] font-black text-purple-400 tracking-[0.3em] uppercase mb-4">ESSAYS</div>
             <h2 className="text-4xl md:text-5xl font-bold mb-8 text-white tracking-tight">Latest Articles</h2>
 
-            {/* Big Subscribe Button */}
-            <a
-              href={SUBSTACK_SUBSCRIBE_PAGE}
-              target="_blank"
-              rel="noopener noreferrer"
+            {/* One subscribe path: opens the Follow dialog (Substack form first, then every channel). */}
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-follow'))}
               className="mb-16 inline-flex items-center gap-3 h-16 px-12 rounded-xl bg-teal-500 text-black font-black text-sm uppercase tracking-widest hover:bg-emerald-400 transition-all shadow-[0_0_40px_rgba(20,184,166,0.4)] hover:shadow-[0_0_60px_rgba(52,211,153,0.5)]"
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-5 h-5"><path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
               Subscribe — Get the thinking weekly
               <ChevronRight className="w-5 h-5" />
-            </a>
+            </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -272,34 +271,37 @@ export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
             ))}
           </div>
 
-          {/* Read all on Substack */}
+          {/* All articles live on thewhyman.com (home); Substack is the newsletter channel */}
           <div className="flex justify-center mt-12">
-            <a
-              href={SUBSTACK_HOME}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/articles"
               className="flex items-center gap-2 text-sm font-black text-zinc-500 hover:text-orange-400 transition-colors uppercase tracking-widest group"
             >
-              Read all essays on Substack
+              All articles
               <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </Link>
           </div>
+        </div>
+
+        {/* Mid-page subscribe card: between the articles and the resources, so it is met in the content flow. */}
+        <div className="max-w-screen-xl mx-auto mt-24 px-6">
+          <InlineSubscribe className="my-0" />
         </div>
 
         {/* Resources: plain links in the static HTML so visitors (and crawlers) can reach the hubs without a hover menu */}
         <div id="resources" className="max-w-screen-xl mx-auto mt-32 px-6">
           <div className="flex flex-col items-center text-center">
             <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase mb-4">GO DEEPER</div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-10 text-white tracking-tight">Resources</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-10 text-white tracking-tight">Talks &amp; Guides</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <HubCard hub="talks" />
             <HubCard hub="ai" />
             <HubCard hub="crypto" />
-            <HubCard hub="talks" />
           </div>
           <div className="flex justify-center mt-10">
             <Link href="/resources" className="flex items-center gap-2 text-sm font-black text-zinc-500 hover:text-teal-400 transition-colors uppercase tracking-widest group">
-              All resources <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              Resources overview <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
