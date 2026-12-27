@@ -11,10 +11,10 @@ import SubstackSubscribe from './SubstackSubscribe';
 export const FOLLOW_DISMISSED_KEY = 'twm-follow-dismissed';
 
 const PLATFORMS = [
-  { id: 'linkedin', label: 'LinkedIn', cta: 'Follow', href: 'https://www.linkedin.com/in/thewhyman/' },
-  { id: 'x', label: 'X', cta: 'Follow @thewhyman', href: 'https://x.com/intent/follow?screen_name=thewhyman' },
-  { id: 'instagram', label: 'Instagram', cta: 'Follow @anandvallam', href: 'https://www.instagram.com/anandvallam/' },
-  { id: 'youtube', label: 'YouTube', cta: 'Subscribe', href: 'https://www.youtube.com/@thewhyman007?sub_confirmation=1' },
+  { id: 'linkedin', sub: 'Daily posts on AI & leadership', label: 'LinkedIn', cta: 'Follow', href: 'https://www.linkedin.com/in/thewhyman/' },
+  { id: 'x', sub: 'Daily takes & threads', label: 'X', cta: 'Follow @thewhyman', href: 'https://x.com/intent/follow?screen_name=thewhyman' },
+  { id: 'instagram', sub: 'Visual takeaways & quote cards', label: 'Instagram', cta: 'Follow @anandvallam', href: 'https://www.instagram.com/anandvallam/' },
+  { id: 'youtube', sub: 'Occasional watch lists & playlists', label: 'YouTube', cta: 'Subscribe', href: 'https://www.youtube.com/@thewhyman007?sub_confirmation=1' },
 ] as const;
 
 /** Open a URL in a new tab keeping noopener + noreferrer semantics AND a usable handle.
@@ -124,7 +124,7 @@ export default function FollowModal() {
         aria-modal="true"
         aria-labelledby="follow-title"
         aria-describedby="follow-desc"
-        className="relative max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#3AA7AB]/30 p-6 shadow-[0_30px_100px_-20px_rgba(58,167,171,0.45)] sm:max-w-lg sm:rounded-3xl sm:p-8"
+        className="relative max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#3AA7AB]/30 p-5 shadow-[0_30px_100px_-20px_rgba(58,167,171,0.45)] sm:max-w-lg sm:rounded-3xl sm:p-8"
         style={{ background: 'radial-gradient(120% 120% at 20% 0%, #12343a 0%, #0C262A 55%, #091d20 100%)' }}
       >
         <button type="button" onClick={close} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 text-[#9fc4c6] hover:text-white">
@@ -142,7 +142,8 @@ export default function FollowModal() {
         </div>
 
         <section className="mt-6" aria-label="Subscribe on Substack">
-          <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#68CFD2]">Newsletter · Substack</h3>
+          <h3 className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#68CFD2]">Newsletter · Substack</h3>
+          <p className="mb-2 mt-0.5 text-xs font-normal text-[#9fc4c6]">Weekly articles to your inbox</p>
           <SubstackSubscribe id="modal" />
         </section>
 
@@ -170,10 +171,13 @@ export default function FollowModal() {
                 rel="noopener noreferrer"
                 onClick={() => markDone(p.id)}
                 data-platform={p.id}
-                className={`flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-bold transition-colors ${done[p.id] ? 'border-[#68CFD2] bg-[#68CFD2]/15 text-[#68CFD2]' : 'border-[#3AA7AB]/30 text-white hover:border-[#68CFD2]/70'}`}
+                className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-3 text-sm font-bold sm:px-4 transition-colors ${done[p.id] ? 'border-[#68CFD2] bg-[#68CFD2]/15 text-[#68CFD2]' : 'border-[#3AA7AB]/30 text-white hover:border-[#68CFD2]/70'}`}
               >
-                <span>{p.label}</span>
-                <span className="flex items-center gap-2 text-xs">
+                <span className="flex flex-col">
+                  <span>{p.label}</span>
+                  <span className="text-xs text-[#9fc4c6] font-normal">{p.sub}</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs">
                   {done[p.id] ? <><Check className="h-4 w-4" aria-hidden="true" /> Opened</> : p.cta}
                 </span>
               </a>
