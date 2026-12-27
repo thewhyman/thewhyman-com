@@ -8,7 +8,6 @@
  *  - titles are the deck wording; obvious deck typos are corrected to the form shown by the cover
  *    image or the link target (e.g. "Kurtzwweil" -> "Kurzweil").
  *  - Slide 7 (unverified F6S promo deals) is deliberately excluded.
- *  - ZDNet "Microsoft Machine-Learning Breakthrough..." (deck Additional Resources) is excluded: HTTP 410 Gone (verified 2026-12-26).
  */
 
 import { YT_CHANNEL } from '@/data/channels';
@@ -118,7 +117,6 @@ export const AI_CATEGORIES: AiCategory[] = [
       { title: 'The Future of AI Will Be About Less Data, Not More', kind: 'Article', by: 'Harvard Business Review', url: 'https://hbr.org/2019/01/the-future-of-ai-will-be-about-less-data-not-more' },
       { title: 'How AI Is Changing Photography', kind: 'Article', by: 'The Verge', url: 'https://www.theverge.com/2019/1/31/18203363/ai-artificial-intelligence-photography-google-photos-apple-huawei' },
       { title: 'AI Bar System Ignores Jerks Who Cut in Line for Drinks', kind: 'Article', by: 'Engadget', url: 'https://www.engadget.com/2019/08/01/ai-bar-system-makes-sure-patrons-are-served-in-the-right-order/' },
-      { title: "Microsoft Machine-Learning Breakthrough: Get Ready for 'Significantly' Better AI Translators", kind: 'Article', by: 'ZDNet', unavailable: true, url: 'https://www.zdnet.com/google-amp/article/microsoft-machine-learning-breakthrough-get-ready-for-significantly-better-ai-translators/' },
       { title: "The World's Biggest Spice Company Is Using AI to Find New Flavors", kind: 'Article', by: 'CNN', url: 'https://edition.cnn.com/2019/02/04/tech/ai-mccormick-seasoning/index.html' },
     ],
   },
