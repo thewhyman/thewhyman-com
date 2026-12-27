@@ -7,6 +7,7 @@ import Link from 'next/link';
 import InlineSubscribe from '../components/InlineSubscribe';
 import CredentialStrip from '../components/CredentialStrip';
 import ProofBar from '../components/ProofBar';
+import CareerTimeline from '../components/CareerTimeline';
 
 /** Compact pointers out to the rest of the site. One line each; the dedicated pages own the detail. */
 const POINTERS = [
@@ -211,6 +212,8 @@ export default function HeroPage() {
           </div>
         </div>
       </section>
+
+      <CareerTimeline />
 
       {/* Dimension Categories */}
       <section id="dimensions" className="scroll-mt-20 relative z-10 py-20 px-8">
