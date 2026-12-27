@@ -19,6 +19,7 @@ const STATIC_ROUTES = [
   '/',
   '/meet',
   '/resources',
+  '/articles',
   '/build-details',
   '/invent-details',
   '/lead-details',
@@ -29,8 +30,9 @@ const STATIC_ROUTES = [
 
 // Routes whose generic humanized label/description would read badly (e.g. "Ai").
 const ROUTE_OVERRIDES = {
-  '/ai': ['AI Resources', 'Curated AI learning resources (books, courses, videos, talks) shared with UC Berkeley Executive Education cohorts.'],
-  '/crypto': ['Crypto Reading Order', 'A 12-post reading path: start with WHY, then HOW, then WHAT.'],
+  '/articles': ['Articles', "Anand's own articles and pinned posts (Writing & Talks)."],
+  '/ai': ['AI Guide', 'Curated AI learning resources (books, courses, videos, talks) shared with UC Berkeley Executive Education cohorts.'],
+  '/crypto': ['Crypto Guide', 'Crypto Reading Order: an 11-post reading path, start with WHY, then HOW, then WHAT.'],
 };
 
 const AI_AGENTS = [
@@ -490,6 +492,7 @@ function buildLlms(canonical) {
     '## Resources and talks',
     '',
     `- [Resources](${SITE_URL}/resources): Writing, projects, and the origin of The Why Man. ${firstSentence(brand.originStory)}`,
+    `- [Articles](${SITE_URL}/articles): Articles and pinned posts by ${basics.name}. Substack (thewhyman.blog) is the newsletter channel; thewhyman.com is home.`,
     `- [Talks](${SITE_URL}/talks): Public talks and presentation materials by ${basics.name}.`,
     '',
     '## Agent resources',
@@ -592,7 +595,8 @@ function buildAgents(canonical, linkedin) {
     '',
     `- [Home](${SITE_URL}/): professional overview and primary navigation.`,
     `- [Meet](${SITE_URL}/meet): public engagement options, rates, and booking links.`,
-    `- [Resources](${SITE_URL}/resources): writing and project resources.`,
+    `- [Resources](${SITE_URL}/resources): overview of Writing & Talks and the separate AI and Crypto Guides.`,
+    `- [Articles](${SITE_URL}/articles): articles and pinned posts.`,
     `- [Build](${SITE_URL}/build-details), [Invent](${SITE_URL}/invent-details), and [Lead](${SITE_URL}/lead-details): evidence grouped by professional track.`,
     `- [Talks](${SITE_URL}/talks): public talk abstracts and presentation materials.`,
     `- [llms.txt](${SITE_URL}/llms.txt) and [llms-full.txt](${SITE_URL}/llms-full.txt): concise and expanded machine-readable profiles.`,
