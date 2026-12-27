@@ -1,11 +1,12 @@
 import React from 'react';
+import AskMeAnythingButton from './AskMeAnythingButton';
 import { FAQ_ITEMS, type FaqItem } from '@/data/faq';
 
 /**
  * Visible FAQ, rendered from data/canonical.json `interviewQA` — the same array
- * that feeds the FAQPage JSON-LD and the concierge's knowledge base. One source,
+ * that feeds the FAQPage JSON-LD and Ask Me Anything's knowledge base. One source,
  * three consumers: a human reading the page, an agent parsing the schema, and
- * the concierge answering in chat. They cannot drift.
+ * Ask Me Anything answering in chat. They cannot drift.
  *
  * Parameterized so the homepage and /meet share ONE implementation rather than
  * two that diverge on the next copy edit. The homepage shows a curated subset
@@ -25,6 +26,7 @@ import { FAQ_ITEMS, type FaqItem } from '@/data/faq';
 export type FaqSectionProps = {
   items?: ReadonlyArray<FaqItem>;
   id?: string;
+  sectionId?: string;
   eyebrow?: string;
   headingLead?: string;
   headingAccent?: string;
@@ -36,15 +38,20 @@ export type FaqSectionProps = {
 export default function FaqSection({
   items = FAQ_ITEMS,
   id = 'faq-heading',
+  sectionId,
   eyebrow = 'Before you book',
   headingLead = 'What do recruiters',
   headingAccent = 'usually ask?',
   intro = 'The thirteen questions that come up most. Answered straight, including the awkward ones — so the call can start somewhere more useful.',
-  footer = 'Still unanswered? The concierge takes follow-ups',
+  footer = (
+    <>
+      Still unanswered? <AskMeAnythingButton /> takes follow-ups
+    </>
+  ),
   className = 'relative z-10 px-2 md:px-8 mt-28 md:mt-36',
 }: FaqSectionProps) {
   return (
-    <section aria-labelledby={id} className={className}>
+    <section id={sectionId} aria-labelledby={id} className={className}>
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-14">
           <div className="inline-flex items-center px-4 py-1.5 mb-6 rounded-full bg-white/5 border border-white/10 text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase">

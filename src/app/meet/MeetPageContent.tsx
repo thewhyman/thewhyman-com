@@ -16,6 +16,7 @@ type EngagementCard = {
   external: boolean;
   highlight: boolean;
   accent: string;
+  preLink?: { href: string; label: string };
 };
 
 const ENGAGEMENT_CARDS: EngagementCard[] = [
@@ -25,6 +26,7 @@ const ENGAGEMENT_CARDS: EngagementCard[] = [
     price: 'Free · 30 min or 1 hr',
     description: 'For recruiters with a specific role that matches my background. Come with the JD and compensation range. No fishing expeditions.',
     ctaLabel: 'Book Recruiter Connect',
+    preLink: { href: '#recruiter-faq', label: 'Before you book: what recruiters usually ask →' },
     ctaHref: 'https://app.reclaim.ai/m/anand-career',
     external: true,
     highlight: false,
@@ -99,7 +101,7 @@ const ACCENT_STYLES: Record<string, { iconBg: string; iconBorder: string; iconTe
 const INTENT: Record<string, { eyebrow: string; line: string }> = {
   recruiter: {
     eyebrow: 'For hiring teams',
-    line: 'Senior engineering leadership, applied AI architecture and forward-deployed roles. Happy to talk scope and fit before anything formal — and my AI concierge can answer most screening questions right now.',
+    line: 'Senior engineering leadership, applied AI architecture and forward-deployed roles. Happy to talk scope and fit before anything formal — and Ask Me Anything can answer most screening questions right now.',
   },
   collaborator: {
     eyebrow: 'For builders',
@@ -233,6 +235,16 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
 
                 <p className="text-zinc-400 text-sm leading-relaxed mb-10 flex-1">{card.description}</p>
 
+                {card.preLink ? (
+                  <a
+                    href={card.preLink.href}
+                    data-testid="recruiter-faq-jump"
+                    className="mb-4 self-start text-sm font-bold text-teal-400 underline underline-offset-4 hover:text-teal-300"
+                  >
+                    {card.preLink.label}
+                  </a>
+                ) : null}
+
                 {card.external ? (
                   <a
                     href={card.ctaHref}
@@ -272,12 +284,7 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
         </motion.p>
       </section>
 
-      {/* Server-rendered FAQ, passed in from the server page so its 13 answers
-          ship in the static HTML rather than behind this client boundary. */}
-      {children}
-
-
-      {/* Community Slot: bottom card. Linked from the Follow modal via /meet#community. */}
+      {/* Community Slot: sits right below the booking cards, above the FAQ. Linked from the Follow modal via /meet#community. */}
       <section
         id="community"
         aria-labelledby="community-heading"
@@ -331,6 +338,11 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
           </a>
         </div>
       </section>
+
+      {/* Server-rendered FAQ, passed in from the server page so its 13 answers
+          ship in the static HTML rather than behind this client boundary. */}
+      {children}
+
 
       <section className="relative z-10 mx-auto mt-20 max-w-screen-xl px-2 md:px-8">
         <RelatedRail />
