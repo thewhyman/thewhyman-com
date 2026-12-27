@@ -59,7 +59,7 @@ export default function SiteFooter() {
             <Link href="/talks" className="hover:text-white">Talks</Link>
             <Link href="/ai" className="hover:text-white">AI Guide</Link>
             <Link href="/crypto" className="hover:text-white">Crypto Guide</Link>
-            <Link href="/open-source" className="hover:text-white">Open Source</Link>
+            <Link href="/products" className="hover:text-white">Products</Link>
             <Link href="/meet" className="hover:text-white">Meet</Link>
           </nav>
         </div>

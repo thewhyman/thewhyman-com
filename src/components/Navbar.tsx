@@ -224,7 +224,7 @@ export default function Navbar() {
                 transition={{ duration: 0.15 }}
                 onMouseEnter={keepOpen}
                 onMouseLeave={closeDrop}
-                className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-64 bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl"
+                className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-64 whitespace-normal bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl"
               >
                 {PRODUCTS.map((p) =>
                   p.href ? (
@@ -260,6 +260,16 @@ export default function Navbar() {
                     </div>
                   )
                 )}
+                <div className="mt-2 border-t border-white/10 pt-2">
+                  <Link
+                    href="/products"
+                    onClick={() => setOpenDropdown(null)}
+                    className="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-amber-400/10 transition-colors group"
+                  >
+                    <span className="text-[11px] font-black tracking-[0.15em] text-white group-hover:text-amber-400 transition-colors">All Products</span>
+                    <span className="text-[10px] font-medium text-zinc-500 normal-case tracking-normal">Overview of ExponentialOS &amp; open source</span>
+                  </Link>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -373,6 +383,14 @@ export default function Navbar() {
                           </div>
                         )
                       )}
+                      <Link
+                        href="/products"
+                        onClick={() => setIsOpen(false)}
+                        className="flex flex-col border-t border-white/10 pt-4"
+                      >
+                        <span className="text-base font-black uppercase tracking-[0.15em] text-zinc-400 hover:text-amber-400 transition-colors">All Products</span>
+                        <span className="text-xs text-zinc-600 normal-case">Overview of ExponentialOS &amp; open source</span>
+                      </Link>
                     </div>
                   </motion.div>
                 )}
