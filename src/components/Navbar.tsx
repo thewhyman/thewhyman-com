@@ -403,7 +403,7 @@ export default function Navbar() {
                 }}
                 className="group flex items-center gap-4 text-xl font-black uppercase tracking-[0.2em] text-teal-400 hover:text-white transition-all text-left"
               >
-                <span>Engage Concierge</span>
+                <span>Ask Me Anything</span>
                 <Sparkles className="w-5 h-5 animate-pulse" />
               </button>
             </div>

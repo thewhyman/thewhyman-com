@@ -23,7 +23,7 @@ Hands-on engineering leader and applied AI architect with 26 years of experience
 - [Expanded public profile](https://thewhyman.com/llms-full.txt)
 - [Public engagement rates](https://thewhyman.com/pricing.md)
 
-## Concierge API
+## Ask Me Anything API
 
 - Endpoint: `POST https://thewhyman.com/api/chat`
 - Contract: [OpenAPI 3.1](https://thewhyman.com/openapi.json)

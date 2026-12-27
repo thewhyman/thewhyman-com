@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "The Why Man Concierge API",
+    "title": "Ask Me Anything API",
     "version": "1.0.0",
     "description": "The public chat endpoint used by thewhyman.com to answer questions about Anand Vallamsetla."
   },
@@ -13,8 +13,8 @@
   "paths": {
     "/api/chat": {
       "post": {
-        "operationId": "chatWithWhyManConcierge",
-        "summary": "Send a conversation to The Why Man Concierge",
+        "operationId": "chatWithAskMeAnything",
+        "summary": "Send a conversation to Ask Me Anything",
         "parameters": [
           {
             "name": "stream",

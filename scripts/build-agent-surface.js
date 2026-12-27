@@ -503,7 +503,7 @@ function buildLlms(canonical) {
     `- [Full profile](${SITE_URL}/llms-full.txt): Expanded canonical profile, interview Q&A, behavioral stories, and work tracks.`,
     `- [Agent guide](${SITE_URL}/AGENTS.md): Site map, canonical sources, and API usage.`,
     `- [Pricing](${SITE_URL}/pricing.md): Public meeting and consulting rates.`,
-    `- [Chat API](${SITE_URL}/openapi.json): OpenAPI 3.1 description of the concierge endpoint.`,
+    `- [Chat API](${SITE_URL}/openapi.json): OpenAPI 3.1 description of the Ask Me Anything endpoint.`,
     '',
   ].join('\n');
 }
@@ -611,7 +611,7 @@ function buildAgents(canonical, linkedin) {
     `- [Expanded public profile](${SITE_URL}/llms-full.txt)`,
     `- [Public engagement rates](${SITE_URL}/pricing.md)`,
     '',
-    '## Concierge API',
+    '## Ask Me Anything API',
     '',
     `- Endpoint: \`POST ${SITE_URL}/api/chat\``,
     `- Contract: [OpenAPI 3.1](${SITE_URL}/openapi.json)`,
@@ -646,7 +646,7 @@ function buildOpenApi() {
   return `${JSON.stringify({
     openapi: '3.1.0',
     info: {
-      title: 'The Why Man Concierge API',
+      title: 'Ask Me Anything API',
       version: '1.0.0',
       description: 'The public chat endpoint used by thewhyman.com to answer questions about Anand Vallamsetla.',
     },
@@ -654,8 +654,8 @@ function buildOpenApi() {
     paths: {
       '/api/chat': {
         post: {
-          operationId: 'chatWithWhyManConcierge',
-          summary: 'Send a conversation to The Why Man Concierge',
+          operationId: 'chatWithAskMeAnything',
+          summary: 'Send a conversation to Ask Me Anything',
           parameters: [
             {
               name: 'stream',

@@ -14,7 +14,7 @@ interface Message {
 }
 
 /**
- * Renders a concierge answer as readable blocks instead of one wall of text.
+ * Renders an Ask Me Anything answer as readable blocks instead of one wall of text.
  *
  * The bot's answers are structured — growthAreas alone specifies five ordered
  * parts per area — but the bubble used to render `msg.content` as a raw text
@@ -75,7 +75,7 @@ export default function WhyManConcierge() {
     { 
       id: 1, 
       role: 'bot', 
-      content: "Welcome — I'm The Why Man Concierge, Anand's AI. Ask me anything about him — right here, no scheduling, and totally optional before you book time with him directly. What he's built, how he leads, where he's failed and what he did about it. Start with one of these, or ask your own. (And yes — this chat is a small live demo of the agent systems he builds.)"
+      content: "Welcome — I'm Ask Me Anything, Anand's AI. Ask me anything about him — right here, no scheduling, and totally optional before you book time with him directly. What he's built, how he leads, where he's failed and what he did about it. Start with one of these, or ask your own. (And yes — this chat is a small live demo of the agent systems he builds.)"
     }
   ]);
   const [inputValue, setInputValue] = useState('');
@@ -640,7 +640,7 @@ export default function WhyManConcierge() {
           <div
             role="dialog"
             aria-modal="false"
-            aria-label="The Why Man Concierge"
+            aria-label="Ask Me Anything"
             className="fixed top-24 bottom-0 right-0 w-full sm:w-[440px] lg:w-[480px] bg-[#0a0a0a] border-l border-white/10 flex flex-col z-50 shadow-2xl shadow-black overflow-hidden animate-in fade-in duration-200"
           >
             {/* Header. The panel starts BELOW the fixed navbar (h-24 = top-24) so the header and its close button are never covered by it. */}
@@ -650,7 +650,7 @@ export default function WhyManConcierge() {
                   <Sparkles className="w-5 h-5 text-teal-400" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm tracking-tight text-white">The Why Man Concierge</h3>
+                  <h3 className="font-bold text-sm tracking-tight text-white">Ask Me Anything</h3>
                   <div className="flex items-center gap-1.5 font-bold text-[10px] text-teal-400/80 uppercase tracking-widest">
                     <div className={`w-1.5 h-1.5 rounded-full bg-teal-400 ${isLoading ? 'animate-ping' : 'animate-pulse'}`} />
                     {isLive ? 'Systems Architect: LIVE' : 'Systems Architect: SIMULATED'}
@@ -659,7 +659,7 @@ export default function WhyManConcierge() {
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
-                aria-label="Close concierge"
+                aria-label="Close Ask Me Anything"
                 className="p-2 hover:bg-white/5 rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-zinc-500" />

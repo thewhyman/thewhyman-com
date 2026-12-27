@@ -24,4 +24,4 @@
 - [Full profile](https://thewhyman.com/llms-full.txt): Expanded canonical profile, interview Q&A, behavioral stories, and work tracks.
 - [Agent guide](https://thewhyman.com/AGENTS.md): Site map, canonical sources, and API usage.
 - [Pricing](https://thewhyman.com/pricing.md): Public meeting and consulting rates.
-- [Chat API](https://thewhyman.com/openapi.json): OpenAPI 3.1 description of the concierge endpoint.
+- [Chat API](https://thewhyman.com/openapi.json): OpenAPI 3.1 description of the Ask Me Anything endpoint.
