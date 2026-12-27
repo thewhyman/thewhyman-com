@@ -70,9 +70,10 @@ const TONE = {
 
 export default function CareerTimeline() {
   return (
-    <section id="career" data-testid="career-timeline" className="scroll-mt-20 relative z-10 px-8 pt-16">
+    <section id="experience" data-testid="career-timeline" className="scroll-mt-24 relative z-10 px-8 pt-16">
       <div className="max-w-screen-xl mx-auto">
         <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase mb-2 text-center">WHERE I HAVE WORKED</div>
+        <h2 className="text-center text-4xl font-bold leading-tight text-white mb-3">Experience</h2>
         <p className="text-center text-sm text-zinc-400 mb-8">Role, scope, and the regulated systems I delivered</p>
         <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {CAREER_STOPS.map((s) => (

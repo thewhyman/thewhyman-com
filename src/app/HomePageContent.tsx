@@ -141,7 +141,7 @@ export default function HeroPage() {
               Book a Meeting <ChevronRight className="w-4 h-4" />
             </Link>
             <Link href="/#dimensions" className="h-12 px-10 rounded-xl bg-white/5 border border-white/10 text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-3 hover:bg-white/10 transition-all w-full md:w-auto">
-              See Case Studies <ChevronRight className="w-4 h-4" />
+              See Selected Work <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
 
@@ -217,6 +217,10 @@ export default function HeroPage() {
 
       {/* Dimension Categories */}
       <section id="dimensions" className="scroll-mt-20 relative z-10 py-20 px-8">
+        <div className="max-w-screen-xl mx-auto mb-12 text-center">
+          <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase mb-2">BUILD · INVENT · LEAD</div>
+          <h2 className="text-4xl font-bold leading-tight text-white">Selected Work</h2>
+        </div>
         <div className="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
             <motion.div id="build" custom={0} variants={itemVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="glass-card p-8 group hover:border-teal-500/30 transition-all border-teal-500/10">
               <div className="w-14 h-14 rounded-2xl bg-teal-500/10 flex items-center justify-center mb-5 border border-teal-500/20 group-hover:scale-110 transition-transform">
@@ -225,7 +229,7 @@ export default function HeroPage() {
               <h3 className="text-2xl font-bold mb-4 uppercase tracking-tighter text-teal-400">BUILD</h3>
               <p className="text-zinc-400 text-sm leading-relaxed mb-6">Architecting reliability-first AI systems and evaluation-driven agent platforms. ex-Google engineering leader.</p>
               <Link href="/build-details" className="text-xs font-black text-teal-400 uppercase tracking-widest flex items-center gap-2 hover:gap-4 transition-all group/link">
-                View Case Studies <ChevronRight className="w-4 h-4" />
+                View Selected Work <ChevronRight className="w-4 h-4" />
               </Link>
             </motion.div>
 
@@ -236,7 +240,7 @@ export default function HeroPage() {
               <h3 className="text-2xl font-bold mb-4 uppercase tracking-tighter text-emerald-400">INVENT</h3>
               <p className="text-zinc-400 text-sm leading-relaxed mb-6">Founder, ExponentialOS. Patent filed (exponential OS architecture). 10x Hackathon Champion. Compressing a 6-month cycle to 30 seconds.</p>
               <Link href="/invent-details" className="text-xs font-black text-emerald-400 uppercase tracking-widest flex items-center gap-2 hover:gap-4 transition-all group/link">
-                View Case Studies <ChevronRight className="w-4 h-4" />
+                View Selected Work <ChevronRight className="w-4 h-4" />
               </Link>
             </motion.div>
 
@@ -247,7 +251,7 @@ export default function HeroPage() {
               <h3 className="text-2xl font-bold mb-4 uppercase tracking-tighter text-indigo-400">LEAD</h3>
               <p className="text-zinc-400 text-sm leading-relaxed mb-6">Berkeley Haas EMBA. UC Berkeley Faculty — 1,500+ Fortune 500 executives taught AI systems. Leading 50+ engineers at scale. $40B Google portfolio.</p>
               <Link href="/lead-details" className="text-xs font-black text-indigo-400 uppercase tracking-widest flex items-center gap-2 hover:gap-4 transition-all group/link">
-                View Case Studies <ChevronRight className="w-4 h-4" />
+                View Selected Work <ChevronRight className="w-4 h-4" />
               </Link>
             </motion.div>
         </div>

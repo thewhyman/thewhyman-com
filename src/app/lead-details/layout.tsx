@@ -3,7 +3,7 @@ import { pageMetadata } from '@/lib/seo';
 import { pageSchema } from '@/lib/structuredData';
 
 const PAGE = {
-  title: 'Lead: Case Studies | The Why Man',
+  title: 'Lead: Selected Work | The Why Man',
   description: 'Berkeley Haas EMBA. UC Berkeley Faculty, 1,500+ Fortune 500 executives taught AI systems. Leading 50+ engineers at scale. $40B Google portfolio.',
   path: '/lead-details',
 };

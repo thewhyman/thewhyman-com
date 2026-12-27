@@ -35,7 +35,8 @@ export const NAV_GROUPS: NavGroup[] = [
     key: 'about', label: 'About', hover: 'hover:text-teal-400', border: 'border-teal-400/20',
     links: [
       { label: 'Methodology', href: '/#methodology', sub: 'Why · How · What operating philosophy' },
-      { label: 'Case Studies', href: '/#dimensions', sub: 'Enterprise AI systems & leadership impact' },
+      { label: 'Experience', href: '/#experience', sub: 'Roles, scope & regulated systems delivered' },
+      { label: 'Selected Work', href: '/#dimensions', sub: 'Enterprise AI systems & leadership impact' },
     ],
   },
   {

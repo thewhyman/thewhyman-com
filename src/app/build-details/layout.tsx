@@ -3,7 +3,7 @@ import { pageMetadata } from '@/lib/seo';
 import { pageSchema } from '@/lib/structuredData';
 
 const PAGE = {
-  title: 'Build: Case Studies | The Why Man',
+  title: 'Build: Selected Work | The Why Man',
   description: 'Architecting reliability-first AI systems and evaluation-driven agent platforms. ex-Google engineering leader.',
   path: '/build-details',
 };
