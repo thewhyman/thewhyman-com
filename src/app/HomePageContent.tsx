@@ -13,7 +13,7 @@ const POINTERS = [
     id: 'products',
     kicker: 'PRODUCTS',
     title: 'Co-Dialectic',
-    blurb: 'Free, open-source AI coaching protocol, and the first public piece of ExponentialOS.',
+    blurb: 'A free, open-source prompt and context optimizer.',
     links: [{ label: 'Open source', href: '/open-source' }],
   },
   {
@@ -30,10 +30,10 @@ const POINTERS = [
     id: 'guides',
     kicker: 'GUIDES',
     title: 'AI and Crypto guides',
-    blurb: 'Curated reading and watching orders, shared with UC Berkeley Executive Education cohorts.',
+    blurb: 'An AI Guide of curated books, courses and talks shared with UC Berkeley Executive Education cohorts, and a Crypto Guide: a guided reading path from The Why Man.',
     links: [
-      { label: 'AI', href: '/ai' },
-      { label: 'Crypto', href: '/crypto' },
+      { label: 'AI Guide', href: '/ai' },
+      { label: 'Crypto Guide', href: '/crypto' },
     ],
   },
   {
@@ -44,6 +44,23 @@ const POINTERS = [
     links: [{ label: 'Meet', href: '/meet' }],
   },
 ];
+
+function PointerCard({ p }: { p: (typeof POINTERS)[number] }) {
+  return (
+    <div id={p.id} className="glass-card p-6 border-white/5 flex flex-col">
+      <div className="text-[10px] font-black text-teal-400 tracking-[0.25em] uppercase mb-2">{p.kicker}</div>
+      <h3 className="text-lg font-bold text-white mb-2 leading-tight">{p.title}</h3>
+      <p className="text-zinc-400 text-sm leading-relaxed mb-5 flex-1">{p.blurb}</p>
+      <div className="flex flex-wrap gap-x-5 gap-y-2">
+        {p.links.map((l) => (
+          <Link key={l.href} href={l.href} className="text-xs font-black text-teal-400 uppercase tracking-widest inline-flex items-center gap-1 hover:text-emerald-300 transition-colors">
+            {l.label} <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function HeroPage() {
   const containerVariants: Variants = {
@@ -209,32 +226,27 @@ export default function HeroPage() {
       </section>
 
       {/* Pointers out to the rest of the site (id kept as #resources for old backlinks). One teaser each; the dedicated pages own the detail. */}
-      <section id="resources" className="relative z-10 px-8 pb-10">
+      <section id="resources" className="relative z-10 px-8 pb-8">
         <div className="max-w-screen-xl mx-auto">
           <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase mb-6 text-center">GO DEEPER</div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {POINTERS.map((p) => (
-              <div key={p.id} id={p.id} className="glass-card p-6 border-white/5 flex flex-col">
-                <div className="text-[10px] font-black text-teal-400 tracking-[0.25em] uppercase mb-2">{p.kicker}</div>
-                <h3 className="text-lg font-bold text-white mb-2 leading-tight">{p.title}</h3>
-                <p className="text-zinc-400 text-sm leading-relaxed mb-5 flex-1">{p.blurb}</p>
-                <div className="flex flex-wrap gap-x-5 gap-y-2">
-                  {p.links.map((l) => (
-                    <Link key={l.href} href={l.href} className="text-xs font-black text-teal-400 uppercase tracking-widest inline-flex items-center gap-1 hover:text-emerald-300 transition-colors">
-                      {l.label} <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
+            {POINTERS.slice(0, 2).map((p) => <PointerCard key={p.id} p={p} />)}
           </div>
         </div>
       </section>
 
-      {/* The one subscribe card on the page (anchor id kept as #subscribe). The floating Follow widget covers every other channel. */}
-      <section id="subscribe" className="relative z-10 px-8 pb-10">
-        <div className="max-w-screen-xl mx-auto">
+      {/* The one subscribe card on the page (anchor id kept as #subscribe), mid-flow between the pointer rows. The floating Follow widget covers every other channel. */}
+      <section id="subscribe" className="relative z-10 px-8 pb-8">
+        <div className="max-w-4xl mx-auto">
           <InlineSubscribe className="my-0" />
+        </div>
+      </section>
+
+      <section className="relative z-10 px-8 pb-10">
+        <div className="max-w-screen-xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
+            {POINTERS.slice(2).map((p) => <PointerCard key={p.id} p={p} />)}
+          </div>
         </div>
       </section>
 
