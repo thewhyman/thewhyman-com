@@ -22,7 +22,7 @@ export default function ProductsPage() {
 
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2" data-testid="products-list">
           {PRODUCTS.map((p) => {
-            const cls = `glass-card group flex h-full flex-col gap-2 border-white/5 p-6 transition-all hover:border-teal-500/30 ${p.badge ? 'sm:col-span-2 ring-1 ring-amber-400/30' : ''}`;
+            const cls = `glass-card group flex h-full flex-col gap-2 border-white/5 p-6 transition-all hover:border-teal-500/30 ${p.badge ? 'ring-1 ring-amber-400/30' : ''}`;
             const body = (
               <>
                 <div className="flex flex-wrap items-center gap-3">
@@ -33,11 +33,11 @@ export default function ProductsPage() {
                   <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
                 </div>
                 <p className="leading-relaxed text-zinc-400">{p.sub}</p>
-                {p.external && <p className="break-all text-xs text-zinc-600">{p.href.replace(/^https:\/\//, '')}</p>}
+                {p.external && <p className="break-all text-xs text-zinc-400">{p.href.replace(/^https:\/\//, '')}</p>}
               </>
             );
             return (
-              <li key={p.label}>
+              <li key={p.label} className={p.badge ? 'sm:col-span-2' : undefined}>
                 {p.external ? (
                   <a href={p.href} target="_blank" rel="noopener noreferrer" className={cls}>{body}</a>
                 ) : (
