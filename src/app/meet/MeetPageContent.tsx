@@ -3,7 +3,6 @@
 import React from 'react';
 import { motion, Variants } from 'framer-motion';
 import { ChevronRight, MessageSquare, Zap, ShieldCheck, Briefcase } from 'lucide-react';
-import Link from 'next/link';
 import RelatedRail from '@/components/hubs/RelatedRail';
 
 type EngagementCard = {
@@ -185,11 +184,6 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
           >
             I guard my calendar the way I guard production systems — no waste, no noise. The pricing is intentional: it signals that your time matters too. Show up prepared and we&apos;ll move fast.
           </motion.p>
-
-          <p className="-mt-8 mb-16 text-sm text-zinc-500">
-            Proof of work: taught AI to 1,500+ Fortune 500 executives at UC Berkeley Executive Education.{' '}
-            <Link href="/ai" className="font-bold text-teal-400 underline underline-offset-4 hover:text-teal-300">See the AI Guide I share with them →</Link>
-          </p>
         </div>
       </header>
 
@@ -201,6 +195,12 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
         >
           How would you like to connect?
         </h2>
+        <p
+          data-testid="meet-remote-note"
+          className="max-w-screen-xl mx-auto -mt-6 mb-10 text-[10px] sm:text-xs font-bold text-zinc-500 tracking-[0.2em] sm:tracking-[0.3em] uppercase leading-relaxed text-balance"
+        >
+          All sessions remote • Time is the only non-renewable resource
+        </p>
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -272,16 +272,6 @@ export default function MeetPageContent({ children }: { children?: React.ReactNo
             );
           })}
         </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="text-center text-xs font-bold text-zinc-500 tracking-[0.3em] uppercase mt-16"
-        >
-          All sessions remote • Book at thewhyman.bio • Time is the only non-renewable resource
-        </motion.p>
       </section>
 
       {/* Community Slot: sits right below the booking cards, above the FAQ. Linked from the Follow modal via /meet#community. */}
