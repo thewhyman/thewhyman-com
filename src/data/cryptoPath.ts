@@ -1,10 +1,10 @@
 /**
  * Source: thewhy.li/crypto (a Substack post body). Titles are the original anchor text, verbatim;
- * the 12 links are the 12 thewhyman.blog/p/ reading links in the original, in the original order.
+ * the links are thewhyman.blog/p/ reading links from the original, in the original order (the "Tools and Discounts" post was dropped 2026-12-27: tools lists go stale).
  * Intro copy is the original text. The original "30 day free trial" button pointed at
  * thewhyman.com/subscribe?coupon=..., which 404s now that thewhyman.com is this site, so it is not carried over.
  */
-import { SUBSTACK_SUBSCRIBE_PAGE, YT_CHANNEL } from '@/data/channels';
+import { YT_CHANNEL } from '@/data/channels';
 
 export { YT_CHANNEL };
 export type CryptoLink = { title: string; url: string };
@@ -48,7 +48,6 @@ export const CRYPTO_STEPS: CryptoStep[] = [
     key: 'WHAT', playlist: { title: 'Blockchain: Crypto What?', url: 'https://www.youtube.com/playlist?list=PLlZOlowYsk_JDnL7gSr6Xgii-D713Uvzx', image: '/crypto/playlist-what.png' }, step: 3, heading: 'WHAT?',
     copy: 'These posts give you the tools necessary for you to be successful in the crypto space. Also, cover the coins/tokens that are important to take a look or invest. I will be posting about at least 1 coin/token a week.',
     links: [
-      { title: 'Crypto WHAT: #1 - Tools and Discounts', url: `${B}cryptotools` },
       { title: 'Crypto WHAT: - #2 - Model Portfolio', url: `${B}cryptomodelportfolio` },
       { title: 'Crypto WHAT: #3 - Note to DOGE Buyers', url: `${B}doge` },
       { title: 'Crypto WHAT: #4 - Top 101 Tokens By Purpose', url: `${B}cryptotokens` },
@@ -58,4 +57,5 @@ export const CRYPTO_STEPS: CryptoStep[] = [
   { key: 'AMA', step: 5, heading: 'Ask Me Anything', links: [{ title: 'Crypto: Ask Me Anything (AMA)', url: `${B}cryptoama` }] },
 ];
 
-export const CRYPTO_SUBSCRIBE = { label: 'Subscribe to the newsletter (Substack)', url: SUBSTACK_SUBSCRIBE_PAGE };
+/** Closing CTA label. It opens the shared Follow dialog (Substack form first), so there is one subscribe path site-wide. */
+export const CRYPTO_SUBSCRIBE = { label: 'Subscribe to the newsletter' };

@@ -9,7 +9,6 @@
  *    image or the link target (e.g. "Kurtzwweil" -> "Kurzweil").
  *  - Slide 7 (unverified F6S promo deals) is deliberately excluded.
  *  - ZDNet "Microsoft Machine-Learning Breakthrough..." (deck Additional Resources) is excluded: HTTP 410 Gone (verified 2026-12-26).
- *  - raixyz.bio (slide 1 "AI Tools") is excluded: it does not resolve (verified 2026-12-26).
  */
 
 import { YT_CHANNEL } from '@/data/channels';
@@ -176,14 +175,6 @@ export const AI_CATEGORIES: AiCategory[] = [
     ],
   },
   {
-    id: 'tools',
-    title: 'AI Tools',
-    items: [
-      { title: 'SiderAI', kind: 'AI tool', note: 'Listed in the deck without a link.' },
-      { title: 'Raixyz.bio', kind: 'AI tool', note: 'Checkout Raixyz.bio', unavailable: true, url: 'http://raixyz.bio' },
-    ],
-  },
-  {
     id: 'youtube',
     title: 'YouTube: Why / What / How Playlists',
     blurb: 'The Why Man on YouTube keeps playlists for each topic. Verified against the channel: the AI topic has one playlist; separate AI WHY / HOW / WHAT playlists were not found.',
@@ -206,15 +197,8 @@ export const AI_CATEGORIES: AiCategory[] = [
       },
     ],
   },
-  {
-    id: 'jobs',
-    title: 'Future Jobs: Securing an AI Security Job',
-    blurb:
-      'Security may be the only field (other than Life Sciences) where jobs will grow post-AI. Every tech advancement (AI, Blockchain, BioMedical) needs better security as bad actors try to be ahead of technology! New AI security threats will emerge and you will use AI Security to defend it.',
-    items: [
-      { title: 'Securing an AI Security Job — contains why, what and how', kind: 'Guide', url: 'https://thewhyman.link/Security' },
-    ],
-  },
+  // 'jobs' ("Future Jobs: Securing an AI Security Job") removed 2026-12-27: job-search/career content, and its blurb
+  // mentioned blockchain, so it did not belong in a curated AI-only guide. Restorable from git history.
   {
     id: 'act-now',
     title: 'ACT NOW: Sign Petition',

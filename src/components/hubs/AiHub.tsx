@@ -100,7 +100,7 @@ function Card({ item }: { item: AiResource }) {
   );
 }
 
-export default function AiHub({ categories }: { categories: AiCategory[] }) {
+export default function AiHub({ categories, midSlot }: { categories: AiCategory[]; midSlot?: React.ReactNode }) {
   const [query, setQuery] = useState('');
   const [active, setActive] = useState<string>('all');
   const q = query.trim().toLowerCase();
@@ -167,16 +167,20 @@ export default function AiHub({ categories }: { categories: AiCategory[] }) {
       )}
 
       <div className="space-y-12">
-        {view.map((c) => (
-          <section key={c.id} id={c.id} className="scroll-mt-56">
-            <h2 className="text-2xl font-extrabold tracking-tight text-white">{c.title}</h2>
-            {c.blurb && <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#9fc4c6]">{c.blurb}</p>}
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {c.shown.map((i) => (
-                <Card key={(i.url ?? '') + i.title} item={i} />
-              ))}
-            </ul>
-          </section>
+        {view.map((c, idx) => (
+          <React.Fragment key={c.id}>
+            <section id={c.id} className="scroll-mt-56">
+              <h2 className="text-2xl font-extrabold tracking-tight text-white">{c.title}</h2>
+              {c.blurb && <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#9fc4c6]">{c.blurb}</p>}
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {c.shown.map((i) => (
+                  <Card key={(i.url ?? '') + i.title} item={i} />
+                ))}
+              </ul>
+            </section>
+            {/* Mid-page slot: after the first half of the categories, and only while enough of the list is showing. */}
+            {midSlot && view.length >= 4 && idx === Math.floor(view.length / 2) - 1 && midSlot}
+          </React.Fragment>
         ))}
       </div>
     </section>
