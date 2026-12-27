@@ -48,6 +48,24 @@ export default function OpenSourcePage() {
           </div>
         </a>
 
+        <section className="mt-12" aria-labelledby="upstream-heading">
+          <h2 id="upstream-heading" className="mb-4 text-[11px] font-black uppercase tracking-[0.3em] text-teal-400">Upstream Contributions</h2>
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2" data-testid="upstream-contributions">
+            <li className="glass-card border-white/5 p-6">
+              <h3 className="mb-2 text-lg font-black text-white">Java / JAXB Specification</h3>
+              <p className="leading-relaxed text-zinc-400">
+                Named Java contributor (~2007 to 2009), resolving a platform-level defect in the JAXB toolchain.
+              </p>
+            </li>
+            <li className="glass-card border-white/5 p-6">
+              <h3 className="mb-2 text-lg font-black text-white">Spring Integration</h3>
+              <p className="leading-relaxed text-zinc-400">
+                Fixed bugs in Spring Integration, working directly with the specification lead.
+              </p>
+            </li>
+          </ul>
+        </section>
+
         <FollowButton className="mt-16" />
       </section>
     </main>
