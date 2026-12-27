@@ -9,8 +9,8 @@ import { resourceImage } from '@/data/resourceImage';
 import OpenSourceHashRedirect from '@/components/OpenSourceHashRedirect';
 
 // Original Google Slides decks behind each Guide. Each stays attached to its OWN guide, never shared between them.
-const AI_DECK = { title: 'AI Resources deck', viewUrl: 'https://docs.google.com/presentation/d/15IxsbAc0x_dOALrvXwgNxY7Kc67U4sunudrVTYAD5gs/edit' };
-const CRYPTO_DECK = { title: 'Blockchain Resources deck', viewUrl: 'https://docs.google.com/presentation/d/1t7uV8uUH1p3pMirrqQgG-87_YN1NCH7dulpjKD4K5u0/edit' };
+const AI_DECK = { title: 'AI Guide slides', viewUrl: 'https://docs.google.com/presentation/d/15IxsbAc0x_dOALrvXwgNxY7Kc67U4sunudrVTYAD5gs/edit' };
+const CRYPTO_DECK = { title: 'Crypto Guide slides', viewUrl: 'https://docs.google.com/presentation/d/1t7uV8uUH1p3pMirrqQgG-87_YN1NCH7dulpjKD4K5u0/edit' };
 
 const EYEBROW = 'text-[10px] font-black uppercase tracking-[0.3em] text-teal-400';
 const MORE = 'flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-zinc-500 transition-colors hover:text-teal-400';
@@ -78,19 +78,13 @@ export default function ExplorePage() {
               ))}
             </div>
           </div>
-
-          {/* Old #open-source backlinks: Open Source now lives under Products at /open-source. */}
-          <div id="open-source" className="scroll-mt-28">
-            <OpenSourceHashRedirect />
-            <Link href="/open-source" className="glass-card group flex items-center justify-between gap-4 border-white/5 p-5 transition-all hover:border-teal-500/30">
-              <span>
-                <span className="block text-[10px] font-black uppercase tracking-widest text-teal-400">Products</span>
-                <span className="mt-1 block text-sm font-bold text-white group-hover:text-teal-300">Open source (Co-Dialectic) now lives under Products</span>
-              </span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-600 group-hover:text-teal-400" />
-            </Link>
-          </div>
         </section>
+
+        {/* Old /resources#open-source backlinks: invisible client redirect to /open-source (Products), with a no-JS fallback. */}
+        <div id="open-source" className="scroll-mt-28">
+          <OpenSourceHashRedirect />
+          <noscript><p className="mb-8 text-sm text-zinc-400">Open source has moved: <a href="/open-source" className="underline underline-offset-4">Co-Dialectic on /open-source</a>.</p></noscript>
+        </div>
 
         {/* ── GUIDES: curated references, AI and Crypto kept separate ─────── */}
         <section aria-labelledby="guides" className="mb-8 border-t border-white/10 pt-16">

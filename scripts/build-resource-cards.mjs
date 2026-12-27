@@ -43,7 +43,7 @@ function hubCard(l1, l2, sub, url) {
 <rect x="70" y="395" width="60" height="4" fill="#3AA7AB"/>
 <text x="70" y="440" font-family="${FONT}" font-weight="700" font-size="19" letter-spacing="2" fill="#9fc4c6">${esc(sub)}</text>${brandFooter(1200, 630, url)}</svg>`;
 }
-const only = process.argv[2]; // optional: explore | pinned (writes just those cards; default writes everything)
+const only = process.argv[2]; // optional: explore | pinned (writes ONLY that card set and exits; default writes everything)
 if (!only || only === 'explore') await save(hubCard('Explore', 'Writing & Talks and Guides', 'THE WHY MAN · ARTICLES · TALKS · AI GUIDE · CRYPTO GUIDE', 'thewhyman.com'), PUB + '/resources/og.png', 1200, 630);
 if (!only) await save(hubCard('Talks', 'Keynotes and sessions', 'AGENTIC SYSTEMS · APPLIED AI · THE FUTURE OF WORK', 'thewhyman.com/talks'), PUB + '/talks/og.png', 1200, 630);
 if (!only) await save(hubCard('Anand Vallamsetla', 'The Why Man', 'AI ARCHITECT · ENGINEERING LEADER · EXPONENTIAL OS', 'thewhyman.com'), PUB + '/og.png', 1200, 630);
@@ -51,7 +51,7 @@ if (!only) await save(hubCard('Anand Vallamsetla', 'The Why Man', 'AI ARCHITECT 
 // 2. Pinned LinkedIn posts (replaces 3 expired, 403-ing licdn URLs). 1280x720
 const linkedin = JSON.parse(fs.readFileSync(ROOT + '/data/linkedin_public.json', 'utf8'));
 const pinKind = ['LINKEDIN ARTICLE', 'LINKEDIN POST', 'LINKEDIN POST'];
-for (let i = 0; i < linkedin.featured_posts.length; i++) {
+for (let i = 0; (!only || only === 'pinned') && i < linkedin.featured_posts.length; i++) {
   const p = linkedin.featured_posts[i];
   const lines = wrap(p.title, 26).slice(0, 4);
   const size = lines.length > 3 ? 56 : 64;
