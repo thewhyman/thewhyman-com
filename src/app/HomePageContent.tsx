@@ -157,7 +157,9 @@ export default function HeroPage() {
               <h2 className="text-4xl font-bold mb-8 leading-tight text-white">Why is reliability a byproduct of profound curiosity?</h2>
               <div className="space-y-6 text-zinc-400 leading-relaxed text-lg">
                 <p>
-                  As an Engineering Leader, I have found that the most complex technical challenges—from Google-scale portfolios to compressing supply chain recall from months to seconds—are solved by identifying the core &ldquo;Why.&rdquo;
+                  As an Engineering Leader, I have found that the most complex technical challenges—from managing $40B portfolios at Google to compressing supply chain recall from months to seconds—are solved by identifying the core &ldquo;Why.&rdquo;
+                  <br /><br />
+                  <span className="text-teal-400/80 italic">To be clear: this is a strictly curious &ldquo;Why&rdquo;. It is never about challenging authority or arrogance. It is a relentless drive to drill down to the fundamental root cause and fix the broken system.</span>
                 </p>
                 <p>
                   The method is to build the harness before the product: governance that enforces engineering invariants as gates, memory that carries context across sessions, and evals fixed before any code is written. A change ships only if it beats baseline. That is how I ship outcomes rather than features.
