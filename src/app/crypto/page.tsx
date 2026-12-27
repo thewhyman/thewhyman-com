@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function CryptoPage() {
   return (
     <main className="mx-auto max-w-4xl px-5 pb-24 pt-32 sm:px-8">
-      <InkHero lineOne="Crypto Reading Order" lineTwo="Start with WHY, then HOW, then WHAT" sub="The Why Man · thewhyman.blog" />
+      <InkHero lineOne="Crypto Reading Order" lineTwo="Start with WHY, then HOW, then WHAT" sub="The Why Man · thewhyman.com/crypto" />
 
       <p className="mt-10 text-lg font-semibold text-white">{CRYPTO_INTRO.order}</p>
       <p className="mt-1 text-zinc-400">{CRYPTO_INTRO.numbered}</p>

@@ -56,4 +56,4 @@ export const CRYPTO_STEPS: CryptoStep[] = [
   { key: 'AMA', step: 5, heading: 'Ask Me Anything', links: [{ title: 'Crypto: Ask Me Anything (AMA)', url: `${B}cryptoama` }] },
 ];
 
-export const CRYPTO_SUBSCRIBE = { label: 'Subscribe now', url: 'https://www.thewhyman.blog/subscribe?' };
+export const CRYPTO_SUBSCRIBE = { label: 'Subscribe to the newsletter (Substack)', url: 'https://www.thewhyman.blog/subscribe?' };

@@ -95,12 +95,12 @@ export default function FollowModal() {
           </span>
           <div>
             <h2 id="follow-title" className="text-2xl font-extrabold leading-tight tracking-tight text-white">Follow <span className="text-[#68CFD2]">everywhere</span></h2>
-            <p id="follow-desc" className="mt-1 text-sm text-[#9fc4c6]">One stop. Stay right here while you do it.</p>
+            <p id="follow-desc" className="mt-1 text-sm text-[#9fc4c6]">thewhyman.com is home. Subscribe on whichever channel you use to get the latest updates.</p>
           </div>
         </div>
 
         <section className="mt-6" aria-label="Subscribe on Substack">
-          <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#68CFD2]">Substack · thewhyman.blog</h3>
+          <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#68CFD2]">Newsletter · Substack</h3>
           <SubstackSubscribe id="modal" />
         </section>
 

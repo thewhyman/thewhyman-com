@@ -355,9 +355,9 @@ export default function HeroPage({ faq }: { faq?: React.ReactNode }) {
       {/* Subscribe — Substack's own embed, subscribes to thewhyman.blog */}
       <section id="subscribe" className="relative z-10 px-6 pb-24 md:px-8" aria-labelledby="subscribe-heading">
         <div className="mx-auto max-w-xl rounded-3xl border border-[#3AA7AB]/25 p-6 sm:p-8" style={{ background: 'radial-gradient(120% 120% at 20% 0%, #12343a 0%, #0C262A 55%, #091d20 100%)' }}>
-          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#68CFD2]/80">thewhyman.blog</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#68CFD2]/80">Newsletter · Substack</p>
           <h2 id="subscribe-heading" className="mt-2 text-3xl font-extrabold tracking-tight text-white">Subscribe to <span className="text-[#68CFD2]">The Why Man</span></h2>
-          <p className="mt-2 text-sm text-[#9fc4c6]">New writing straight to your inbox, delivered by Substack.</p>
+          <p className="mt-2 text-sm text-[#9fc4c6]">thewhyman.com is home. Subscribe on whichever channel you use (Substack, LinkedIn, X, Instagram, YouTube) to get the latest updates.</p>
           <div className="mt-5"><SubstackSubscribe id="home" /></div>
         </div>
       </section>

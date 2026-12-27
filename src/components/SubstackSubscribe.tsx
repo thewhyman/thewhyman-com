@@ -27,7 +27,7 @@ export default function SubstackSubscribe({ id = 'substack' }: { id?: string }) 
           <p className="text-lg font-extrabold text-[#68CFD2]">Check your inbox</p>
           <p className="mt-1 text-sm text-[#cfe6e7]">Substack is sending you a confirmation email. Click the link in it to finish subscribing.</p>
           <a href={SUBSTACK_HOME} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs text-[#9fc4c6] underline underline-offset-4 hover:text-white">
-            Nothing arrived? Subscribe on thewhyman.blog ↗
+            Nothing arrived? Subscribe on Substack ↗
           </a>
         </div>
       ) : (

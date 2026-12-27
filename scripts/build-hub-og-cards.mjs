@@ -5,7 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..','public');
-const logo=fs.readFileSync(root+'/brand/twm-logo-x4.png').toString('base64');
+const logo=fs.readFileSync(root+'/brand/twm-logo-centered.png').toString('base64');
 const card=(l1,l2,sub)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <defs><radialGradient id="g" cx="20%" cy="0%" r="120%"><stop offset="0" stop-color="#12343a"/><stop offset=".55" stop-color="#0C262A"/><stop offset="1" stop-color="#091d20"/></radialGradient></defs>
 <rect width="1200" height="630" fill="url(#g)"/>
@@ -15,10 +15,10 @@ const card=(l1,l2,sub)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1200" he
 <rect x="70" y="395" width="60" height="4" fill="#3AA7AB"/>
 <text x="70" y="440" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="2" fill="#9fc4c6">${sub}</text>
 <line x1="70" y1="500" x2="1130" y2="500" stroke="#3AA7AB" stroke-opacity=".5"/>
-<rect x="70" y="515" width="90" height="90" rx="16" fill="#fff"/><image x="74" y="519" width="82" height="82" href="data:image/png;base64,${logo}"/>
+<rect x="70" y="515" width="90" height="90" rx="16" fill="#fff"/><image x="76" y="521" width="78" height="78" href="data:image/png;base64,${logo}"/>
 <text x="180" y="568" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="28" fill="#68CFD2">The Why Man</text>
 <text x="1130" y="548" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="4" fill="#fff">ANAND VALLAMSETLA</text>
 <text x="1130" y="582" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="24" fill="#3AA7AB">thewhyman.com/${l1.startsWith('Artif')?'ai':'crypto'}</text>
 </svg>`;
 await sharp(Buffer.from(card('Artificial Intelligence','Resources','SHARED WITH 1,500+ FORTUNE 500 EXECUTIVES AT UC BERKELEY EXECUTIVE EDUCATION'))).png().toFile(root+'/ai/og.png');
-await sharp(Buffer.from(card('Crypto Reading Order','Start with WHY, then HOW, then WHAT','THE WHY MAN · THEWHYMAN.BLOG'))).png().toFile(root+'/crypto/og.png');
+await sharp(Buffer.from(card('Crypto Reading Order','Start with WHY, then HOW, then WHAT','THE WHY MAN · THEWHYMAN.COM/CRYPTO'))).png().toFile(root+'/crypto/og.png');
