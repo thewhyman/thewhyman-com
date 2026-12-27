@@ -797,6 +797,12 @@ function buildHeaders() {
     `  Content-Security-Policy-Report-Only: ${contentSecurityPolicy}`,
     '  Link: </llms.txt>; rel="alternate"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml"',
     '',
+    // Card PNGs keep their URL when regenerated; revalidate (ETag) instead of the 4h default so a corrected card is never served stale.
+    '/og.png',
+    '  Cache-Control: public, max-age=0, must-revalidate',
+    '/*/og.png',
+    '  Cache-Control: public, max-age=0, must-revalidate',
+    '',
   ].join('\n');
 }
 
