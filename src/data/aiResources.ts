@@ -19,7 +19,8 @@ export type AiResource = {
   kind: string; // Book, Course, Video, TED Talk, ...
   by?: string; // author / speaker / channel when the deck, cover or link shows it
   note?: string; // the deck's own note, verbatim
-  url: string;
+  url?: string; // absent = the deck gave no link (shown as plain text)
+  unavailable?: boolean; // original link is currently dead; entry is kept
   more?: AiLink[]; // additional deck links for the same item
 };
 
@@ -115,6 +116,7 @@ export const AI_CATEGORIES: AiCategory[] = [
       { title: 'The Future of AI Will Be About Less Data, Not More', kind: 'Article', by: 'Harvard Business Review', url: 'https://hbr.org/2019/01/the-future-of-ai-will-be-about-less-data-not-more' },
       { title: 'How AI Is Changing Photography', kind: 'Article', by: 'The Verge', url: 'https://www.theverge.com/2019/1/31/18203363/ai-artificial-intelligence-photography-google-photos-apple-huawei' },
       { title: 'AI Bar System Ignores Jerks Who Cut in Line for Drinks', kind: 'Article', by: 'Engadget', url: 'https://www.engadget.com/2019/08/01/ai-bar-system-makes-sure-patrons-are-served-in-the-right-order/' },
+      { title: "Microsoft Machine-Learning Breakthrough: Get Ready for 'Significantly' Better AI Translators", kind: 'Article', by: 'ZDNet', unavailable: true, url: 'https://www.zdnet.com/google-amp/article/microsoft-machine-learning-breakthrough-get-ready-for-significantly-better-ai-translators/' },
       { title: "The World's Biggest Spice Company Is Using AI to Find New Flavors", kind: 'Article', by: 'CNN', url: 'https://edition.cnn.com/2019/02/04/tech/ai-mccormick-seasoning/index.html' },
     ],
   },
@@ -171,6 +173,23 @@ export const AI_CATEGORIES: AiCategory[] = [
     ],
   },
   {
+    id: 'tools',
+    title: 'AI Tools',
+    items: [
+      { title: 'SiderAI', kind: 'AI tool', note: 'Listed in the deck without a link.' },
+      { title: 'Raixyz.bio', kind: 'AI tool', note: 'Checkout Raixyz.bio', unavailable: true, url: 'http://raixyz.bio' },
+    ],
+  },
+  {
+    id: 'youtube',
+    title: 'YouTube: Why / What / How Playlists',
+    blurb: 'The Why Man on YouTube keeps playlists for each topic. Verified against the channel: the AI topic has one playlist; separate AI WHY / HOW / WHAT playlists were not found.',
+    items: [
+      { title: 'The Why Man (@thewhyman007)', kind: 'YouTube channel', note: 'Subscribe for the Why / What / How playlists on every topic.', url: 'https://www.youtube.com/@thewhyman007' },
+      { title: 'Artificial Intelligence: Must Watch', kind: 'YouTube playlist', by: 'The Why Man', url: 'https://www.youtube.com/playlist?list=PLlZOlowYsk_LBE8t7BNeQgIABsxK4fmnF' },
+    ],
+  },
+  {
     id: 'follow',
     title: 'People & Channels to Follow',
     items: [
@@ -211,6 +230,6 @@ export const AI_HERO = {
 
 export function allAiUrls(): string[] {
   const urls: string[] = [];
-  for (const c of AI_CATEGORIES) for (const i of c.items) { urls.push(i.url); for (const m of i.more ?? []) urls.push(m.url); }
+  for (const c of AI_CATEGORIES) for (const i of c.items) { if (i.url) urls.push(i.url); for (const m of i.more ?? []) urls.push(m.url); }
   return urls;
 }

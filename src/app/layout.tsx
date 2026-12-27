@@ -8,6 +8,7 @@ const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700", "
 
 import Navbar from "../components/Navbar";
 import WhyManConcierge from "../components/WhyManConcierge";
+import FollowModal from "../components/FollowModal";
 import JsonLd from "../components/JsonLd";
 import { SITE_URL, siteWideSchema } from "../lib/structuredData";
 
@@ -29,6 +30,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <WhyManConcierge />
+        <FollowModal />
       </body>
       {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>

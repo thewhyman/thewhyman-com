@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import InkHero from '@/components/hubs/InkHero';
-import { CRYPTO_INTRO, CRYPTO_STEPS, CRYPTO_SUBSCRIBE } from '@/data/cryptoPath';
+import FollowButton from '@/components/FollowButton';
+import { CRYPTO_INTRO, CRYPTO_STEPS, CRYPTO_SUBSCRIBE, YT_CHANNEL } from '@/data/cryptoPath';
 import { SITE_URL } from '@/lib/structuredData';
 
 const TITLE = 'Crypto Reading Order | The Why Man';
@@ -42,6 +43,12 @@ export default function CryptoPage() {
                   </li>
                 ))}
               </ul>
+              {s.playlist && (
+                <p className="mt-4 text-xs text-[#9fc4c6]">
+                  <span className="font-bold uppercase tracking-widest text-[#68CFD2]">YouTube playlist</span>{' '}
+                  <a href={s.playlist.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline decoration-[#3AA7AB]/60 underline-offset-4 hover:text-[#68CFD2]">{s.playlist.title} ↗</a>
+                </p>
+              )}
             </div>
           </li>
         ))}
@@ -53,6 +60,11 @@ export default function CryptoPage() {
           {CRYPTO_SUBSCRIBE.label}
         </a>
       </div>
+      <p className="mt-8 text-center text-sm text-[#9fc4c6]">
+        All the Why / What / How playlists live on{' '}
+        <a href={YT_CHANNEL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#68CFD2] underline underline-offset-4 hover:text-white">The Why Man on YouTube (@thewhyman007) ↗</a>
+      </p>
+      <FollowButton className="mt-12" />
     </main>
   );
 }

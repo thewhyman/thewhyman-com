@@ -6,7 +6,7 @@ import type { AiCategory, AiResource } from '@/data/aiResources';
 
 function matches(item: AiResource, cat: AiCategory, q: string): boolean {
   if (!q) return true;
-  const hay = [item.title, item.kind, item.by, item.note, cat.title, ...(item.more ?? []).map((m) => m.label)]
+  const hay = [item.title, item.kind, item.by, item.note, item.unavailable ? 'unavailable' : '', cat.title, ...(item.more ?? []).map((m) => m.label)]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
@@ -18,11 +18,16 @@ function Card({ item }: { item: AiResource }) {
     <li className="group flex flex-col rounded-2xl border border-[#3AA7AB]/20 bg-[#0C262A]/70 p-5 transition-colors hover:border-[#68CFD2]/60">
       <div className="mb-2 flex items-center justify-between gap-2">
         <span className="rounded-full bg-[#3AA7AB]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#68CFD2]">{item.kind}</span>
-        <ArrowUpRight className="h-4 w-4 text-[#3AA7AB]/60 transition-colors group-hover:text-[#68CFD2]" aria-hidden="true" />
+        {item.url ? <ArrowUpRight className="h-4 w-4 text-[#3AA7AB]/60 transition-colors group-hover:text-[#68CFD2]" aria-hidden="true" /> : null}
       </div>
-      <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-base font-bold leading-snug text-white hover:text-[#68CFD2]">
-        <span className="[text-wrap:balance]">{item.title}</span>
-      </a>
+      {item.url ? (
+        <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-base font-bold leading-snug text-white hover:text-[#68CFD2]">
+          <span className="[text-wrap:balance]">{item.title}</span>
+        </a>
+      ) : (
+        <span className="text-base font-bold leading-snug text-white [text-wrap:balance]">{item.title}</span>
+      )}
+      {item.unavailable && <p className="mt-1 text-[11px] font-bold uppercase tracking-widest text-amber-400/90">Link currently unavailable</p>}
       {item.by && <p className="mt-1 text-xs font-medium text-[#9fc4c6]">{item.by}</p>}
       {item.note && <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.note}</p>}
       {item.more && (
@@ -111,7 +116,7 @@ export default function AiHub({ categories }: { categories: AiCategory[] }) {
             {c.blurb && <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#9fc4c6]">{c.blurb}</p>}
             <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {c.shown.map((i) => (
-                <Card key={i.url + i.title} item={i} />
+                <Card key={(i.url ?? '') + i.title} item={i} />
               ))}
             </ul>
           </section>

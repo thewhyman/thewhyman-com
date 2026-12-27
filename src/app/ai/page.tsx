@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import InkHero from '@/components/hubs/InkHero';
 import AiHub from '@/components/hubs/AiHub';
 import { AI_CATEGORIES, AI_HERO } from '@/data/aiResources';
+import FollowButton from '@/components/FollowButton';
 import { SITE_URL } from '@/lib/structuredData';
 
 const TITLE = 'Artificial Intelligence Resources | The Why Man';
@@ -23,6 +24,7 @@ export default function AiPage() {
       <div className="mt-10">
         <AiHub categories={AI_CATEGORIES} />
       </div>
+      <FollowButton className="mt-16" />
     </main>
   );
 }

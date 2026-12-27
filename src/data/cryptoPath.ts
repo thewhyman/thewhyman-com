@@ -5,12 +5,14 @@
  * thewhyman.com/subscribe?coupon=..., which 404s now that thewhyman.com is this site, so it is not carried over.
  */
 export type CryptoLink = { title: string; url: string };
+export const YT_CHANNEL = 'https://www.youtube.com/@thewhyman007';
 export type CryptoStep = {
   key: 'WHY' | 'HOW' | 'WHAT' | 'YOUTUBE' | 'AMA';
   step: number;
   heading: string;
   copy?: string;
   links: CryptoLink[];
+  playlist?: CryptoLink; // verified YouTube playlist for this step (in addition to the original links)
 };
 
 const B = 'https://www.thewhyman.blog/p/';
@@ -23,7 +25,7 @@ export const CRYPTO_INTRO = {
 
 export const CRYPTO_STEPS: CryptoStep[] = [
   {
-    key: 'WHY', step: 1, heading: 'WHY?',
+    key: 'WHY', playlist: { title: 'Blockchain: Crypto Why?', url: 'https://www.youtube.com/playlist?list=PLlZOlowYsk_Ld6F4tVZKXBWpY8l2qXfDG' }, step: 1, heading: 'WHY?',
     copy: 'These posts give you a good idea of why you should invest in crypto space. If you are not yet convinced, it will help you break your mental barrier.',
     links: [
       { title: "Crypto WHY: #1 - Once in a Generation Wealth Creation Opportunity, Don't Miss Out!", url: `${B}caseforcrypto` },
@@ -31,7 +33,7 @@ export const CRYPTO_STEPS: CryptoStep[] = [
     ],
   },
   {
-    key: 'HOW', step: 2, heading: 'HOW?',
+    key: 'HOW', playlist: { title: 'Blockchain: Crypto How?', url: 'https://www.youtube.com/playlist?list=PLlZOlowYsk_I0P8Gk-Z6Zx9oKjK_OSKz8' }, step: 2, heading: 'HOW?',
     copy: 'These posts introduce you to the strategies and give you an overview of the market dynamics that are specific to crypto. And some introduce you to the general investing principles and ideas.',
     links: [
       { title: 'Crypto HOW: #1 - General Investing Principles and Strategies', url: `${B}investing` },
@@ -41,7 +43,7 @@ export const CRYPTO_STEPS: CryptoStep[] = [
     ],
   },
   {
-    key: 'WHAT', step: 3, heading: 'WHAT?',
+    key: 'WHAT', playlist: { title: 'Blockchain: Crypto What?', url: 'https://www.youtube.com/playlist?list=PLlZOlowYsk_JDnL7gSr6Xgii-D713Uvzx' }, step: 3, heading: 'WHAT?',
     copy: 'These posts give you the tools necessary for you to be successful in the crypto space. Also, cover the coins/tokens that are important to take a look or invest. I will be posting about at least 1 coin/token a week.',
     links: [
       { title: 'Crypto WHAT: #1 - Tools and Discounts', url: `${B}cryptotools` },

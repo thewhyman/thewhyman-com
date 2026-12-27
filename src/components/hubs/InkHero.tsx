@@ -43,16 +43,11 @@ export default function InkHero({
 
         <div className="mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-[#3AA7AB]/30 pt-6">
           <div className="flex items-center gap-4">
-            {/* white tile: the official logo is a white-background raster */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/twm-logo.png"
-              srcSet="/brand/twm-logo.png 1x, /brand/twm-logo-x4.png 4x"
-              width={96}
-              height={96}
-              alt="The Why Man"
-              className="h-20 w-20 rounded-2xl bg-white object-contain p-1 sm:h-24 sm:w-24"
-            />
+            {/* white tile: the official logo is a white-background raster; centered copy trimmed to its content box */}
+            <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white p-2 sm:h-24 sm:w-24">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/twm-logo-centered.png" width={512} height={512} alt="The Why Man" className="h-full w-full object-contain" />
+            </span>
             <div className="text-sm font-semibold text-[#68CFD2]">The Why Man</div>
           </div>
           <div className="text-right">

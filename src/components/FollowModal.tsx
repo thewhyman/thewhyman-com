@@ -1,0 +1,135 @@
+'use client';
+
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { Check, X } from 'lucide-react';
+import SubstackSubscribe from './SubstackSubscribe';
+
+/** One-shot "Follow everywhere" dialog. Opens: automatically on first visit to "/", and any time via the
+ *  `open-follow` window event (header button). Skip / Escape / backdrop / close store dismissal in
+ *  localStorage so repeat visitors are not blocked; the header button always reopens it. */
+export const FOLLOW_DISMISSED_KEY = 'twm-follow-dismissed';
+
+const PLATFORMS = [
+  { id: 'linkedin', label: 'LinkedIn', cta: 'Follow', href: 'https://www.linkedin.com/in/thewhyman/' },
+  { id: 'x', label: 'X', cta: 'Follow @thewhyman', href: 'https://x.com/intent/follow?screen_name=thewhyman' },
+  { id: 'instagram', label: 'Instagram', cta: 'Follow @anandvallam', href: 'https://www.instagram.com/anandvallam/' },
+  { id: 'youtube', label: 'YouTube', cta: 'Subscribe', href: 'https://www.youtube.com/@thewhyman007?sub_confirmation=1' },
+] as const;
+
+export default function FollowModal() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [done, setDone] = useState<Record<string, boolean>>({});
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+
+  const close = useCallback(() => {
+    try { localStorage.setItem(FOLLOW_DISMISSED_KEY, '1'); } catch { /* storage blocked: stay usable */ }
+    setOpen(false);
+  }, []);
+
+  // first visit, landing page only
+  useEffect(() => {
+    if (pathname !== '/') return;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(FOLLOW_DISMISSED_KEY) === '1'; } catch { /* ignore */ }
+    if (dismissed) return;
+    const t = setTimeout(() => { returnFocus.current = document.activeElement as HTMLElement | null; setOpen(true); }, 1200);
+    return () => clearTimeout(t);
+  }, [pathname]);
+
+  // header button / any caller
+  useEffect(() => {
+    const onOpen = () => { returnFocus.current = document.activeElement as HTMLElement | null; setOpen(true); };
+    window.addEventListener('open-follow', onOpen);
+    return () => window.removeEventListener('open-follow', onOpen);
+  }, []);
+
+  // focus handling, scroll lock, Escape, focus trap
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const el = dialogRef.current;
+    const focusables = () => Array.from(el?.querySelectorAll<HTMLElement>('a[href],button,iframe,input,[tabindex]:not([tabindex="-1"])') ?? []).filter((n) => !n.hasAttribute('disabled'));
+    focusables()[0]?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      const f = focusables();
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      returnFocus.current?.focus?.();
+    };
+  }, [open, close]);
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-[1000] flex items-end justify-center sm:items-center sm:p-6" data-testid="follow-modal">
+      <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={close} aria-hidden="true" />
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="follow-title"
+        aria-describedby="follow-desc"
+        className="relative max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#3AA7AB]/30 p-6 shadow-[0_30px_100px_-20px_rgba(58,167,171,0.45)] sm:max-w-lg sm:rounded-3xl sm:p-8"
+        style={{ background: 'radial-gradient(120% 120% at 20% 0%, #12343a 0%, #0C262A 55%, #091d20 100%)' }}
+      >
+        <button type="button" onClick={close} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 text-[#9fc4c6] hover:text-white">
+          <X className="h-5 w-5" />
+        </button>
+        <div className="flex items-center gap-4">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/twm-logo-centered.png" width={512} height={512} alt="The Why Man" className="h-full w-full object-contain" />
+          </span>
+          <div>
+            <h2 id="follow-title" className="text-2xl font-extrabold leading-tight tracking-tight text-white">Follow <span className="text-[#68CFD2]">everywhere</span></h2>
+            <p id="follow-desc" className="mt-1 text-sm text-[#9fc4c6]">One stop. Stay right here while you do it.</p>
+          </div>
+        </div>
+
+        <section className="mt-6" aria-label="Subscribe on Substack">
+          <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#68CFD2]">Substack · thewhyman.blog</h3>
+          <SubstackSubscribe id="modal" />
+        </section>
+
+        <ul className="mt-5 grid gap-2">
+          {PLATFORMS.map((p) => (
+            <li key={p.id}>
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setDone((d) => ({ ...d, [p.id]: true }))}
+                data-platform={p.id}
+                className={`flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-bold transition-colors ${done[p.id] ? 'border-[#68CFD2] bg-[#68CFD2]/15 text-[#68CFD2]' : 'border-[#3AA7AB]/30 text-white hover:border-[#68CFD2]/70'}`}
+              >
+                <span>{p.label}</span>
+                <span className="flex items-center gap-2 text-xs">
+                  {done[p.id] ? <><Check className="h-4 w-4" aria-hidden="true" /> Opened</> : p.cta}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 text-center">
+          <button type="button" onClick={close} className="text-xs text-[#9fc4c6]/70 underline underline-offset-4 hover:text-white">
+            Skip for now
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
