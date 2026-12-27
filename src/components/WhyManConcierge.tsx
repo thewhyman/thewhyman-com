@@ -75,7 +75,7 @@ export default function WhyManConcierge() {
     { 
       id: 1, 
       role: 'bot', 
-      content: "Welcome — this is Ask Me Anything, Anand's AI. Ask about anything on him — right here, no scheduling, and totally optional before you book time with him directly. What he's built, how he leads, where he's failed and what he did about it. Start with one of these, or ask your own. (And yes — this chat is a small live demo of the agent systems he builds.)"
+      content: "Welcome — this is Ask Me Anything, Anand's AI. Ask me anything about him — right here, no scheduling, and totally optional before you book time with him directly. What he's built, how he leads, where he's failed and what he did about it. Start with one of these, or ask your own. (And yes — this chat is a small live demo of the agent systems he builds.)"
     }
   ]);
   const [inputValue, setInputValue] = useState('');
