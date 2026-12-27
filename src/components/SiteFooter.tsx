@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import ChannelIcon from './ChannelIcon';
 import ShareBar from './ShareBar';
-import { CHANNELS, GITHUB } from '@/data/channels';
+import { CHANNELS } from '@/data/channels';
 
 /** The one site footer (rendered by the root layout, never per page): home + the 5 channels + Follow + Share. Kept compact on purpose. */
 export default function SiteFooter() {
@@ -44,19 +44,24 @@ export default function SiteFooter() {
           ))}
         </ul>
 
-        <div className="mt-3 flex flex-col gap-2 border-t border-[#3AA7AB]/20 pt-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-3 border-t border-[#3AA7AB]/20 pt-3">
           <ShareBar compact heading="Share" />
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#9fc4c6]">
-            <span className="font-bold text-white">The Why Man · Anand Vallamsetla</span>
-            <Link href="/resources" className="hover:text-white">Explore</Link>
+        </div>
+
+        {/* Full-width 1-liner: identity left, site links right (same order as the nav). Wraps only on narrow mobile. */}
+        <div
+          data-testid="site-footer-oneliner"
+          className="mt-3 flex flex-col gap-2 border-t border-[#3AA7AB]/20 pt-3 text-xs text-[#9fc4c6] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+        >
+          <p className="font-bold text-white">The Why Man · Anand Vallamsetla · San Francisco Bay Area, CA</p>
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link href="/articles" className="hover:text-white">Articles</Link>
             <Link href="/talks" className="hover:text-white">Talks</Link>
+            <Link href="/ai" className="hover:text-white">AI Guide</Link>
+            <Link href="/crypto" className="hover:text-white">Crypto Guide</Link>
             <Link href="/open-source" className="hover:text-white">Open Source</Link>
             <Link href="/meet" className="hover:text-white">Meet</Link>
-            <a href="https://thewhyman.bio" target="_blank" rel="noopener noreferrer" className="hover:text-white">Contact Info</a>
-            <a href={GITHUB.profileUrl} target="_blank" rel="noopener noreferrer" data-channel="github" className="inline-flex items-center gap-1 hover:text-white">
-              <ChannelIcon id="github" className="h-3.5 w-3.5" /> GitHub
-            </a>
-          </div>
+          </nav>
         </div>
       </div>
     </footer>
