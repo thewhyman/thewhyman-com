@@ -46,6 +46,12 @@ const POINTERS = [
   },
 ];
 
+const FPO_PILLARS = [
+  { kicker: 'In the field', line: 'Find the real use case, stop the wrong one on data.' },
+  { kicker: 'At the platform', line: "Turn one team's fix into a shared capability." },
+  { kicker: 'In the org', line: 'Hire and grow builders, make the bar measurable.' },
+];
+
 function PointerCard({ p }: { p: (typeof POINTERS)[number] }) {
   return (
     <div id={p.id} className="glass-card p-6 border-white/5 flex flex-col">
@@ -187,6 +193,21 @@ export default function HeroPage() {
                    </div>
               </div>
             </motion.div>
+          </div>
+
+          {/* Field / Platform / Org: how the method shows up across an AI engineering org */}
+          <div data-testid="field-platform-org" className="mt-16">
+            <div className="text-[10px] font-black text-teal-400 tracking-[0.3em] uppercase mb-2 text-center">ACROSS AN AI ENGINEERING ORG</div>
+            <p className="text-center text-sm text-zinc-500 mb-8">Field, platform, org</p>
+            <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {FPO_PILLARS.map((p, i) => (
+                <li key={p.kicker} className="glass-card p-6 border-white/5 text-center">
+                  <div className="mx-auto mb-3 flex h-9 w-9 items-center justify-center rounded-full border border-teal-500/40 text-sm font-black text-teal-400">{i + 1}</div>
+                  <div className="text-[10px] font-black text-teal-400 tracking-[0.25em] uppercase mb-2">{p.kicker}</div>
+                  <p className="text-base font-semibold leading-snug text-zinc-200">{p.line}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
