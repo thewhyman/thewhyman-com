@@ -13,7 +13,7 @@ type NavbarExternalLinks = {
 // Co-Dialectic leads the list: it is the open-source product, highlighted with an OPEN SOURCE pill.
 export const NAVBAR_EXTERNAL_LINKS: NavbarExternalLinks = {
   products: [
-    { label: 'Co-Dialectic', sub: 'AI coaching protocol. Free and open source.', href: '/open-source', external: false, badge: 'Open Source' },
+    { label: 'Co-Dialectic', sub: 'AI coaching protocol & prompt/context optimizer. Free and open source.', href: '/open-source', external: false, badge: 'Open Source' },
     { label: 'xHumanOS', sub: 'Career intelligence for individuals', href: 'https://exponentialos.io/xhumanOS/', external: true },
     { label: 'xTeamOS', sub: 'Team performance & culture', href: 'https://exponentialos.io/xteamos/', external: true },
     { label: 'xos.name', sub: 'Namespace & brand hub', href: 'https://xos.name', external: true },

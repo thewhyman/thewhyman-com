@@ -27,12 +27,14 @@ const STATIC_ROUTES = [
   '/ai',
   '/crypto',
   '/open-source',
+  '/products',
 ];
 
 // Routes whose generic humanized label/description would read badly (e.g. "Ai").
 const ROUTE_OVERRIDES = {
   '/articles': ['Articles', "Anand's own articles and pinned posts (Writing & Talks)."],
   '/resources': ['Explore', 'Overview of Writing & Talks and the separate AI and Crypto Guides.'],
+  '/products': ['Products', 'Overview of ExponentialOS and open source: Co-Dialectic, xHumanOS, xTeamOS, xos.name and the GitHub source.'],
   '/open-source': ['Open Source', 'Co-Dialectic, a free open-source prompt and context optimizer (AGPL-3.0), and its source on GitHub.'],
   '/ai': ['AI Guide', 'Curated AI learning materials (books, courses, videos, talks) shared with UC Berkeley Executive Education cohorts.'],
   '/crypto': ['Crypto Guide', 'Crypto Reading Order: an 11-post reading path, start with WHY, then HOW, then WHAT.'],
