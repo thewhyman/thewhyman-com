@@ -6,7 +6,7 @@ const PAGE = {
   title: 'Articles | The Why Man',
   description: "Anand Vallamsetla's articles and pinned posts on agentic harnesses, evaluation architecture, applied AI and the future of work.",
   path: '/articles',
-  image: '/resources/og.png',
+  image: '/articles/og.png',
   imageAlt: 'Articles by The Why Man',
 };
 
