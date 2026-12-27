@@ -66,7 +66,7 @@ export function PinnedCard({ post, i = 0 }: { post: PinnedPost; i?: number }) {
       transition={{ delay: i * 0.12 }}
       className="glass-card p-0 group hover:border-teal-500/30 transition-all border-white/5 flex flex-col overflow-hidden"
     >
-      <div className="w-full aspect-video bg-zinc-900 border-b border-white/5 relative flex items-center justify-center overflow-hidden shrink-0">
+      <div className="w-full aspect-[5/2] bg-zinc-900 border-b border-white/5 relative flex items-center justify-center overflow-hidden shrink-0">
         {showFallback ? (
           <div className="flex flex-col items-center gap-2">
             <div className="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center">
@@ -85,7 +85,7 @@ export function PinnedCard({ post, i = 0 }: { post: PinnedPost; i?: number }) {
               src={post.image}
               alt={post.title}
               onError={() => setImageError(true)}
-              className="w-full h-full object-contain relative z-10 transition-transform group-hover:scale-105 duration-700"
+              className="w-full h-full object-cover relative z-10 transition-transform group-hover:scale-105 duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-50 z-20 pointer-events-none" />
           </>

@@ -53,9 +53,10 @@ const linkedin = JSON.parse(fs.readFileSync(ROOT + '/data/linkedin_public.json',
 const pinKind = ['LINKEDIN POST', 'LINKEDIN POST', 'LINKEDIN POST'];
 for (let i = 0; (!only || only === 'pinned') && i < linkedin.featured_posts.length; i++) {
   const p = linkedin.featured_posts[i];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">${defs}<rect width="1280" height="720" fill="url(#g)"/>${ring(700, 60, 1.5)}
-<text x="70" y="110" font-family="${FONT}" font-weight="800" font-size="26" letter-spacing="6" fill="#68CFD2">${pinKind[i] || 'LINKEDIN'}</text>
-<rect x="70" y="140" width="60" height="4" fill="#3AA7AB"/>${brandFooter(1280, 720, 'thewhyman.com/articles')}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">${defs}<rect width="1280" height="720" fill="url(#g)"/>${ring(640, 70, 1.5)}
+<text x="70" y="180" font-family="${FONT}" font-weight="800" font-size="26" letter-spacing="6" fill="#68CFD2">${pinKind[i] || 'LINKEDIN'}</text>
+<rect x="70" y="210" width="60" height="4" fill="#3AA7AB"/>
+<text x="70" y="540" font-family="${FONT}" font-weight="800" font-size="34" letter-spacing="4" fill="#fff">THE WHY MAN</text></svg>`;
   await save(svg, `${PUB}/resources/pinned-${i + 1}.png`, 1280, 720);
 }
 
