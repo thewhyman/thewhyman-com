@@ -56,3 +56,12 @@
 /* horizontal chip rail — scrolls without a visible bar */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Follow popup: below the sm breakpoint it is a bottom sheet that slides up (skipped for reduced motion). */
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .follow-sheet { animation: follow-sheet-up 240ms ease-out both; }
+}
+@keyframes follow-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}

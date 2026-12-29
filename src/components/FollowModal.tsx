@@ -7,10 +7,14 @@ import { Check, X } from 'lucide-react';
 import SubstackSubscribe from './SubstackSubscribe';
 import ShareBar from './ShareBar';
 import { CHANNEL_BY_ID, FOLLOW_ALL_CHANNELS } from '@/data/channels';
+import { FOLLOW_SHOWN_KEY, reachedScrollTrigger, reachedTimeTrigger } from '@/lib/followTrigger';
 
-/** One-shot "Follow everywhere" dialog. Opens: automatically on first visit to "/", and any time via the
+/** One-shot "Follow everywhere" dialog. Opens: automatically once per visitor, on any page, after the reader has
+ *  scrolled about half the page or spent about 30s of engaged time (never on load), and any time via the
  *  `open-follow` window event (header button). Skip / Escape / backdrop / close store dismissal in
- *  localStorage so repeat visitors are not blocked; the header button always reopens it. */
+ *  localStorage so repeat visitors are not blocked; the header button always reopens it.
+ *  Below the `sm` breakpoint it renders as a short bottom sheet (light backdrop, pinned close) so it is not an
+ *  intrusive interstitial; from `sm` up it is the centered modal. */
 export const FOLLOW_DISMISSED_KEY = 'twm-follow-dismissed';
 
 const PLATFORMS = FOLLOW_ALL_CHANNELS.map((c) => ({ id: c.id, sub: c.sub, label: c.label, cta: c.cta, href: c.followUrl }));
@@ -63,20 +67,48 @@ export default function FollowModal() {
   const allDone = doneCount === PLATFORMS.length;
   const dialogRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const firedRef = useRef(false);
 
   const close = useCallback(() => {
     try { localStorage.setItem(FOLLOW_DISMISSED_KEY, '1'); } catch { /* storage blocked: stay usable */ }
     setOpen(false);
   }, []);
 
-  // first visit, landing page only
+  // Interest-based auto-open on every page, never on load. Once per visitor: skipped when dismissed or already
+  // auto-shown. This component lives in the root layout, so the effect re-arms (fresh timer and scroll check) on each
+  // client-side navigation while firedRef and the localStorage guards persist across pages.
   useEffect(() => {
-    if (pathname !== '/') return;
-    let dismissed = false;
-    try { dismissed = localStorage.getItem(FOLLOW_DISMISSED_KEY) === '1'; } catch { /* ignore */ }
-    if (dismissed) return;
-    const t = setTimeout(() => { returnFocus.current = document.activeElement as HTMLElement | null; setOpen(true); }, 1200);
-    return () => clearTimeout(t);
+    const blocked = () => {
+      try {
+        return localStorage.getItem(FOLLOW_DISMISSED_KEY) === '1' || localStorage.getItem(FOLLOW_SHOWN_KEY) === '1';
+      } catch { return false; /* storage blocked: firedRef still limits it to once per page load */ }
+    };
+    if (firedRef.current || blocked()) return;
+    let engagedMs = 0;
+    let tick: ReturnType<typeof setInterval> | undefined;
+    function cleanup() {
+      window.removeEventListener('scroll', onScroll);
+      if (tick) clearInterval(tick);
+    }
+    function fire() {
+      cleanup();
+      if (firedRef.current || blocked()) return;
+      firedRef.current = true;
+      try { localStorage.setItem(FOLLOW_SHOWN_KEY, '1'); } catch { /* ignore */ }
+      returnFocus.current = document.activeElement as HTMLElement | null;
+      setOpen(true);
+    }
+    function onScroll() {
+      const height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      if (reachedScrollTrigger(window.scrollY, height, window.innerHeight)) fire();
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    tick = setInterval(() => {
+      if (document.visibilityState !== 'visible') return; // hidden-tab time is not engagement
+      engagedMs += 1000;
+      if (reachedTimeTrigger(engagedMs)) fire();
+    }, 1000);
+    return cleanup;
   }, [pathname]);
 
   // header button / any caller
@@ -115,19 +147,22 @@ export default function FollowModal() {
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-end justify-center sm:items-center sm:p-6" data-testid="follow-modal">
-      <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={close} aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/20 sm:bg-black/75 sm:backdrop-blur-sm" onClick={close} aria-hidden="true" />
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="follow-title"
         aria-describedby="follow-desc"
-        className="relative max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#3AA7AB]/30 p-5 shadow-[0_30px_100px_-20px_rgba(58,167,171,0.45)] sm:max-w-lg sm:rounded-3xl sm:p-8"
+        data-testid="follow-dialog"
+        className="follow-sheet relative flex max-h-[58vh] max-h-[58dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#3AA7AB]/30 shadow-[0_-12px_40px_-12px_rgba(0,0,0,0.45)] sm:max-h-[94vh] sm:max-w-lg sm:rounded-3xl sm:shadow-[0_30px_100px_-20px_rgba(58,167,171,0.45)]"
         style={{ background: 'radial-gradient(120% 120% at 20% 0%, #12343a 0%, #0C262A 55%, #091d20 100%)' }}
       >
-        <button type="button" onClick={close} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 text-[#9fc4c6] hover:text-white">
+        {/* Close sits outside the scrolling region so it stays visible while the content scrolls. */}
+        <button type="button" onClick={close} aria-label="Close" data-testid="follow-close" className="absolute right-3 top-3 z-10 rounded-full bg-[#0C262A]/85 p-2.5 text-[#9fc4c6] hover:text-white sm:right-4 sm:top-4 sm:bg-transparent sm:p-2">
           <X className="h-5 w-5" />
         </button>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8">
         <div className="flex items-center gap-4">
           <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -201,6 +236,7 @@ export default function FollowModal() {
           <button type="button" onClick={close} className="text-xs text-[#9fc4c6]/70 underline underline-offset-4 hover:text-white">
             Skip for now
           </button>
+        </div>
         </div>
       </div>
     </div>
